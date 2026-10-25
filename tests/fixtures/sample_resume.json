@@ -1,0 +1,20 @@
+{
+  "name": "Jane Doe",
+  "email": "jane.doe@example.com",
+  "phone": "+1 (555) 345-6789",
+  "linkedin": "https://linkedin.com/in/janedoe-engineer",
+  "github": "https://github.com/janedoe",
+  "summary": "Staff Backend Engineer with 8+ years architecting fault-tolerant microservices, distributed cache clusters, and streaming data pipelines.",
+  "experience": [
+    {
+      "role": "Staff Software Engineer",
+      "company": "Nexus Distributed Systems",
+      "bullets": [
+        "Architected distributed real-time event streaming pipeline processing 120,000+ RPS with 99.99% availability.",
+        "Engineered database read-replica partitioning in PostgreSQL, cutting p99 query latency by 45% and saving $140,000 annually.",
+        "Spearheaded Kubernetes cluster migration across 6 multi-region environments."
+      ]
+    }
+  ],
+  "skills": ["Python", "FastAPI", "Go", "Kubernetes", "PostgreSQL", "Redis", "Kafka", "Docker", "AWS"]
+}

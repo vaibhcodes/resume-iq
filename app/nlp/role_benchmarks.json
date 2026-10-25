@@ -1,0 +1,66 @@
+{
+  "Backend SWE": {
+    "role_title": "Backend Software Engineer",
+    "description": "Designs, implements, and optimizes scalable server-side systems, microservices, databases, and APIs.",
+    "core_skills": [
+      "python", "go", "java", "postgresql", "mysql", "redis",
+      "docker", "kubernetes", "rest apis", "microservices", "system design", "ci/cd"
+    ],
+    "preferred_skills": [
+      "kafka", "grpc", "aws", "graphql", "terraform", "rabbitmq", "elasticsearch"
+    ],
+    "expected_project_archetypes": [
+      "Distributed event-driven architecture with high-throughput messaging",
+      "API latency optimization and database indexing reducing p99 latency",
+      "Containerized microservices orchestration on cloud infrastructure"
+    ]
+  },
+  "Data Scientist / AI-ML Engineer": {
+    "role_title": "Data Scientist / AI-ML Engineer",
+    "description": "Develops, trains, evaluates, and deploys predictive machine learning and deep learning models.",
+    "core_skills": [
+      "python", "pytorch", "tensorflow", "scikit-learn", "pandas", "numpy",
+      "sql", "machine learning", "deep learning", "model evaluation"
+    ],
+    "preferred_skills": [
+      "mlops", "mlflow", "docker", "cuda", "transformers", "vector databases", "aws sagemaker"
+    ],
+    "expected_project_archetypes": [
+      "End-to-end model training, hyperparameter tuning, and offline/online evaluation",
+      "LLM fine-tuning, RAG pipeline, or transformer inference acceleration",
+      "Real-time prediction API deployment with drift monitoring"
+    ]
+  },
+  "Frontend SWE": {
+    "role_title": "Frontend Software Engineer",
+    "description": "Architects responsive, accessible, high-performance web applications and design systems.",
+    "core_skills": [
+      "javascript", "typescript", "react", "html5", "css3", "next.js",
+      "state management", "responsive design", "web performance", "jest"
+    ],
+    "preferred_skills": [
+      "graphql", "tailwindcss", "websockets", "vite", "webpack", "cypress", "accessibility"
+    ],
+    "expected_project_archetypes": [
+      "Interactive data dashboard with client-side caching and state orchestration",
+      "Reusable design system component library with accessibility compliance",
+      "Web vital performance audit slashing initial load time and rendering bottlenecks"
+    ]
+  },
+  "Data Analyst": {
+    "role_title": "Data Analyst",
+    "description": "Transforms raw transactional data into business intelligence, reports, and strategic insights.",
+    "core_skills": [
+      "sql", "python", "pandas", "tableau", "power bi", "excel",
+      "data visualization", "exploratory data analysis", "statistical analysis"
+    ],
+    "preferred_skills": [
+      "r", "dbt", "snowflake", "bigquery", "a/b testing", "looker"
+    ],
+    "expected_project_archetypes": [
+      "Executive KPI dashboard tracking business revenue, conversion, and retention",
+      "Cohort and customer churn regression analysis driving operational changes",
+      "Automated SQL ETL reporting pipeline reducing manual analytics lag"
+    ]
+  }
+}

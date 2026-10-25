@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-surface-950 text-slate-100 antialiased font-sans min-h-screen selection:bg-brand-500/30 selection:text-brand-400;
+  }
+}
+
+@layer components {
+  /* Linear-grade card container */
+  .audit-card {
+    @apply bg-surface-900/80 border border-surface-800 rounded-2xl shadow-xl backdrop-blur-md transition-all duration-200;
+  }
+  
+  .audit-card-hover {
+    @apply hover:border-surface-700 hover:shadow-2xl hover:-translate-y-0.5;
+  }
+
+  /* Key UX Signature: Amber interactive bracket placeholder pill */
+  .placeholder-pill {
+    @apply inline-flex items-center px-2 py-0.5 mx-1 text-xs font-mono font-medium rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/40 shadow-sm shadow-amber-500/10 cursor-pointer hover:bg-amber-500/25 hover:border-amber-400 hover:text-amber-200 transition-all select-none;
+  }
+
+  /* Diff utilities */
+  .diff-removed {
+    @apply bg-rose-950/20 text-rose-300 border-l-2 border-rose-500 line-through rounded-r-lg p-3 text-xs leading-relaxed;
+  }
+
+  .diff-added {
+    @apply bg-emerald-950/20 text-emerald-300 border-l-2 border-emerald-500 rounded-r-lg p-3 text-xs leading-relaxed;
+  }
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #070b14;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}

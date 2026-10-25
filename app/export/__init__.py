@@ -1,0 +1,3 @@
+from app.export.docx_exporter import ResumeExporter
+
+__all__ = ["ResumeExporter"]
