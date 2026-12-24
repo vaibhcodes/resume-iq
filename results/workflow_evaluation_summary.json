@@ -1,0 +1,253 @@
+{
+  "configurations": {
+    "fixed_pipeline": {
+      "n_scenarios": 5,
+      "task_completion_rate": 1.0,
+      "avg_tool_selection_f1": 0.8521,
+      "total_unnecessary_tool_calls": 8,
+      "avg_unnecessary_calls_per_task": 1.6,
+      "unsupported_recommendations": 0,
+      "model_request_count": 0,
+      "token_usage": 0,
+      "estimated_cost_usd": 0.0,
+      "latency": {
+        "count": 5,
+        "median_ms": 2.925,
+        "p95_ms": 3.7772,
+        "mean_ms": 2.8132,
+        "min_ms": 1.957,
+        "max_ms": 3.976
+      },
+      "per_scenario": [
+        {
+          "scenario_id": "S1_full_jd_and_evidence",
+          "completed": true,
+          "tools_called": [
+            "extract_resume_sections",
+            "analyze_job_requirements",
+            "retrieve_candidate_evidence",
+            "evaluate_resume_bullets",
+            "validate_supported_claims",
+            "calculate_skill_coverage",
+            "generate_clarification_questions",
+            "produce_final_report"
+          ],
+          "tools_skipped": [],
+          "expected_count": 8,
+          "unnecessary_calls": 0,
+          "selection_f1": 1.0,
+          "latency_ms": 3.976,
+          "human_confirmation_required": false
+        },
+        {
+          "scenario_id": "S2_resume_only_no_jd_no_evidence",
+          "completed": true,
+          "tools_called": [
+            "extract_resume_sections",
+            "retrieve_candidate_evidence",
+            "evaluate_resume_bullets",
+            "validate_supported_claims",
+            "calculate_skill_coverage",
+            "generate_clarification_questions",
+            "produce_final_report"
+          ],
+          "tools_skipped": [
+            "analyze_job_requirements"
+          ],
+          "expected_count": 4,
+          "unnecessary_calls": 3,
+          "selection_f1": 0.7273,
+          "latency_ms": 1.957,
+          "human_confirmation_required": true
+        },
+        {
+          "scenario_id": "S3_jd_no_evidence",
+          "completed": true,
+          "tools_called": [
+            "extract_resume_sections",
+            "analyze_job_requirements",
+            "retrieve_candidate_evidence",
+            "evaluate_resume_bullets",
+            "validate_supported_claims",
+            "calculate_skill_coverage",
+            "generate_clarification_questions",
+            "produce_final_report"
+          ],
+          "tools_skipped": [],
+          "expected_count": 7,
+          "unnecessary_calls": 1,
+          "selection_f1": 0.9333,
+          "latency_ms": 2.925,
+          "human_confirmation_required": true
+        },
+        {
+          "scenario_id": "S4_minimal_resume_no_skills",
+          "completed": true,
+          "tools_called": [
+            "extract_resume_sections",
+            "retrieve_candidate_evidence",
+            "evaluate_resume_bullets",
+            "validate_supported_claims",
+            "calculate_skill_coverage",
+            "generate_clarification_questions",
+            "produce_final_report"
+          ],
+          "tools_skipped": [
+            "analyze_job_requirements"
+          ],
+          "expected_count": 3,
+          "unnecessary_calls": 4,
+          "selection_f1": 0.6,
+          "latency_ms": 2.226,
+          "human_confirmation_required": true
+        },
+        {
+          "scenario_id": "S5_evidence_and_no_jd",
+          "completed": true,
+          "tools_called": [
+            "extract_resume_sections",
+            "retrieve_candidate_evidence",
+            "evaluate_resume_bullets",
+            "validate_supported_claims",
+            "calculate_skill_coverage",
+            "generate_clarification_questions",
+            "produce_final_report"
+          ],
+          "tools_skipped": [
+            "analyze_job_requirements"
+          ],
+          "expected_count": 7,
+          "unnecessary_calls": 0,
+          "selection_f1": 1.0,
+          "latency_ms": 2.982,
+          "human_confirmation_required": false
+        }
+      ]
+    },
+    "orchestrator": {
+      "n_scenarios": 5,
+      "task_completion_rate": 1.0,
+      "avg_tool_selection_f1": 1.0,
+      "total_unnecessary_tool_calls": 0,
+      "avg_unnecessary_calls_per_task": 0.0,
+      "unsupported_recommendations": 0,
+      "model_request_count": 0,
+      "token_usage": 0,
+      "estimated_cost_usd": 0.0,
+      "latency": {
+        "count": 5,
+        "median_ms": 2.589,
+        "p95_ms": 3.9646,
+        "mean_ms": 2.7618,
+        "min_ms": 1.599,
+        "max_ms": 4.088
+      },
+      "per_scenario": [
+        {
+          "scenario_id": "S1_full_jd_and_evidence",
+          "completed": true,
+          "tools_called": [
+            "extract_resume_sections",
+            "analyze_job_requirements",
+            "retrieve_candidate_evidence",
+            "evaluate_resume_bullets",
+            "validate_supported_claims",
+            "calculate_skill_coverage",
+            "generate_clarification_questions",
+            "produce_final_report"
+          ],
+          "tools_skipped": [],
+          "expected_count": 8,
+          "unnecessary_calls": 0,
+          "selection_f1": 1.0,
+          "latency_ms": 4.088,
+          "human_confirmation_required": false
+        },
+        {
+          "scenario_id": "S2_resume_only_no_jd_no_evidence",
+          "completed": true,
+          "tools_called": [
+            "extract_resume_sections",
+            "evaluate_resume_bullets",
+            "calculate_skill_coverage",
+            "produce_final_report"
+          ],
+          "tools_skipped": [
+            "analyze_job_requirements",
+            "retrieve_candidate_evidence",
+            "validate_supported_claims",
+            "generate_clarification_questions"
+          ],
+          "expected_count": 4,
+          "unnecessary_calls": 0,
+          "selection_f1": 1.0,
+          "latency_ms": 1.599,
+          "human_confirmation_required": false
+        },
+        {
+          "scenario_id": "S3_jd_no_evidence",
+          "completed": true,
+          "tools_called": [
+            "extract_resume_sections",
+            "analyze_job_requirements",
+            "evaluate_resume_bullets",
+            "validate_supported_claims",
+            "calculate_skill_coverage",
+            "generate_clarification_questions",
+            "produce_final_report"
+          ],
+          "tools_skipped": [
+            "retrieve_candidate_evidence"
+          ],
+          "expected_count": 7,
+          "unnecessary_calls": 0,
+          "selection_f1": 1.0,
+          "latency_ms": 2.589,
+          "human_confirmation_required": false
+        },
+        {
+          "scenario_id": "S4_minimal_resume_no_skills",
+          "completed": true,
+          "tools_called": [
+            "extract_resume_sections",
+            "evaluate_resume_bullets",
+            "produce_final_report"
+          ],
+          "tools_skipped": [
+            "analyze_job_requirements",
+            "retrieve_candidate_evidence",
+            "validate_supported_claims",
+            "calculate_skill_coverage",
+            "generate_clarification_questions"
+          ],
+          "expected_count": 3,
+          "unnecessary_calls": 0,
+          "selection_f1": 1.0,
+          "latency_ms": 2.062,
+          "human_confirmation_required": false
+        },
+        {
+          "scenario_id": "S5_evidence_and_no_jd",
+          "completed": true,
+          "tools_called": [
+            "extract_resume_sections",
+            "retrieve_candidate_evidence",
+            "evaluate_resume_bullets",
+            "validate_supported_claims",
+            "calculate_skill_coverage",
+            "generate_clarification_questions",
+            "produce_final_report"
+          ],
+          "tools_skipped": [
+            "analyze_job_requirements"
+          ],
+          "expected_count": 7,
+          "unnecessary_calls": 0,
+          "selection_f1": 1.0,
+          "latency_ms": 3.471,
+          "human_confirmation_required": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "top_k": 3,
+  "embedding_backend": "deterministic_hashed_ngram",
+  "index_backend": "numpy_exact_cosine",
+  "graph_nodes": 22,
+  "graph_edges": 17,
+  "n_queries": 4,
+  "configurations": {
+    "dense": {
+      "recall_at_3": 0.5,
+      "mrr": 0.6667,
+      "evidence_completeness_rate": 0.0,
+      "false_association_rate": 0.75,
+      "graph_used_rate": 0.0,
+      "latency": {
+        "count": 4,
+        "median_ms": 0.2577,
+        "p95_ms": 0.3814,
+        "mean_ms": 0.2751,
+        "min_ms": 0.1853,
+        "max_ms": 0.3998
+      },
+      "per_query": [
+        {
+          "query_id": "MQ1_pytorch_retinal",
+          "retrieved_doc_ids": [
+            "doc_retinal_resume",
+            "doc_intern_api",
+            "doc_resnet_report"
+          ],
+          "required_doc_ids": [
+            "doc_pytorch_env",
+            "doc_resnet_report"
+          ],
+          "complete": false,
+          "false_associations": [],
+          "graph_used": false,
+          "graph_paths": []
+        },
+        {
+          "query_id": "MQ2_fastapi_intern",
+          "retrieved_doc_ids": [
+            "doc_intern_api",
+            "doc_distractor_web",
+            "doc_k8s_notes"
+          ],
+          "required_doc_ids": [
+            "doc_intern_api",
+            "doc_fastapi_spec"
+          ],
+          "complete": false,
+          "false_associations": [
+            "doc_distractor_web"
+          ],
+          "graph_used": false,
+          "graph_paths": []
+        },
+        {
+          "query_id": "MQ3_k8s_billing",
+          "retrieved_doc_ids": [
+            "doc_retinal_resume",
+            "doc_pytorch_env",
+            "doc_k8s_notes"
+          ],
+          "required_doc_ids": [
+            "doc_k8s_notes",
+            "doc_docker_build"
+          ],
+          "complete": false,
+          "false_associations": [
+            "doc_pytorch_env"
+          ],
+          "graph_used": false,
+          "graph_paths": []
+        },
+        {
+          "query_id": "MQ4_pytorch_only_hop",
+          "retrieved_doc_ids": [
+            "doc_resnet_report",
+            "doc_distractor_web",
+            "doc_docker_build"
+          ],
+          "required_doc_ids": [
+            "doc_pytorch_env",
+            "doc_resnet_report"
+          ],
+          "complete": false,
+          "false_associations": [
+            "doc_distractor_web"
+          ],
+          "graph_used": false,
+          "graph_paths": []
+        }
+      ]
+    },
+    "hybrid": {
+      "recall_at_3": 0.625,
+      "mrr": 0.875,
+      "evidence_completeness_rate": 0.25,
+      "false_association_rate": 0.75,
+      "graph_used_rate": 0.0,
+      "latency": {
+        "count": 4,
+        "median_ms": 0.3643,
+        "p95_ms": 0.4268,
+        "mean_ms": 0.3525,
+        "min_ms": 0.2529,
+        "max_ms": 0.4285
+      },
+      "per_query": [
+        {
+          "query_id": "MQ1_pytorch_retinal",
+          "retrieved_doc_ids": [
+            "doc_retinal_resume",
+            "doc_resnet_report",
+            "doc_intern_api"
+          ],
+          "required_doc_ids": [
+            "doc_pytorch_env",
+            "doc_resnet_report"
+          ],
+          "complete": false,
+          "false_associations": [],
+          "graph_used": false,
+          "graph_paths": []
+        },
+        {
+          "query_id": "MQ2_fastapi_intern",
+          "retrieved_doc_ids": [
+            "doc_intern_api",
+            "doc_fastapi_spec",
+            "doc_distractor_web"
+          ],
+          "required_doc_ids": [
+            "doc_intern_api",
+            "doc_fastapi_spec"
+          ],
+          "complete": true,
+          "false_associations": [
+            "doc_distractor_web"
+          ],
+          "graph_used": false,
+          "graph_paths": []
+        },
+        {
+          "query_id": "MQ3_k8s_billing",
+          "retrieved_doc_ids": [
+            "doc_k8s_notes",
+            "doc_retinal_resume",
+            "doc_pytorch_env"
+          ],
+          "required_doc_ids": [
+            "doc_k8s_notes",
+            "doc_docker_build"
+          ],
+          "complete": false,
+          "false_associations": [
+            "doc_pytorch_env"
+          ],
+          "graph_used": false,
+          "graph_paths": []
+        },
+        {
+          "query_id": "MQ4_pytorch_only_hop",
+          "retrieved_doc_ids": [
+            "doc_resnet_report",
+            "doc_distractor_web",
+            "doc_docker_build"
+          ],
+          "required_doc_ids": [
+            "doc_pytorch_env",
+            "doc_resnet_report"
+          ],
+          "complete": false,
+          "false_associations": [
+            "doc_distractor_web"
+          ],
+          "graph_used": false,
+          "graph_paths": []
+        }
+      ]
+    },
+    "graph_assisted": {
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "evidence_completeness_rate": 1.0,
+      "false_association_rate": 0.5,
+      "graph_used_rate": 1.0,
+      "latency": {
+        "count": 4,
+        "median_ms": 0.4261,
+        "p95_ms": 0.5863,
+        "mean_ms": 0.4598,
+        "min_ms": 0.3734,
+        "max_ms": 0.6133
+      },
+      "per_query": [
+        {
+          "query_id": "MQ1_pytorch_retinal",
+          "retrieved_doc_ids": [
+            "doc_pytorch_env",
+            "doc_resnet_report",
+            "doc_retinal_resume"
+          ],
+          "required_doc_ids": [
+            "doc_pytorch_env",
+            "doc_resnet_report"
+          ],
+          "complete": true,
+          "false_associations": [],
+          "graph_used": true,
+          "graph_paths": [
+            "PyTorch --[TECHNOLOGY_IMPLEMENTS_SKILL]--> ResNet-18 --[DOCUMENT_SUPPORTS_CLAIM]--> training_notebook_readme.md",
+            "Retinal Disease Detection --[PROJECT_USES_SKILL]--> ResNet-18 --[DOCUMENT_SUPPORTS_CLAIM]--> training_notebook_readme.md",
+            "PyTorch --[TECHNOLOGY_IMPLEMENTS_SKILL]--> ResNet-18 --[PROJECT_USES_SKILL]--> Retinal Disease Detection --[ACHIEVEMENT_BELONGS_TO_PROJECT]--> 0.91 validation AUC on 3,200 fundus images"
+          ]
+        },
+        {
+          "query_id": "MQ2_fastapi_intern",
+          "retrieved_doc_ids": [
+            "doc_intern_api",
+            "doc_fastapi_spec",
+            "doc_distractor_web"
+          ],
+          "required_doc_ids": [
+            "doc_intern_api",
+            "doc_fastapi_spec"
+          ],
+          "complete": true,
+          "false_associations": [
+            "doc_distractor_web"
+          ],
+          "graph_used": true,
+          "graph_paths": [
+            "FastAPI --[INTERNSHIP_DEMONSTRATES_SKILL]--> Summer Backend Internship --[DOCUMENT_SUPPORTS_CLAIM]--> internship_summary.pdf",
+            "FastAPI --[INTERNSHIP_DEMONSTRATES_SKILL]--> Summer Backend Internship --[DOCUMENT_SUPPORTS_CLAIM]--> order_service_openapi.md",
+            "FastAPI --[REQUIREMENT_EXPECTS_SKILL]--> FastAPI --[INTERNSHIP_DEMONSTRATES_SKILL]--> Summer Backend Internship --[DOCUMENT_SUPPORTS_CLAIM]--> internship_summary.pdf"
+          ]
+        },
+        {
+          "query_id": "MQ3_k8s_billing",
+          "retrieved_doc_ids": [
+            "doc_k8s_notes",
+            "doc_docker_build",
+            "doc_retinal_resume"
+          ],
+          "required_doc_ids": [
+            "doc_k8s_notes",
+            "doc_docker_build"
+          ],
+          "complete": true,
+          "false_associations": [],
+          "graph_used": true,
+          "graph_paths": [
+            "Kubernetes --[PROJECT_USES_SKILL]--> Billing API --[DOCUMENT_SUPPORTS_CLAIM]--> staging_rollout_notes.md",
+            "Kubernetes --[PROJECT_USES_SKILL]--> Billing API --[PROJECT_USES_SKILL]--> Docker --[DOCUMENT_SUPPORTS_CLAIM]--> billing_dockerfile_doc.md",
+            "Kubernetes --[REQUIREMENT_EXPECTS_SKILL]--> Kubernetes --[PROJECT_USES_SKILL]--> Billing API --[DOCUMENT_SUPPORTS_CLAIM]--> staging_rollout_notes.md"
+          ]
+        },
+        {
+          "query_id": "MQ4_pytorch_only_hop",
+          "retrieved_doc_ids": [
+            "doc_pytorch_env",
+            "doc_resnet_report",
+            "doc_distractor_web"
+          ],
+          "required_doc_ids": [
+            "doc_pytorch_env",
+            "doc_resnet_report"
+          ],
+          "complete": true,
+          "false_associations": [
+            "doc_distractor_web"
+          ],
+          "graph_used": true,
+          "graph_paths": [
+            "PyTorch --[TECHNOLOGY_IMPLEMENTS_SKILL]--> ResNet-18 --[DOCUMENT_SUPPORTS_CLAIM]--> training_notebook_readme.md",
+            "PyTorch --[TECHNOLOGY_IMPLEMENTS_SKILL]--> ResNet-18 --[PROJECT_USES_SKILL]--> Retinal Disease Detection --[ACHIEVEMENT_BELONGS_TO_PROJECT]--> 0.91 validation AUC on 3,200 fundus images",
+            "PyTorch --[REQUIREMENT_EXPECTS_SKILL]--> PyTorch --[TECHNOLOGY_IMPLEMENTS_SKILL]--> ResNet-18 --[DOCUMENT_SUPPORTS_CLAIM]--> training_notebook_readme.md"
+          ]
+        }
+      ]
+    }
+  }
+}

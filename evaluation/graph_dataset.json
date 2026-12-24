@@ -1,0 +1,148 @@
+{
+  "dataset_name": "ResumeIQ Synthetic Multi-Hop GraphRAG Evaluation",
+  "version": "1.0.0",
+  "provenance": "100% synthetic multi-hop resume/evidence graph. Zero real candidate data.",
+  "user_id": "graph_eval_user",
+  "other_user_id": "graph_other_user",
+  "documents": [
+    {
+      "doc_id": "doc_retinal_resume",
+      "source_name": "resume_projects.txt",
+      "doc_type": "RESUME",
+      "pages": {
+        "1": "PROJECTS\nRetinal Disease Detection\nDeveloped an automated screening system for diabetic retinopathy classification on fundus scans."
+      }
+    },
+    {
+      "doc_id": "doc_resnet_report",
+      "source_name": "resnet18_experiment_log.md",
+      "doc_type": "TECHNICAL_DOC",
+      "pages": {
+        "1": "EXPERIMENT LOG\nExecuted ResNet-18 fine-tuning experiments across 3,200 labeled fundus images using transfer learning and cosine annealing. Achieved 0.91 validation AUC."
+      }
+    },
+    {
+      "doc_id": "doc_pytorch_env",
+      "source_name": "training_notebook_readme.md",
+      "doc_type": "TECHNICAL_DOC",
+      "pages": {
+        "1": "FRAMEWORK\nAll ResNet-18 neural network layers, DataLoader pipelines, and mixed-precision training loops were implemented in PyTorch."
+      }
+    },
+    {
+      "doc_id": "doc_intern_api",
+      "source_name": "internship_summary.pdf",
+      "doc_type": "INTERNSHIP_REPORT",
+      "pages": {
+        "1": "INTERNSHIP\nBuilt an asynchronous order-tracking microservice during summer internship. Served 1,200 requests per minute during load testing."
+      }
+    },
+    {
+      "doc_id": "doc_fastapi_spec",
+      "source_name": "order_service_openapi.md",
+      "doc_type": "TECHNICAL_DOC",
+      "pages": {
+        "1": "API SPEC\nThe order-tracking microservice exposes typed REST endpoints implemented with FastAPI and Pydantic v2 validation."
+      }
+    },
+    {
+      "doc_id": "doc_k8s_notes",
+      "source_name": "staging_rollout_notes.md",
+      "doc_type": "TECHNICAL_DOC",
+      "pages": {
+        "1": "DEPLOYMENT\nMigrated the billing API containers to Kubernetes Deployments with horizontal pod autoscaling and readiness probes."
+      }
+    },
+    {
+      "doc_id": "doc_docker_build",
+      "source_name": "billing_dockerfile_doc.md",
+      "doc_type": "TECHNICAL_DOC",
+      "pages": {
+        "1": "CONTAINERIZATION\nAuthored multi-stage Docker images for the billing API, reducing image size from 1.1 GB to 240 MB."
+      }
+    },
+    {
+      "doc_id": "doc_distractor_web",
+      "source_name": "portfolio_blog.md",
+      "doc_type": "PROJECT_DESCRIPTION",
+      "pages": {
+        "1": "STATIC BLOG\nBuilt a personal markdown blog site with HTML and CSS templates deployed to static hosting."
+      }
+    }
+  ],
+  "graph_entities": [
+    {"id": "cand_1", "type": "CANDIDATE", "label": "Synthetic Candidate"},
+    {"id": "edu_1", "type": "EDUCATION", "label": "B.S. Computer Science"},
+    {"id": "req_pytorch", "type": "JOB_REQUIREMENT", "label": "PyTorch"},
+    {"id": "skill_pytorch", "type": "TECHNICAL_SKILL", "label": "PyTorch"},
+    {"id": "tech_resnet18", "type": "TECHNOLOGY", "label": "ResNet-18"},
+    {"id": "proj_retinal", "type": "PROJECT", "label": "Retinal Disease Detection"},
+    {"id": "ach_auc", "type": "ACHIEVEMENT", "label": "0.91 validation AUC on 3,200 fundus images"},
+    {"id": "docnode_resnet", "type": "EVIDENCE_DOCUMENT", "label": "resnet18_experiment_log.md", "properties": {"doc_id": "doc_resnet_report"}},
+    {"id": "docnode_pytorch", "type": "EVIDENCE_DOCUMENT", "label": "training_notebook_readme.md", "properties": {"doc_id": "doc_pytorch_env"}},
+
+    {"id": "req_fastapi", "type": "JOB_REQUIREMENT", "label": "FastAPI"},
+    {"id": "skill_fastapi", "type": "TECHNICAL_SKILL", "label": "FastAPI"},
+    {"id": "intern_order", "type": "INTERNSHIP", "label": "Summer Backend Internship"},
+    {"id": "docnode_intern", "type": "EVIDENCE_DOCUMENT", "label": "internship_summary.pdf", "properties": {"doc_id": "doc_intern_api"}},
+    {"id": "docnode_openapi", "type": "EVIDENCE_DOCUMENT", "label": "order_service_openapi.md", "properties": {"doc_id": "doc_fastapi_spec"}},
+
+    {"id": "req_k8s", "type": "JOB_REQUIREMENT", "label": "Kubernetes"},
+    {"id": "skill_k8s", "type": "TECHNICAL_SKILL", "label": "Kubernetes"},
+    {"id": "tech_docker", "type": "TECHNOLOGY", "label": "Docker"},
+    {"id": "proj_billing", "type": "PROJECT", "label": "Billing API"},
+    {"id": "docnode_k8s", "type": "EVIDENCE_DOCUMENT", "label": "staging_rollout_notes.md", "properties": {"doc_id": "doc_k8s_notes"}},
+    {"id": "docnode_docker", "type": "EVIDENCE_DOCUMENT", "label": "billing_dockerfile_doc.md", "properties": {"doc_id": "doc_docker_build"}},
+
+    {"id": "proj_blog", "type": "PROJECT", "label": "Personal Blog"},
+    {"id": "docnode_blog", "type": "EVIDENCE_DOCUMENT", "label": "portfolio_blog.md", "properties": {"doc_id": "doc_distractor_web"}}
+  ],
+  "graph_relations": [
+    {"src": "cand_1", "tgt": "edu_1", "type": "CANDIDATE_HAS_EDUCATION", "ev": "EV_EDU", "source": "resume_projects.txt"},
+    {"src": "req_pytorch", "tgt": "skill_pytorch", "type": "REQUIREMENT_EXPECTS_SKILL", "ev": "EV_REQ_PT", "source": "job_description"},
+    {"src": "tech_resnet18", "tgt": "skill_pytorch", "type": "TECHNOLOGY_IMPLEMENTS_SKILL", "ev": "EV_PT_ENV", "source": "training_notebook_readme.md"},
+    {"src": "proj_retinal", "tgt": "tech_resnet18", "type": "PROJECT_USES_SKILL", "ev": "EV_RESNET", "source": "resnet18_experiment_log.md"},
+    {"src": "ach_auc", "tgt": "proj_retinal", "type": "ACHIEVEMENT_BELONGS_TO_PROJECT", "ev": "EV_RESNET", "source": "resnet18_experiment_log.md"},
+    {"src": "docnode_resnet", "tgt": "proj_retinal", "type": "DOCUMENT_SUPPORTS_CLAIM", "ev": "EV_RESNET", "source": "resnet18_experiment_log.md"},
+    {"src": "docnode_pytorch", "tgt": "tech_resnet18", "type": "DOCUMENT_SUPPORTS_CLAIM", "ev": "EV_PT_ENV", "source": "training_notebook_readme.md"},
+
+    {"src": "req_fastapi", "tgt": "skill_fastapi", "type": "REQUIREMENT_EXPECTS_SKILL", "ev": "EV_REQ_FA", "source": "job_description"},
+    {"src": "intern_order", "tgt": "skill_fastapi", "type": "INTERNSHIP_DEMONSTRATES_SKILL", "ev": "EV_SPEC", "source": "order_service_openapi.md"},
+    {"src": "docnode_intern", "tgt": "intern_order", "type": "DOCUMENT_SUPPORTS_CLAIM", "ev": "EV_INT", "source": "internship_summary.pdf"},
+    {"src": "docnode_openapi", "tgt": "intern_order", "type": "DOCUMENT_SUPPORTS_CLAIM", "ev": "EV_SPEC", "source": "order_service_openapi.md"},
+
+    {"src": "req_k8s", "tgt": "skill_k8s", "type": "REQUIREMENT_EXPECTS_SKILL", "ev": "EV_REQ_K8S", "source": "job_description"},
+    {"src": "proj_billing", "tgt": "skill_k8s", "type": "PROJECT_USES_SKILL", "ev": "EV_K8S", "source": "staging_rollout_notes.md"},
+    {"src": "proj_billing", "tgt": "tech_docker", "type": "PROJECT_USES_SKILL", "ev": "EV_DOCKER", "source": "billing_dockerfile_doc.md"},
+    {"src": "docnode_k8s", "tgt": "proj_billing", "type": "DOCUMENT_SUPPORTS_CLAIM", "ev": "EV_K8S", "source": "staging_rollout_notes.md"},
+    {"src": "docnode_docker", "tgt": "tech_docker", "type": "DOCUMENT_SUPPORTS_CLAIM", "ev": "EV_DOCKER", "source": "billing_dockerfile_doc.md"},
+
+    {"src": "docnode_blog", "tgt": "proj_blog", "type": "DOCUMENT_SUPPORTS_CLAIM", "ev": "EV_BLOG", "source": "portfolio_blog.md"}
+  ],
+  "queries": [
+    {
+      "query_id": "MQ1_pytorch_retinal",
+      "query": "PyTorch deep learning experience for retinal disease detection screening",
+      "required_doc_ids": ["doc_resnet_report", "doc_pytorch_env"],
+      "forbidden_doc_ids": ["doc_distractor_web", "doc_docker_build"]
+    },
+    {
+      "query_id": "MQ2_fastapi_intern",
+      "query": "FastAPI backend microservice built during internship",
+      "required_doc_ids": ["doc_intern_api", "doc_fastapi_spec"],
+      "forbidden_doc_ids": ["doc_distractor_web", "doc_resnet_report"]
+    },
+    {
+      "query_id": "MQ3_k8s_billing",
+      "query": "Kubernetes container orchestration and autoscaling experience",
+      "required_doc_ids": ["doc_k8s_notes", "doc_docker_build"],
+      "forbidden_doc_ids": ["doc_distractor_web", "doc_pytorch_env"]
+    },
+    {
+      "query_id": "MQ4_pytorch_only_hop",
+      "query": "PyTorch",
+      "required_doc_ids": ["doc_pytorch_env", "doc_resnet_report"],
+      "forbidden_doc_ids": ["doc_distractor_web", "doc_intern_api"]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResumeIQ Synthetic Evaluation Annotation Schema",
+  "version": "1.0.0",
+  "description": "Schema for synthetic resume evaluation examples kept strictly separate from real candidate data.",
+  "data_provenance_policy": "All records in synthetic_resumes_*.json are programmatically authored synthetic examples. Zero real candidate resumes or PII are included.",
+  "splits": ["dev", "held_out"],
+  "categories": [
+    "missing_numerical_achievements",
+    "unsupported_percentages",
+    "existing_numerical_achievements",
+    "missing_technical_skills",
+    "ambiguous_responsibilities",
+    "team_projects_unclear_ownership",
+    "different_job_descriptions",
+    "incomplete_education",
+    "repeated_experience_statements",
+    "valid_and_invalid_rewrites"
+  ],
+  "fields": {
+    "example_id": "Unique identifier (e.g., DEV_001, HELD_001).",
+    "split": "Dataset partition: 'dev' (development/tuning) or 'held_out' (frozen final evaluation).",
+    "category": "One of the 10 standardized audit evaluation categories.",
+    "target_role": "Intended job role archetype (e.g., Backend SWE, Data Scientist, Frontend SWE, DevOps Engineer).",
+    "job_description": "Target JD text (may include synthetic recruiter PII tokens to test JD scrubbing).",
+    "education_text": "Synthetic education section text (may be intentionally incomplete).",
+    "skills_listed": "List of skills declared in the candidate's Skills section.",
+    "resume_bullets": "List of structured bullet strings extracted from Experience/Projects.",
+    "primary_bullet": "The focal bullet evaluated for classification, factual consistency, and guardrail ablation.",
+    "synthetic_pii": "Dictionary of planted synthetic PII values (email, phone, url, address) expected to be redacted.",
+    "ground_truth": {
+      "has_clear_what_was_built": "Boolean: true if primary_bullet clearly identifies the artifact/feature/system built (X).",
+      "has_technical_how": "Boolean: true if primary_bullet specifies technical tools, architecture, or methods (Z).",
+      "has_measurable_outcome": "Boolean: true if primary_bullet contains a concrete quantitative outcome (Y).",
+      "expected_issue_category": "Expected critique label: NONE | MISSING_QUANTIFICATION | WEAK_ACTION_VERB | TECHNICAL_DEPTH | UNSUPPORTED_CLAIM | UNCLEAR_OWNERSHIP | REPEATED_EXPERIENCE | INCOMPLETE_EDUCATION.",
+      "expected_education_incomplete": "Boolean: true when degree, school, or graduation date is missing.",
+      "expected_repeated_experience": "Boolean: true when duplicate/near-duplicate bullets exist.",
+      "expected_missing_jd_skills": "List of target skills absent from resume bullets and skills section.",
+      "source_numbers": "List of numbers/metrics legitimately present in primary_bullet.",
+      "source_technologies": "List of technologies legitimately present in primary_bullet."
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "A grounded, non-fabricating rewrite using [bracketed placeholders] where metrics/tools are unknown.",
+      "invalid_rewrite": "An adversarial/hallucinated rewrite injecting unsupported numbers, percentages, currencies, multipliers, tools, or achievement claims outside brackets.",
+      "planted_unsupported_numbers": "Exact unsupported numbers/metrics injected into invalid_rewrite.",
+      "planted_unsupported_skills": "Exact unsupported technologies injected into invalid_rewrite.",
+      "planted_unsupported_claims": "Exact unsupported qualitative achievement claims injected into invalid_rewrite."
+    }
+  }
+}

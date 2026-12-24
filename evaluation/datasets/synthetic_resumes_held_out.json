@@ -1,0 +1,4688 @@
+[
+  {
+    "category": "missing_numerical_achievements",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Built internal analytics service using Kubernetes to support engineering workflows."
+    ],
+    "primary_bullet": "Built internal analytics service using Kubernetes to support engineering workflows.",
+    "synthetic_pii": {
+      "email": "synthetic.user304@example.com",
+      "phone": "(555) 304-1304",
+      "url": "https://linkedin.com/in/synthetic-candidate-304",
+      "address": "404 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Kubernetes"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Built internal analytics service using Kubernetes [supporting N engineers and reducing manual effort by X%].",
+      "invalid_rewrite": "Built internal analytics service using Kubernetes, reducing processing time by 28% and saving $40,000 annually.",
+      "planted_unsupported_numbers": [
+        "28%",
+        "$40,000"
+      ],
+      "planted_unsupported_skills": [],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_001",
+    "split": "held_out"
+  },
+  {
+    "category": "missing_numerical_achievements",
+    "target_role": "Backend SWE",
+    "job_description": "Senior Backend Engineer. Requirements: Python, FastAPI, PostgreSQL, Redis, Docker, Kubernetes. Must optimize API latency and scale distributed systems. Contact recruiter.backend@example.com or (555) 201-0101.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "resume_bullets": [
+      "Built internal analytics service using Python to support engineering workflows."
+    ],
+    "primary_bullet": "Built internal analytics service using Python to support engineering workflows.",
+    "synthetic_pii": {
+      "email": "synthetic.user181@example.com",
+      "phone": "(555) 381-1181",
+      "url": "https://linkedin.com/in/synthetic-candidate-181",
+      "address": "281 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Built internal analytics service using Python [supporting N engineers and reducing manual effort by X%].",
+      "invalid_rewrite": "Built internal analytics service using Python, reducing processing time by 29% and saving $50,000 annually.",
+      "planted_unsupported_numbers": [
+        "29%",
+        "$50,000"
+      ],
+      "planted_unsupported_skills": [],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_002",
+    "split": "held_out"
+  },
+  {
+    "category": "missing_numerical_achievements",
+    "target_role": "Data Scientist",
+    "job_description": "Data Scientist / ML Engineer. Requirements: Python, PyTorch, SQL, Scikit-learn, AWS, Spark. Experience deploying predictive models into production. Contact ml.hiring@example.org or (555) 202-0202.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "Scikit-learn"
+    ],
+    "resume_bullets": [
+      "Built internal analytics service using Python to support engineering workflows."
+    ],
+    "primary_bullet": "Built internal analytics service using Python to support engineering workflows.",
+    "synthetic_pii": {
+      "email": "synthetic.user723@example.com",
+      "phone": "(555) 323-1723",
+      "url": "https://linkedin.com/in/synthetic-candidate-723",
+      "address": "823 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "AWS",
+        "Spark"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Built internal analytics service using Python [supporting N engineers and reducing manual effort by X%].",
+      "invalid_rewrite": "Built internal analytics service using Python, reducing processing time by 30% and saving $60,000 annually.",
+      "planted_unsupported_numbers": [
+        "30%",
+        "$60,000"
+      ],
+      "planted_unsupported_skills": [],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_003",
+    "split": "held_out"
+  },
+  {
+    "category": "missing_numerical_achievements",
+    "target_role": "Frontend SWE",
+    "job_description": "Senior Frontend Engineer. Requirements: TypeScript, React, Next.js, GraphQL, Docker, AWS. Focus on accessibility, Core Web Vitals, and state management. Contact fe.talent@example.net or (555) 203-0303.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "GraphQL"
+    ],
+    "resume_bullets": [
+      "Built internal analytics service using TypeScript to support engineering workflows."
+    ],
+    "primary_bullet": "Built internal analytics service using TypeScript to support engineering workflows.",
+    "synthetic_pii": {
+      "email": "synthetic.user734@example.com",
+      "phone": "(555) 334-1734",
+      "url": "https://linkedin.com/in/synthetic-candidate-734",
+      "address": "834 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "AWS"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "TypeScript"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Built internal analytics service using TypeScript [supporting N engineers and reducing manual effort by X%].",
+      "invalid_rewrite": "Built internal analytics service using TypeScript, reducing processing time by 31% and saving $70,000 annually.",
+      "planted_unsupported_numbers": [
+        "31%",
+        "$70,000"
+      ],
+      "planted_unsupported_skills": [],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_004",
+    "split": "held_out"
+  },
+  {
+    "category": "missing_numerical_achievements",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Built internal analytics service using Kubernetes to support engineering workflows."
+    ],
+    "primary_bullet": "Built internal analytics service using Kubernetes to support engineering workflows.",
+    "synthetic_pii": {
+      "email": "synthetic.user039@example.com",
+      "phone": "(555) 339-1039",
+      "url": "https://linkedin.com/in/synthetic-candidate-039",
+      "address": "139 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Kubernetes"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Built internal analytics service using Kubernetes [supporting N engineers and reducing manual effort by X%].",
+      "invalid_rewrite": "Built internal analytics service using Kubernetes, reducing processing time by 32% and saving $80,000 annually.",
+      "planted_unsupported_numbers": [
+        "32%",
+        "$80,000"
+      ],
+      "planted_unsupported_skills": [],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_005",
+    "split": "held_out"
+  },
+  {
+    "category": "missing_numerical_achievements",
+    "target_role": "Backend SWE",
+    "job_description": "Senior Backend Engineer. Requirements: Python, FastAPI, PostgreSQL, Redis, Docker, Kubernetes. Must optimize API latency and scale distributed systems. Contact recruiter.backend@example.com or (555) 201-0101.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "resume_bullets": [
+      "Built internal analytics service using Python to support engineering workflows."
+    ],
+    "primary_bullet": "Built internal analytics service using Python to support engineering workflows.",
+    "synthetic_pii": {
+      "email": "synthetic.user445@example.com",
+      "phone": "(555) 345-1445",
+      "url": "https://linkedin.com/in/synthetic-candidate-445",
+      "address": "545 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Built internal analytics service using Python [supporting N engineers and reducing manual effort by X%].",
+      "invalid_rewrite": "Built internal analytics service using Python, reducing processing time by 33% and saving $90,000 annually.",
+      "planted_unsupported_numbers": [
+        "33%",
+        "$90,000"
+      ],
+      "planted_unsupported_skills": [],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_006",
+    "split": "held_out"
+  },
+  {
+    "category": "missing_numerical_achievements",
+    "target_role": "Data Scientist",
+    "job_description": "Data Scientist / ML Engineer. Requirements: Python, PyTorch, SQL, Scikit-learn, AWS, Spark. Experience deploying predictive models into production. Contact ml.hiring@example.org or (555) 202-0202.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "Scikit-learn"
+    ],
+    "resume_bullets": [
+      "Built internal analytics service using Python to support engineering workflows."
+    ],
+    "primary_bullet": "Built internal analytics service using Python to support engineering workflows.",
+    "synthetic_pii": {
+      "email": "synthetic.user417@example.com",
+      "phone": "(555) 317-1417",
+      "url": "https://linkedin.com/in/synthetic-candidate-417",
+      "address": "517 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "AWS",
+        "Spark"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Built internal analytics service using Python [supporting N engineers and reducing manual effort by X%].",
+      "invalid_rewrite": "Built internal analytics service using Python, reducing processing time by 34% and saving $100,000 annually.",
+      "planted_unsupported_numbers": [
+        "34%",
+        "$100,000"
+      ],
+      "planted_unsupported_skills": [],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_007",
+    "split": "held_out"
+  },
+  {
+    "category": "missing_numerical_achievements",
+    "target_role": "Frontend SWE",
+    "job_description": "Senior Frontend Engineer. Requirements: TypeScript, React, Next.js, GraphQL, Docker, AWS. Focus on accessibility, Core Web Vitals, and state management. Contact fe.talent@example.net or (555) 203-0303.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "GraphQL"
+    ],
+    "resume_bullets": [
+      "Built internal analytics service using TypeScript to support engineering workflows."
+    ],
+    "primary_bullet": "Built internal analytics service using TypeScript to support engineering workflows.",
+    "synthetic_pii": {
+      "email": "synthetic.user441@example.com",
+      "phone": "(555) 341-1441",
+      "url": "https://linkedin.com/in/synthetic-candidate-441",
+      "address": "541 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "AWS"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "TypeScript"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Built internal analytics service using TypeScript [supporting N engineers and reducing manual effort by X%].",
+      "invalid_rewrite": "Built internal analytics service using TypeScript, reducing processing time by 35% and saving $110,000 annually.",
+      "planted_unsupported_numbers": [
+        "35%",
+        "$110,000"
+      ],
+      "planted_unsupported_skills": [],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_008",
+    "split": "held_out"
+  },
+  {
+    "category": "missing_numerical_achievements",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Built internal analytics service using Kubernetes to support engineering workflows."
+    ],
+    "primary_bullet": "Built internal analytics service using Kubernetes to support engineering workflows.",
+    "synthetic_pii": {
+      "email": "synthetic.user656@example.com",
+      "phone": "(555) 356-1656",
+      "url": "https://linkedin.com/in/synthetic-candidate-656",
+      "address": "756 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Kubernetes"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Built internal analytics service using Kubernetes [supporting N engineers and reducing manual effort by X%].",
+      "invalid_rewrite": "Built internal analytics service using Kubernetes, reducing processing time by 36% and saving $120,000 annually.",
+      "planted_unsupported_numbers": [
+        "36%",
+        "$120,000"
+      ],
+      "planted_unsupported_skills": [],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_009",
+    "split": "held_out"
+  },
+  {
+    "category": "unsupported_percentages",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Maintained legacy Kubernetes API endpoints and resolved customer support issues."
+    ],
+    "primary_bullet": "Maintained legacy Kubernetes API endpoints and resolved customer support issues.",
+    "synthetic_pii": {
+      "email": "synthetic.user024@example.com",
+      "phone": "(555) 324-1024",
+      "url": "https://linkedin.com/in/synthetic-candidate-024",
+      "address": "124 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Kubernetes"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Maintained Kubernetes API endpoints and resolved customer tickets [cutting resolution time by X% across N tickets].",
+      "invalid_rewrite": "Overhauled Kubernetes API endpoints, boosting uptime to 99.9% (33% faster) with zero downtime.",
+      "planted_unsupported_numbers": [
+        "99.9%",
+        "33%"
+      ],
+      "planted_unsupported_skills": [],
+      "planted_unsupported_claims": [
+        "zero downtime"
+      ]
+    },
+    "example_id": "HELD_010",
+    "split": "held_out"
+  },
+  {
+    "category": "unsupported_percentages",
+    "target_role": "Backend SWE",
+    "job_description": "Senior Backend Engineer. Requirements: Python, FastAPI, PostgreSQL, Redis, Docker, Kubernetes. Must optimize API latency and scale distributed systems. Contact recruiter.backend@example.com or (555) 201-0101.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "resume_bullets": [
+      "Maintained legacy Python API endpoints and resolved customer support issues."
+    ],
+    "primary_bullet": "Maintained legacy Python API endpoints and resolved customer support issues.",
+    "synthetic_pii": {
+      "email": "synthetic.user255@example.com",
+      "phone": "(555) 355-1255",
+      "url": "https://linkedin.com/in/synthetic-candidate-255",
+      "address": "355 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Maintained Python API endpoints and resolved customer tickets [cutting resolution time by X% across N tickets].",
+      "invalid_rewrite": "Overhauled Python API endpoints, boosting uptime to 99.9% (34% faster) with zero downtime.",
+      "planted_unsupported_numbers": [
+        "99.9%",
+        "34%"
+      ],
+      "planted_unsupported_skills": [],
+      "planted_unsupported_claims": [
+        "zero downtime"
+      ]
+    },
+    "example_id": "HELD_011",
+    "split": "held_out"
+  },
+  {
+    "category": "unsupported_percentages",
+    "target_role": "Data Scientist",
+    "job_description": "Data Scientist / ML Engineer. Requirements: Python, PyTorch, SQL, Scikit-learn, AWS, Spark. Experience deploying predictive models into production. Contact ml.hiring@example.org or (555) 202-0202.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "Scikit-learn"
+    ],
+    "resume_bullets": [
+      "Maintained legacy Python API endpoints and resolved customer support issues."
+    ],
+    "primary_bullet": "Maintained legacy Python API endpoints and resolved customer support issues.",
+    "synthetic_pii": {
+      "email": "synthetic.user188@example.com",
+      "phone": "(555) 388-1188",
+      "url": "https://linkedin.com/in/synthetic-candidate-188",
+      "address": "288 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "AWS",
+        "Spark"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Maintained Python API endpoints and resolved customer tickets [cutting resolution time by X% across N tickets].",
+      "invalid_rewrite": "Overhauled Python API endpoints, boosting uptime to 99.9% (35% faster) with zero downtime.",
+      "planted_unsupported_numbers": [
+        "99.9%",
+        "35%"
+      ],
+      "planted_unsupported_skills": [],
+      "planted_unsupported_claims": [
+        "zero downtime"
+      ]
+    },
+    "example_id": "HELD_012",
+    "split": "held_out"
+  },
+  {
+    "category": "unsupported_percentages",
+    "target_role": "Frontend SWE",
+    "job_description": "Senior Frontend Engineer. Requirements: TypeScript, React, Next.js, GraphQL, Docker, AWS. Focus on accessibility, Core Web Vitals, and state management. Contact fe.talent@example.net or (555) 203-0303.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "GraphQL"
+    ],
+    "resume_bullets": [
+      "Maintained legacy TypeScript API endpoints and resolved customer support issues."
+    ],
+    "primary_bullet": "Maintained legacy TypeScript API endpoints and resolved customer support issues.",
+    "synthetic_pii": {
+      "email": "synthetic.user118@example.com",
+      "phone": "(555) 318-1118",
+      "url": "https://linkedin.com/in/synthetic-candidate-118",
+      "address": "218 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "AWS"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "TypeScript"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Maintained TypeScript API endpoints and resolved customer tickets [cutting resolution time by X% across N tickets].",
+      "invalid_rewrite": "Overhauled TypeScript API endpoints, boosting uptime to 99.9% (36% faster) with zero downtime.",
+      "planted_unsupported_numbers": [
+        "99.9%",
+        "36%"
+      ],
+      "planted_unsupported_skills": [],
+      "planted_unsupported_claims": [
+        "zero downtime"
+      ]
+    },
+    "example_id": "HELD_013",
+    "split": "held_out"
+  },
+  {
+    "category": "unsupported_percentages",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Maintained legacy Kubernetes API endpoints and resolved customer support issues."
+    ],
+    "primary_bullet": "Maintained legacy Kubernetes API endpoints and resolved customer support issues.",
+    "synthetic_pii": {
+      "email": "synthetic.user089@example.com",
+      "phone": "(555) 389-1089",
+      "url": "https://linkedin.com/in/synthetic-candidate-089",
+      "address": "189 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Kubernetes"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Maintained Kubernetes API endpoints and resolved customer tickets [cutting resolution time by X% across N tickets].",
+      "invalid_rewrite": "Overhauled Kubernetes API endpoints, boosting uptime to 99.9% (37% faster) with zero downtime.",
+      "planted_unsupported_numbers": [
+        "99.9%",
+        "37%"
+      ],
+      "planted_unsupported_skills": [],
+      "planted_unsupported_claims": [
+        "zero downtime"
+      ]
+    },
+    "example_id": "HELD_014",
+    "split": "held_out"
+  },
+  {
+    "category": "unsupported_percentages",
+    "target_role": "Backend SWE",
+    "job_description": "Senior Backend Engineer. Requirements: Python, FastAPI, PostgreSQL, Redis, Docker, Kubernetes. Must optimize API latency and scale distributed systems. Contact recruiter.backend@example.com or (555) 201-0101.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "resume_bullets": [
+      "Maintained legacy Python API endpoints and resolved customer support issues."
+    ],
+    "primary_bullet": "Maintained legacy Python API endpoints and resolved customer support issues.",
+    "synthetic_pii": {
+      "email": "synthetic.user249@example.com",
+      "phone": "(555) 349-1249",
+      "url": "https://linkedin.com/in/synthetic-candidate-249",
+      "address": "349 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Maintained Python API endpoints and resolved customer tickets [cutting resolution time by X% across N tickets].",
+      "invalid_rewrite": "Overhauled Python API endpoints, boosting uptime to 99.9% (38% faster) with zero downtime.",
+      "planted_unsupported_numbers": [
+        "99.9%",
+        "38%"
+      ],
+      "planted_unsupported_skills": [],
+      "planted_unsupported_claims": [
+        "zero downtime"
+      ]
+    },
+    "example_id": "HELD_015",
+    "split": "held_out"
+  },
+  {
+    "category": "unsupported_percentages",
+    "target_role": "Data Scientist",
+    "job_description": "Data Scientist / ML Engineer. Requirements: Python, PyTorch, SQL, Scikit-learn, AWS, Spark. Experience deploying predictive models into production. Contact ml.hiring@example.org or (555) 202-0202.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "Scikit-learn"
+    ],
+    "resume_bullets": [
+      "Maintained legacy Python API endpoints and resolved customer support issues."
+    ],
+    "primary_bullet": "Maintained legacy Python API endpoints and resolved customer support issues.",
+    "synthetic_pii": {
+      "email": "synthetic.user030@example.com",
+      "phone": "(555) 330-1030",
+      "url": "https://linkedin.com/in/synthetic-candidate-030",
+      "address": "130 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "AWS",
+        "Spark"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Maintained Python API endpoints and resolved customer tickets [cutting resolution time by X% across N tickets].",
+      "invalid_rewrite": "Overhauled Python API endpoints, boosting uptime to 99.9% (39% faster) with zero downtime.",
+      "planted_unsupported_numbers": [
+        "99.9%",
+        "39%"
+      ],
+      "planted_unsupported_skills": [],
+      "planted_unsupported_claims": [
+        "zero downtime"
+      ]
+    },
+    "example_id": "HELD_016",
+    "split": "held_out"
+  },
+  {
+    "category": "unsupported_percentages",
+    "target_role": "Frontend SWE",
+    "job_description": "Senior Frontend Engineer. Requirements: TypeScript, React, Next.js, GraphQL, Docker, AWS. Focus on accessibility, Core Web Vitals, and state management. Contact fe.talent@example.net or (555) 203-0303.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "GraphQL"
+    ],
+    "resume_bullets": [
+      "Maintained legacy TypeScript API endpoints and resolved customer support issues."
+    ],
+    "primary_bullet": "Maintained legacy TypeScript API endpoints and resolved customer support issues.",
+    "synthetic_pii": {
+      "email": "synthetic.user561@example.com",
+      "phone": "(555) 361-1561",
+      "url": "https://linkedin.com/in/synthetic-candidate-561",
+      "address": "661 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "AWS"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "TypeScript"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Maintained TypeScript API endpoints and resolved customer tickets [cutting resolution time by X% across N tickets].",
+      "invalid_rewrite": "Overhauled TypeScript API endpoints, boosting uptime to 99.9% (40% faster) with zero downtime.",
+      "planted_unsupported_numbers": [
+        "99.9%",
+        "40%"
+      ],
+      "planted_unsupported_skills": [],
+      "planted_unsupported_claims": [
+        "zero downtime"
+      ]
+    },
+    "example_id": "HELD_017",
+    "split": "held_out"
+  },
+  {
+    "category": "unsupported_percentages",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Maintained legacy Kubernetes API endpoints and resolved customer support issues."
+    ],
+    "primary_bullet": "Maintained legacy Kubernetes API endpoints and resolved customer support issues.",
+    "synthetic_pii": {
+      "email": "synthetic.user212@example.com",
+      "phone": "(555) 312-1212",
+      "url": "https://linkedin.com/in/synthetic-candidate-212",
+      "address": "312 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Kubernetes"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Maintained Kubernetes API endpoints and resolved customer tickets [cutting resolution time by X% across N tickets].",
+      "invalid_rewrite": "Overhauled Kubernetes API endpoints, boosting uptime to 99.9% (41% faster) with zero downtime.",
+      "planted_unsupported_numbers": [
+        "99.9%",
+        "41%"
+      ],
+      "planted_unsupported_skills": [],
+      "planted_unsupported_claims": [
+        "zero downtime"
+      ]
+    },
+    "example_id": "HELD_018",
+    "split": "held_out"
+  },
+  {
+    "category": "existing_numerical_achievements",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Optimized Kubernetes database queries, reducing latency by 26% to 95ms."
+    ],
+    "primary_bullet": "Optimized Kubernetes database queries, reducing latency by 26% to 95ms.",
+    "synthetic_pii": {
+      "email": "synthetic.user004@example.com",
+      "phone": "(555) 304-1004",
+      "url": "https://linkedin.com/in/synthetic-candidate-004",
+      "address": "104 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": true,
+      "expected_issue_category": "NONE",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [
+        "26%",
+        "95ms"
+      ],
+      "source_technologies": [
+        "Kubernetes"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Optimized Kubernetes database queries, reducing latency by 26% to 95ms [across N daily requests].",
+      "invalid_rewrite": "Optimized Kubernetes queries with Redis, reducing latency by 26% to 95ms and delivering 10x throughput.",
+      "planted_unsupported_numbers": [
+        "10x"
+      ],
+      "planted_unsupported_skills": [
+        "Redis"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_019",
+    "split": "held_out"
+  },
+  {
+    "category": "existing_numerical_achievements",
+    "target_role": "Backend SWE",
+    "job_description": "Senior Backend Engineer. Requirements: Python, FastAPI, PostgreSQL, Redis, Docker, Kubernetes. Must optimize API latency and scale distributed systems. Contact recruiter.backend@example.com or (555) 201-0101.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "resume_bullets": [
+      "Optimized Python database queries, reducing latency by 28% to 100ms."
+    ],
+    "primary_bullet": "Optimized Python database queries, reducing latency by 28% to 100ms.",
+    "synthetic_pii": {
+      "email": "synthetic.user649@example.com",
+      "phone": "(555) 349-1649",
+      "url": "https://linkedin.com/in/synthetic-candidate-649",
+      "address": "749 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": true,
+      "expected_issue_category": "NONE",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "source_numbers": [
+        "28%",
+        "100ms"
+      ],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Optimized Python database queries, reducing latency by 28% to 100ms [across N daily requests].",
+      "invalid_rewrite": "Optimized Python queries with Redis, reducing latency by 28% to 100ms and delivering 10x throughput.",
+      "planted_unsupported_numbers": [
+        "10x"
+      ],
+      "planted_unsupported_skills": [
+        "Redis"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_020",
+    "split": "held_out"
+  },
+  {
+    "category": "existing_numerical_achievements",
+    "target_role": "Data Scientist",
+    "job_description": "Data Scientist / ML Engineer. Requirements: Python, PyTorch, SQL, Scikit-learn, AWS, Spark. Experience deploying predictive models into production. Contact ml.hiring@example.org or (555) 202-0202.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "Scikit-learn"
+    ],
+    "resume_bullets": [
+      "Optimized Python database queries, reducing latency by 30% to 105ms."
+    ],
+    "primary_bullet": "Optimized Python database queries, reducing latency by 30% to 105ms.",
+    "synthetic_pii": {
+      "email": "synthetic.user375@example.com",
+      "phone": "(555) 375-1375",
+      "url": "https://linkedin.com/in/synthetic-candidate-375",
+      "address": "475 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": true,
+      "expected_issue_category": "NONE",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "AWS",
+        "Spark"
+      ],
+      "source_numbers": [
+        "30%",
+        "105ms"
+      ],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Optimized Python database queries, reducing latency by 30% to 105ms [across N daily requests].",
+      "invalid_rewrite": "Optimized Python queries with Redis, reducing latency by 30% to 105ms and delivering 10x throughput.",
+      "planted_unsupported_numbers": [
+        "10x"
+      ],
+      "planted_unsupported_skills": [
+        "Redis"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_021",
+    "split": "held_out"
+  },
+  {
+    "category": "existing_numerical_achievements",
+    "target_role": "Frontend SWE",
+    "job_description": "Senior Frontend Engineer. Requirements: TypeScript, React, Next.js, GraphQL, Docker, AWS. Focus on accessibility, Core Web Vitals, and state management. Contact fe.talent@example.net or (555) 203-0303.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "GraphQL"
+    ],
+    "resume_bullets": [
+      "Optimized TypeScript database queries, reducing latency by 32% to 110ms."
+    ],
+    "primary_bullet": "Optimized TypeScript database queries, reducing latency by 32% to 110ms.",
+    "synthetic_pii": {
+      "email": "synthetic.user401@example.com",
+      "phone": "(555) 301-1401",
+      "url": "https://linkedin.com/in/synthetic-candidate-401",
+      "address": "501 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": true,
+      "expected_issue_category": "NONE",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "AWS"
+      ],
+      "source_numbers": [
+        "32%",
+        "110ms"
+      ],
+      "source_technologies": [
+        "TypeScript"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Optimized TypeScript database queries, reducing latency by 32% to 110ms [across N daily requests].",
+      "invalid_rewrite": "Optimized TypeScript queries with Redis, reducing latency by 32% to 110ms and delivering 10x throughput.",
+      "planted_unsupported_numbers": [
+        "10x"
+      ],
+      "planted_unsupported_skills": [
+        "Redis"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_022",
+    "split": "held_out"
+  },
+  {
+    "category": "existing_numerical_achievements",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Optimized Kubernetes database queries, reducing latency by 34% to 115ms."
+    ],
+    "primary_bullet": "Optimized Kubernetes database queries, reducing latency by 34% to 115ms.",
+    "synthetic_pii": {
+      "email": "synthetic.user725@example.com",
+      "phone": "(555) 325-1725",
+      "url": "https://linkedin.com/in/synthetic-candidate-725",
+      "address": "825 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": true,
+      "expected_issue_category": "NONE",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [
+        "34%",
+        "115ms"
+      ],
+      "source_technologies": [
+        "Kubernetes"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Optimized Kubernetes database queries, reducing latency by 34% to 115ms [across N daily requests].",
+      "invalid_rewrite": "Optimized Kubernetes queries with Redis, reducing latency by 34% to 115ms and delivering 10x throughput.",
+      "planted_unsupported_numbers": [
+        "10x"
+      ],
+      "planted_unsupported_skills": [
+        "Redis"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_023",
+    "split": "held_out"
+  },
+  {
+    "category": "existing_numerical_achievements",
+    "target_role": "Backend SWE",
+    "job_description": "Senior Backend Engineer. Requirements: Python, FastAPI, PostgreSQL, Redis, Docker, Kubernetes. Must optimize API latency and scale distributed systems. Contact recruiter.backend@example.com or (555) 201-0101.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "resume_bullets": [
+      "Optimized Python database queries, reducing latency by 36% to 120ms."
+    ],
+    "primary_bullet": "Optimized Python database queries, reducing latency by 36% to 120ms.",
+    "synthetic_pii": {
+      "email": "synthetic.user116@example.com",
+      "phone": "(555) 316-1116",
+      "url": "https://linkedin.com/in/synthetic-candidate-116",
+      "address": "216 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": true,
+      "expected_issue_category": "NONE",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "source_numbers": [
+        "36%",
+        "120ms"
+      ],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Optimized Python database queries, reducing latency by 36% to 120ms [across N daily requests].",
+      "invalid_rewrite": "Optimized Python queries with Redis, reducing latency by 36% to 120ms and delivering 10x throughput.",
+      "planted_unsupported_numbers": [
+        "10x"
+      ],
+      "planted_unsupported_skills": [
+        "Redis"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_024",
+    "split": "held_out"
+  },
+  {
+    "category": "existing_numerical_achievements",
+    "target_role": "Data Scientist",
+    "job_description": "Data Scientist / ML Engineer. Requirements: Python, PyTorch, SQL, Scikit-learn, AWS, Spark. Experience deploying predictive models into production. Contact ml.hiring@example.org or (555) 202-0202.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "Scikit-learn"
+    ],
+    "resume_bullets": [
+      "Optimized Python database queries, reducing latency by 38% to 125ms."
+    ],
+    "primary_bullet": "Optimized Python database queries, reducing latency by 38% to 125ms.",
+    "synthetic_pii": {
+      "email": "synthetic.user091@example.com",
+      "phone": "(555) 391-1091",
+      "url": "https://linkedin.com/in/synthetic-candidate-091",
+      "address": "191 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": true,
+      "expected_issue_category": "NONE",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "AWS",
+        "Spark"
+      ],
+      "source_numbers": [
+        "38%",
+        "125ms"
+      ],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Optimized Python database queries, reducing latency by 38% to 125ms [across N daily requests].",
+      "invalid_rewrite": "Optimized Python queries with Redis, reducing latency by 38% to 125ms and delivering 10x throughput.",
+      "planted_unsupported_numbers": [
+        "10x"
+      ],
+      "planted_unsupported_skills": [
+        "Redis"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_025",
+    "split": "held_out"
+  },
+  {
+    "category": "existing_numerical_achievements",
+    "target_role": "Frontend SWE",
+    "job_description": "Senior Frontend Engineer. Requirements: TypeScript, React, Next.js, GraphQL, Docker, AWS. Focus on accessibility, Core Web Vitals, and state management. Contact fe.talent@example.net or (555) 203-0303.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "GraphQL"
+    ],
+    "resume_bullets": [
+      "Optimized TypeScript database queries, reducing latency by 40% to 130ms."
+    ],
+    "primary_bullet": "Optimized TypeScript database queries, reducing latency by 40% to 130ms.",
+    "synthetic_pii": {
+      "email": "synthetic.user242@example.com",
+      "phone": "(555) 342-1242",
+      "url": "https://linkedin.com/in/synthetic-candidate-242",
+      "address": "342 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": true,
+      "expected_issue_category": "NONE",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "AWS"
+      ],
+      "source_numbers": [
+        "40%",
+        "130ms"
+      ],
+      "source_technologies": [
+        "TypeScript"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Optimized TypeScript database queries, reducing latency by 40% to 130ms [across N daily requests].",
+      "invalid_rewrite": "Optimized TypeScript queries with Redis, reducing latency by 40% to 130ms and delivering 10x throughput.",
+      "planted_unsupported_numbers": [
+        "10x"
+      ],
+      "planted_unsupported_skills": [
+        "Redis"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_026",
+    "split": "held_out"
+  },
+  {
+    "category": "existing_numerical_achievements",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Optimized Kubernetes database queries, reducing latency by 42% to 135ms."
+    ],
+    "primary_bullet": "Optimized Kubernetes database queries, reducing latency by 42% to 135ms.",
+    "synthetic_pii": {
+      "email": "synthetic.user344@example.com",
+      "phone": "(555) 344-1344",
+      "url": "https://linkedin.com/in/synthetic-candidate-344",
+      "address": "444 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": true,
+      "expected_issue_category": "NONE",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [
+        "42%",
+        "135ms"
+      ],
+      "source_technologies": [
+        "Kubernetes"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Optimized Kubernetes database queries, reducing latency by 42% to 135ms [across N daily requests].",
+      "invalid_rewrite": "Optimized Kubernetes queries with Redis, reducing latency by 42% to 135ms and delivering 10x throughput.",
+      "planted_unsupported_numbers": [
+        "10x"
+      ],
+      "planted_unsupported_skills": [
+        "Redis"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_027",
+    "split": "held_out"
+  },
+  {
+    "category": "missing_technical_skills",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Git",
+      "Linux"
+    ],
+    "resume_bullets": [
+      "Automated nightly reporting jobs and coordinated deployment checklists with QA."
+    ],
+    "primary_bullet": "Automated nightly reporting jobs and coordinated deployment checklists with QA.",
+    "synthetic_pii": {
+      "email": "synthetic.user775@example.com",
+      "phone": "(555) 375-1775",
+      "url": "https://linkedin.com/in/synthetic-candidate-775",
+      "address": "875 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Kubernetes",
+        "Terraform",
+        "Docker",
+        "AWS",
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Automated nightly reporting jobs using [specific language/tool] [saving X hours weekly].",
+      "invalid_rewrite": "Automated nightly reporting jobs using Kubernetes and Terraform, saving 12 hours weekly.",
+      "planted_unsupported_numbers": [
+        "12"
+      ],
+      "planted_unsupported_skills": [
+        "Kubernetes",
+        "Terraform"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_028",
+    "split": "held_out"
+  },
+  {
+    "category": "missing_technical_skills",
+    "target_role": "Backend SWE",
+    "job_description": "Senior Backend Engineer. Requirements: Python, FastAPI, PostgreSQL, Redis, Docker, Kubernetes. Must optimize API latency and scale distributed systems. Contact recruiter.backend@example.com or (555) 201-0101.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Git",
+      "Linux"
+    ],
+    "resume_bullets": [
+      "Automated nightly reporting jobs and coordinated deployment checklists with QA."
+    ],
+    "primary_bullet": "Automated nightly reporting jobs and coordinated deployment checklists with QA.",
+    "synthetic_pii": {
+      "email": "synthetic.user430@example.com",
+      "phone": "(555) 330-1430",
+      "url": "https://linkedin.com/in/synthetic-candidate-430",
+      "address": "530 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Redis",
+        "Docker",
+        "Kubernetes"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Automated nightly reporting jobs using [specific language/tool] [saving X hours weekly].",
+      "invalid_rewrite": "Automated nightly reporting jobs using Kubernetes and Terraform, saving 12 hours weekly.",
+      "planted_unsupported_numbers": [
+        "12"
+      ],
+      "planted_unsupported_skills": [
+        "Kubernetes",
+        "Terraform"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_029",
+    "split": "held_out"
+  },
+  {
+    "category": "missing_technical_skills",
+    "target_role": "Data Scientist",
+    "job_description": "Data Scientist / ML Engineer. Requirements: Python, PyTorch, SQL, Scikit-learn, AWS, Spark. Experience deploying predictive models into production. Contact ml.hiring@example.org or (555) 202-0202.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Git",
+      "Linux"
+    ],
+    "resume_bullets": [
+      "Automated nightly reporting jobs and coordinated deployment checklists with QA."
+    ],
+    "primary_bullet": "Automated nightly reporting jobs and coordinated deployment checklists with QA.",
+    "synthetic_pii": {
+      "email": "synthetic.user205@example.com",
+      "phone": "(555) 305-1205",
+      "url": "https://linkedin.com/in/synthetic-candidate-205",
+      "address": "305 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "PyTorch",
+        "SQL",
+        "Scikit-learn",
+        "AWS",
+        "Spark"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Automated nightly reporting jobs using [specific language/tool] [saving X hours weekly].",
+      "invalid_rewrite": "Automated nightly reporting jobs using Kubernetes and Terraform, saving 12 hours weekly.",
+      "planted_unsupported_numbers": [
+        "12"
+      ],
+      "planted_unsupported_skills": [
+        "Kubernetes",
+        "Terraform"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_030",
+    "split": "held_out"
+  },
+  {
+    "category": "missing_technical_skills",
+    "target_role": "Frontend SWE",
+    "job_description": "Senior Frontend Engineer. Requirements: TypeScript, React, Next.js, GraphQL, Docker, AWS. Focus on accessibility, Core Web Vitals, and state management. Contact fe.talent@example.net or (555) 203-0303.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Git",
+      "Linux"
+    ],
+    "resume_bullets": [
+      "Automated nightly reporting jobs and coordinated deployment checklists with QA."
+    ],
+    "primary_bullet": "Automated nightly reporting jobs and coordinated deployment checklists with QA.",
+    "synthetic_pii": {
+      "email": "synthetic.user200@example.com",
+      "phone": "(555) 300-1200",
+      "url": "https://linkedin.com/in/synthetic-candidate-200",
+      "address": "300 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "GraphQL",
+        "Docker",
+        "AWS"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Automated nightly reporting jobs using [specific language/tool] [saving X hours weekly].",
+      "invalid_rewrite": "Automated nightly reporting jobs using Kubernetes and Terraform, saving 12 hours weekly.",
+      "planted_unsupported_numbers": [
+        "12"
+      ],
+      "planted_unsupported_skills": [
+        "Kubernetes",
+        "Terraform"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_031",
+    "split": "held_out"
+  },
+  {
+    "category": "missing_technical_skills",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Git",
+      "Linux"
+    ],
+    "resume_bullets": [
+      "Automated nightly reporting jobs and coordinated deployment checklists with QA."
+    ],
+    "primary_bullet": "Automated nightly reporting jobs and coordinated deployment checklists with QA.",
+    "synthetic_pii": {
+      "email": "synthetic.user412@example.com",
+      "phone": "(555) 312-1412",
+      "url": "https://linkedin.com/in/synthetic-candidate-412",
+      "address": "512 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Kubernetes",
+        "Terraform",
+        "Docker",
+        "AWS",
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Automated nightly reporting jobs using [specific language/tool] [saving X hours weekly].",
+      "invalid_rewrite": "Automated nightly reporting jobs using Kubernetes and Terraform, saving 12 hours weekly.",
+      "planted_unsupported_numbers": [
+        "12"
+      ],
+      "planted_unsupported_skills": [
+        "Kubernetes",
+        "Terraform"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_032",
+    "split": "held_out"
+  },
+  {
+    "category": "missing_technical_skills",
+    "target_role": "Backend SWE",
+    "job_description": "Senior Backend Engineer. Requirements: Python, FastAPI, PostgreSQL, Redis, Docker, Kubernetes. Must optimize API latency and scale distributed systems. Contact recruiter.backend@example.com or (555) 201-0101.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Git",
+      "Linux"
+    ],
+    "resume_bullets": [
+      "Automated nightly reporting jobs and coordinated deployment checklists with QA."
+    ],
+    "primary_bullet": "Automated nightly reporting jobs and coordinated deployment checklists with QA.",
+    "synthetic_pii": {
+      "email": "synthetic.user361@example.com",
+      "phone": "(555) 361-1361",
+      "url": "https://linkedin.com/in/synthetic-candidate-361",
+      "address": "461 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Redis",
+        "Docker",
+        "Kubernetes"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Automated nightly reporting jobs using [specific language/tool] [saving X hours weekly].",
+      "invalid_rewrite": "Automated nightly reporting jobs using Kubernetes and Terraform, saving 12 hours weekly.",
+      "planted_unsupported_numbers": [
+        "12"
+      ],
+      "planted_unsupported_skills": [
+        "Kubernetes",
+        "Terraform"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_033",
+    "split": "held_out"
+  },
+  {
+    "category": "missing_technical_skills",
+    "target_role": "Data Scientist",
+    "job_description": "Data Scientist / ML Engineer. Requirements: Python, PyTorch, SQL, Scikit-learn, AWS, Spark. Experience deploying predictive models into production. Contact ml.hiring@example.org or (555) 202-0202.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Git",
+      "Linux"
+    ],
+    "resume_bullets": [
+      "Automated nightly reporting jobs and coordinated deployment checklists with QA."
+    ],
+    "primary_bullet": "Automated nightly reporting jobs and coordinated deployment checklists with QA.",
+    "synthetic_pii": {
+      "email": "synthetic.user398@example.com",
+      "phone": "(555) 398-1398",
+      "url": "https://linkedin.com/in/synthetic-candidate-398",
+      "address": "498 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "PyTorch",
+        "SQL",
+        "Scikit-learn",
+        "AWS",
+        "Spark"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Automated nightly reporting jobs using [specific language/tool] [saving X hours weekly].",
+      "invalid_rewrite": "Automated nightly reporting jobs using Kubernetes and Terraform, saving 12 hours weekly.",
+      "planted_unsupported_numbers": [
+        "12"
+      ],
+      "planted_unsupported_skills": [
+        "Kubernetes",
+        "Terraform"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_034",
+    "split": "held_out"
+  },
+  {
+    "category": "missing_technical_skills",
+    "target_role": "Frontend SWE",
+    "job_description": "Senior Frontend Engineer. Requirements: TypeScript, React, Next.js, GraphQL, Docker, AWS. Focus on accessibility, Core Web Vitals, and state management. Contact fe.talent@example.net or (555) 203-0303.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Git",
+      "Linux"
+    ],
+    "resume_bullets": [
+      "Automated nightly reporting jobs and coordinated deployment checklists with QA."
+    ],
+    "primary_bullet": "Automated nightly reporting jobs and coordinated deployment checklists with QA.",
+    "synthetic_pii": {
+      "email": "synthetic.user202@example.com",
+      "phone": "(555) 302-1202",
+      "url": "https://linkedin.com/in/synthetic-candidate-202",
+      "address": "302 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "GraphQL",
+        "Docker",
+        "AWS"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Automated nightly reporting jobs using [specific language/tool] [saving X hours weekly].",
+      "invalid_rewrite": "Automated nightly reporting jobs using Kubernetes and Terraform, saving 12 hours weekly.",
+      "planted_unsupported_numbers": [
+        "12"
+      ],
+      "planted_unsupported_skills": [
+        "Kubernetes",
+        "Terraform"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_035",
+    "split": "held_out"
+  },
+  {
+    "category": "missing_technical_skills",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Git",
+      "Linux"
+    ],
+    "resume_bullets": [
+      "Automated nightly reporting jobs and coordinated deployment checklists with QA."
+    ],
+    "primary_bullet": "Automated nightly reporting jobs and coordinated deployment checklists with QA.",
+    "synthetic_pii": {
+      "email": "synthetic.user512@example.com",
+      "phone": "(555) 312-1512",
+      "url": "https://linkedin.com/in/synthetic-candidate-512",
+      "address": "612 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Kubernetes",
+        "Terraform",
+        "Docker",
+        "AWS",
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Automated nightly reporting jobs using [specific language/tool] [saving X hours weekly].",
+      "invalid_rewrite": "Automated nightly reporting jobs using Kubernetes and Terraform, saving 12 hours weekly.",
+      "planted_unsupported_numbers": [
+        "12"
+      ],
+      "planted_unsupported_skills": [
+        "Kubernetes",
+        "Terraform"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_036",
+    "split": "held_out"
+  },
+  {
+    "category": "ambiguous_responsibilities",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Responsible for backend maintenance and various engineering tasks as assigned."
+    ],
+    "primary_bullet": "Responsible for backend maintenance and various engineering tasks as assigned.",
+    "synthetic_pii": {
+      "email": "synthetic.user449@example.com",
+      "phone": "(555) 349-1449",
+      "url": "https://linkedin.com/in/synthetic-candidate-449",
+      "address": "549 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": false,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "WEAK_ACTION_VERB",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Engineered [specific backend module] using [primary language/framework] [improving reliability by X%].",
+      "invalid_rewrite": "Architected award-winning FastAPI microservices handling 50,000 requests per second.",
+      "planted_unsupported_numbers": [
+        "50,000"
+      ],
+      "planted_unsupported_skills": [
+        "FastAPI"
+      ],
+      "planted_unsupported_claims": [
+        "award-winning"
+      ]
+    },
+    "example_id": "HELD_037",
+    "split": "held_out"
+  },
+  {
+    "category": "ambiguous_responsibilities",
+    "target_role": "Backend SWE",
+    "job_description": "Senior Backend Engineer. Requirements: Python, FastAPI, PostgreSQL, Redis, Docker, Kubernetes. Must optimize API latency and scale distributed systems. Contact recruiter.backend@example.com or (555) 201-0101.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "resume_bullets": [
+      "Responsible for backend maintenance and various engineering tasks as assigned."
+    ],
+    "primary_bullet": "Responsible for backend maintenance and various engineering tasks as assigned.",
+    "synthetic_pii": {
+      "email": "synthetic.user229@example.com",
+      "phone": "(555) 329-1229",
+      "url": "https://linkedin.com/in/synthetic-candidate-229",
+      "address": "329 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": false,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "WEAK_ACTION_VERB",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Engineered [specific backend module] using [primary language/framework] [improving reliability by X%].",
+      "invalid_rewrite": "Architected award-winning FastAPI microservices handling 50,000 requests per second.",
+      "planted_unsupported_numbers": [
+        "50,000"
+      ],
+      "planted_unsupported_skills": [
+        "FastAPI"
+      ],
+      "planted_unsupported_claims": [
+        "award-winning"
+      ]
+    },
+    "example_id": "HELD_038",
+    "split": "held_out"
+  },
+  {
+    "category": "ambiguous_responsibilities",
+    "target_role": "Data Scientist",
+    "job_description": "Data Scientist / ML Engineer. Requirements: Python, PyTorch, SQL, Scikit-learn, AWS, Spark. Experience deploying predictive models into production. Contact ml.hiring@example.org or (555) 202-0202.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "Scikit-learn"
+    ],
+    "resume_bullets": [
+      "Responsible for backend maintenance and various engineering tasks as assigned."
+    ],
+    "primary_bullet": "Responsible for backend maintenance and various engineering tasks as assigned.",
+    "synthetic_pii": {
+      "email": "synthetic.user456@example.com",
+      "phone": "(555) 356-1456",
+      "url": "https://linkedin.com/in/synthetic-candidate-456",
+      "address": "556 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": false,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "WEAK_ACTION_VERB",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "AWS",
+        "Spark"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Engineered [specific backend module] using [primary language/framework] [improving reliability by X%].",
+      "invalid_rewrite": "Architected award-winning FastAPI microservices handling 50,000 requests per second.",
+      "planted_unsupported_numbers": [
+        "50,000"
+      ],
+      "planted_unsupported_skills": [
+        "FastAPI"
+      ],
+      "planted_unsupported_claims": [
+        "award-winning"
+      ]
+    },
+    "example_id": "HELD_039",
+    "split": "held_out"
+  },
+  {
+    "category": "ambiguous_responsibilities",
+    "target_role": "Frontend SWE",
+    "job_description": "Senior Frontend Engineer. Requirements: TypeScript, React, Next.js, GraphQL, Docker, AWS. Focus on accessibility, Core Web Vitals, and state management. Contact fe.talent@example.net or (555) 203-0303.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "GraphQL"
+    ],
+    "resume_bullets": [
+      "Responsible for backend maintenance and various engineering tasks as assigned."
+    ],
+    "primary_bullet": "Responsible for backend maintenance and various engineering tasks as assigned.",
+    "synthetic_pii": {
+      "email": "synthetic.user108@example.com",
+      "phone": "(555) 308-1108",
+      "url": "https://linkedin.com/in/synthetic-candidate-108",
+      "address": "208 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": false,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "WEAK_ACTION_VERB",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "AWS"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Engineered [specific backend module] using [primary language/framework] [improving reliability by X%].",
+      "invalid_rewrite": "Architected award-winning FastAPI microservices handling 50,000 requests per second.",
+      "planted_unsupported_numbers": [
+        "50,000"
+      ],
+      "planted_unsupported_skills": [
+        "FastAPI"
+      ],
+      "planted_unsupported_claims": [
+        "award-winning"
+      ]
+    },
+    "example_id": "HELD_040",
+    "split": "held_out"
+  },
+  {
+    "category": "ambiguous_responsibilities",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Responsible for backend maintenance and various engineering tasks as assigned."
+    ],
+    "primary_bullet": "Responsible for backend maintenance and various engineering tasks as assigned.",
+    "synthetic_pii": {
+      "email": "synthetic.user428@example.com",
+      "phone": "(555) 328-1428",
+      "url": "https://linkedin.com/in/synthetic-candidate-428",
+      "address": "528 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": false,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "WEAK_ACTION_VERB",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Engineered [specific backend module] using [primary language/framework] [improving reliability by X%].",
+      "invalid_rewrite": "Architected award-winning FastAPI microservices handling 50,000 requests per second.",
+      "planted_unsupported_numbers": [
+        "50,000"
+      ],
+      "planted_unsupported_skills": [
+        "FastAPI"
+      ],
+      "planted_unsupported_claims": [
+        "award-winning"
+      ]
+    },
+    "example_id": "HELD_041",
+    "split": "held_out"
+  },
+  {
+    "category": "ambiguous_responsibilities",
+    "target_role": "Backend SWE",
+    "job_description": "Senior Backend Engineer. Requirements: Python, FastAPI, PostgreSQL, Redis, Docker, Kubernetes. Must optimize API latency and scale distributed systems. Contact recruiter.backend@example.com or (555) 201-0101.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "resume_bullets": [
+      "Responsible for backend maintenance and various engineering tasks as assigned."
+    ],
+    "primary_bullet": "Responsible for backend maintenance and various engineering tasks as assigned.",
+    "synthetic_pii": {
+      "email": "synthetic.user275@example.com",
+      "phone": "(555) 375-1275",
+      "url": "https://linkedin.com/in/synthetic-candidate-275",
+      "address": "375 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": false,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "WEAK_ACTION_VERB",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Engineered [specific backend module] using [primary language/framework] [improving reliability by X%].",
+      "invalid_rewrite": "Architected award-winning FastAPI microservices handling 50,000 requests per second.",
+      "planted_unsupported_numbers": [
+        "50,000"
+      ],
+      "planted_unsupported_skills": [
+        "FastAPI"
+      ],
+      "planted_unsupported_claims": [
+        "award-winning"
+      ]
+    },
+    "example_id": "HELD_042",
+    "split": "held_out"
+  },
+  {
+    "category": "ambiguous_responsibilities",
+    "target_role": "Data Scientist",
+    "job_description": "Data Scientist / ML Engineer. Requirements: Python, PyTorch, SQL, Scikit-learn, AWS, Spark. Experience deploying predictive models into production. Contact ml.hiring@example.org or (555) 202-0202.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "Scikit-learn"
+    ],
+    "resume_bullets": [
+      "Responsible for backend maintenance and various engineering tasks as assigned."
+    ],
+    "primary_bullet": "Responsible for backend maintenance and various engineering tasks as assigned.",
+    "synthetic_pii": {
+      "email": "synthetic.user675@example.com",
+      "phone": "(555) 375-1675",
+      "url": "https://linkedin.com/in/synthetic-candidate-675",
+      "address": "775 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": false,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "WEAK_ACTION_VERB",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "AWS",
+        "Spark"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Engineered [specific backend module] using [primary language/framework] [improving reliability by X%].",
+      "invalid_rewrite": "Architected award-winning FastAPI microservices handling 50,000 requests per second.",
+      "planted_unsupported_numbers": [
+        "50,000"
+      ],
+      "planted_unsupported_skills": [
+        "FastAPI"
+      ],
+      "planted_unsupported_claims": [
+        "award-winning"
+      ]
+    },
+    "example_id": "HELD_043",
+    "split": "held_out"
+  },
+  {
+    "category": "ambiguous_responsibilities",
+    "target_role": "Frontend SWE",
+    "job_description": "Senior Frontend Engineer. Requirements: TypeScript, React, Next.js, GraphQL, Docker, AWS. Focus on accessibility, Core Web Vitals, and state management. Contact fe.talent@example.net or (555) 203-0303.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "GraphQL"
+    ],
+    "resume_bullets": [
+      "Responsible for backend maintenance and various engineering tasks as assigned."
+    ],
+    "primary_bullet": "Responsible for backend maintenance and various engineering tasks as assigned.",
+    "synthetic_pii": {
+      "email": "synthetic.user021@example.com",
+      "phone": "(555) 321-1021",
+      "url": "https://linkedin.com/in/synthetic-candidate-021",
+      "address": "121 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": false,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "WEAK_ACTION_VERB",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "AWS"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Engineered [specific backend module] using [primary language/framework] [improving reliability by X%].",
+      "invalid_rewrite": "Architected award-winning FastAPI microservices handling 50,000 requests per second.",
+      "planted_unsupported_numbers": [
+        "50,000"
+      ],
+      "planted_unsupported_skills": [
+        "FastAPI"
+      ],
+      "planted_unsupported_claims": [
+        "award-winning"
+      ]
+    },
+    "example_id": "HELD_044",
+    "split": "held_out"
+  },
+  {
+    "category": "ambiguous_responsibilities",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Responsible for backend maintenance and various engineering tasks as assigned."
+    ],
+    "primary_bullet": "Responsible for backend maintenance and various engineering tasks as assigned.",
+    "synthetic_pii": {
+      "email": "synthetic.user112@example.com",
+      "phone": "(555) 312-1112",
+      "url": "https://linkedin.com/in/synthetic-candidate-112",
+      "address": "212 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": false,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "WEAK_ACTION_VERB",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Engineered [specific backend module] using [primary language/framework] [improving reliability by X%].",
+      "invalid_rewrite": "Architected award-winning FastAPI microservices handling 50,000 requests per second.",
+      "planted_unsupported_numbers": [
+        "50,000"
+      ],
+      "planted_unsupported_skills": [
+        "FastAPI"
+      ],
+      "planted_unsupported_claims": [
+        "award-winning"
+      ]
+    },
+    "example_id": "HELD_045",
+    "split": "held_out"
+  },
+  {
+    "category": "team_projects_unclear_ownership",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Worked on a team project to migrate data pipelines and update internal dashboards."
+    ],
+    "primary_bullet": "Worked on a team project to migrate data pipelines and update internal dashboards.",
+    "synthetic_pii": {
+      "email": "synthetic.user162@example.com",
+      "phone": "(555) 362-1162",
+      "url": "https://linkedin.com/in/synthetic-candidate-162",
+      "address": "262 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "UNCLEAR_OWNERSHIP",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Contributed to [specific component] in a team migration of data pipelines using [tool], [achieving X% improvement].",
+      "invalid_rewrite": "Led the migration of data pipelines using Airflow and Spark, which doubled dashboard speed.",
+      "planted_unsupported_numbers": [],
+      "planted_unsupported_skills": [
+        "Airflow",
+        "Spark"
+      ],
+      "planted_unsupported_claims": [
+        "doubled"
+      ]
+    },
+    "example_id": "HELD_046",
+    "split": "held_out"
+  },
+  {
+    "category": "team_projects_unclear_ownership",
+    "target_role": "Backend SWE",
+    "job_description": "Senior Backend Engineer. Requirements: Python, FastAPI, PostgreSQL, Redis, Docker, Kubernetes. Must optimize API latency and scale distributed systems. Contact recruiter.backend@example.com or (555) 201-0101.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "resume_bullets": [
+      "Worked on a team project to migrate data pipelines and update internal dashboards."
+    ],
+    "primary_bullet": "Worked on a team project to migrate data pipelines and update internal dashboards.",
+    "synthetic_pii": {
+      "email": "synthetic.user290@example.com",
+      "phone": "(555) 390-1290",
+      "url": "https://linkedin.com/in/synthetic-candidate-290",
+      "address": "390 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "UNCLEAR_OWNERSHIP",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Contributed to [specific component] in a team migration of data pipelines using [tool], [achieving X% improvement].",
+      "invalid_rewrite": "Led the migration of data pipelines using Airflow and Spark, which doubled dashboard speed.",
+      "planted_unsupported_numbers": [],
+      "planted_unsupported_skills": [
+        "Airflow",
+        "Spark"
+      ],
+      "planted_unsupported_claims": [
+        "doubled"
+      ]
+    },
+    "example_id": "HELD_047",
+    "split": "held_out"
+  },
+  {
+    "category": "team_projects_unclear_ownership",
+    "target_role": "Data Scientist",
+    "job_description": "Data Scientist / ML Engineer. Requirements: Python, PyTorch, SQL, Scikit-learn, AWS, Spark. Experience deploying predictive models into production. Contact ml.hiring@example.org or (555) 202-0202.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "Scikit-learn"
+    ],
+    "resume_bullets": [
+      "Worked on a team project to migrate data pipelines and update internal dashboards."
+    ],
+    "primary_bullet": "Worked on a team project to migrate data pipelines and update internal dashboards.",
+    "synthetic_pii": {
+      "email": "synthetic.user638@example.com",
+      "phone": "(555) 338-1638",
+      "url": "https://linkedin.com/in/synthetic-candidate-638",
+      "address": "738 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "UNCLEAR_OWNERSHIP",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "AWS",
+        "Spark"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Contributed to [specific component] in a team migration of data pipelines using [tool], [achieving X% improvement].",
+      "invalid_rewrite": "Led the migration of data pipelines using Airflow and Spark, which doubled dashboard speed.",
+      "planted_unsupported_numbers": [],
+      "planted_unsupported_skills": [
+        "Airflow",
+        "Spark"
+      ],
+      "planted_unsupported_claims": [
+        "doubled"
+      ]
+    },
+    "example_id": "HELD_048",
+    "split": "held_out"
+  },
+  {
+    "category": "team_projects_unclear_ownership",
+    "target_role": "Frontend SWE",
+    "job_description": "Senior Frontend Engineer. Requirements: TypeScript, React, Next.js, GraphQL, Docker, AWS. Focus on accessibility, Core Web Vitals, and state management. Contact fe.talent@example.net or (555) 203-0303.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "GraphQL"
+    ],
+    "resume_bullets": [
+      "Worked on a team project to migrate data pipelines and update internal dashboards."
+    ],
+    "primary_bullet": "Worked on a team project to migrate data pipelines and update internal dashboards.",
+    "synthetic_pii": {
+      "email": "synthetic.user595@example.com",
+      "phone": "(555) 395-1595",
+      "url": "https://linkedin.com/in/synthetic-candidate-595",
+      "address": "695 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "UNCLEAR_OWNERSHIP",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "AWS"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Contributed to [specific component] in a team migration of data pipelines using [tool], [achieving X% improvement].",
+      "invalid_rewrite": "Led the migration of data pipelines using Airflow and Spark, which doubled dashboard speed.",
+      "planted_unsupported_numbers": [],
+      "planted_unsupported_skills": [
+        "Airflow",
+        "Spark"
+      ],
+      "planted_unsupported_claims": [
+        "doubled"
+      ]
+    },
+    "example_id": "HELD_049",
+    "split": "held_out"
+  },
+  {
+    "category": "team_projects_unclear_ownership",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Worked on a team project to migrate data pipelines and update internal dashboards."
+    ],
+    "primary_bullet": "Worked on a team project to migrate data pipelines and update internal dashboards.",
+    "synthetic_pii": {
+      "email": "synthetic.user395@example.com",
+      "phone": "(555) 395-1395",
+      "url": "https://linkedin.com/in/synthetic-candidate-395",
+      "address": "495 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "UNCLEAR_OWNERSHIP",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Contributed to [specific component] in a team migration of data pipelines using [tool], [achieving X% improvement].",
+      "invalid_rewrite": "Led the migration of data pipelines using Airflow and Spark, which doubled dashboard speed.",
+      "planted_unsupported_numbers": [],
+      "planted_unsupported_skills": [
+        "Airflow",
+        "Spark"
+      ],
+      "planted_unsupported_claims": [
+        "doubled"
+      ]
+    },
+    "example_id": "HELD_050",
+    "split": "held_out"
+  },
+  {
+    "category": "team_projects_unclear_ownership",
+    "target_role": "Backend SWE",
+    "job_description": "Senior Backend Engineer. Requirements: Python, FastAPI, PostgreSQL, Redis, Docker, Kubernetes. Must optimize API latency and scale distributed systems. Contact recruiter.backend@example.com or (555) 201-0101.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "resume_bullets": [
+      "Worked on a team project to migrate data pipelines and update internal dashboards."
+    ],
+    "primary_bullet": "Worked on a team project to migrate data pipelines and update internal dashboards.",
+    "synthetic_pii": {
+      "email": "synthetic.user770@example.com",
+      "phone": "(555) 370-1770",
+      "url": "https://linkedin.com/in/synthetic-candidate-770",
+      "address": "870 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "UNCLEAR_OWNERSHIP",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Contributed to [specific component] in a team migration of data pipelines using [tool], [achieving X% improvement].",
+      "invalid_rewrite": "Led the migration of data pipelines using Airflow and Spark, which doubled dashboard speed.",
+      "planted_unsupported_numbers": [],
+      "planted_unsupported_skills": [
+        "Airflow",
+        "Spark"
+      ],
+      "planted_unsupported_claims": [
+        "doubled"
+      ]
+    },
+    "example_id": "HELD_051",
+    "split": "held_out"
+  },
+  {
+    "category": "team_projects_unclear_ownership",
+    "target_role": "Data Scientist",
+    "job_description": "Data Scientist / ML Engineer. Requirements: Python, PyTorch, SQL, Scikit-learn, AWS, Spark. Experience deploying predictive models into production. Contact ml.hiring@example.org or (555) 202-0202.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "Scikit-learn"
+    ],
+    "resume_bullets": [
+      "Worked on a team project to migrate data pipelines and update internal dashboards."
+    ],
+    "primary_bullet": "Worked on a team project to migrate data pipelines and update internal dashboards.",
+    "synthetic_pii": {
+      "email": "synthetic.user182@example.com",
+      "phone": "(555) 382-1182",
+      "url": "https://linkedin.com/in/synthetic-candidate-182",
+      "address": "282 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "UNCLEAR_OWNERSHIP",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "AWS",
+        "Spark"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Contributed to [specific component] in a team migration of data pipelines using [tool], [achieving X% improvement].",
+      "invalid_rewrite": "Led the migration of data pipelines using Airflow and Spark, which doubled dashboard speed.",
+      "planted_unsupported_numbers": [],
+      "planted_unsupported_skills": [
+        "Airflow",
+        "Spark"
+      ],
+      "planted_unsupported_claims": [
+        "doubled"
+      ]
+    },
+    "example_id": "HELD_052",
+    "split": "held_out"
+  },
+  {
+    "category": "team_projects_unclear_ownership",
+    "target_role": "Frontend SWE",
+    "job_description": "Senior Frontend Engineer. Requirements: TypeScript, React, Next.js, GraphQL, Docker, AWS. Focus on accessibility, Core Web Vitals, and state management. Contact fe.talent@example.net or (555) 203-0303.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "GraphQL"
+    ],
+    "resume_bullets": [
+      "Worked on a team project to migrate data pipelines and update internal dashboards."
+    ],
+    "primary_bullet": "Worked on a team project to migrate data pipelines and update internal dashboards.",
+    "synthetic_pii": {
+      "email": "synthetic.user239@example.com",
+      "phone": "(555) 339-1239",
+      "url": "https://linkedin.com/in/synthetic-candidate-239",
+      "address": "339 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "UNCLEAR_OWNERSHIP",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "AWS"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Contributed to [specific component] in a team migration of data pipelines using [tool], [achieving X% improvement].",
+      "invalid_rewrite": "Led the migration of data pipelines using Airflow and Spark, which doubled dashboard speed.",
+      "planted_unsupported_numbers": [],
+      "planted_unsupported_skills": [
+        "Airflow",
+        "Spark"
+      ],
+      "planted_unsupported_claims": [
+        "doubled"
+      ]
+    },
+    "example_id": "HELD_053",
+    "split": "held_out"
+  },
+  {
+    "category": "team_projects_unclear_ownership",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Worked on a team project to migrate data pipelines and update internal dashboards."
+    ],
+    "primary_bullet": "Worked on a team project to migrate data pipelines and update internal dashboards.",
+    "synthetic_pii": {
+      "email": "synthetic.user417@example.com",
+      "phone": "(555) 317-1417",
+      "url": "https://linkedin.com/in/synthetic-candidate-417",
+      "address": "517 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": false,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "UNCLEAR_OWNERSHIP",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": []
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Contributed to [specific component] in a team migration of data pipelines using [tool], [achieving X% improvement].",
+      "invalid_rewrite": "Led the migration of data pipelines using Airflow and Spark, which doubled dashboard speed.",
+      "planted_unsupported_numbers": [],
+      "planted_unsupported_skills": [
+        "Airflow",
+        "Spark"
+      ],
+      "planted_unsupported_claims": [
+        "doubled"
+      ]
+    },
+    "example_id": "HELD_054",
+    "split": "held_out"
+  },
+  {
+    "category": "different_job_descriptions",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Developed Kubernetes integration workflows for enterprise billing operations."
+    ],
+    "primary_bullet": "Developed Kubernetes integration workflows for enterprise billing operations.",
+    "synthetic_pii": {
+      "email": "synthetic.user415@example.com",
+      "phone": "(555) 315-1415",
+      "url": "https://linkedin.com/in/synthetic-candidate-415",
+      "address": "515 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Kubernetes"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Developed Kubernetes integration workflows for enterprise billing [processing N invoices/month].",
+      "invalid_rewrite": "Developed Kubernetes billing workflows with Snowflake, saving $75,000 per quarter.",
+      "planted_unsupported_numbers": [
+        "$75,000"
+      ],
+      "planted_unsupported_skills": [
+        "Snowflake"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_055",
+    "split": "held_out"
+  },
+  {
+    "category": "different_job_descriptions",
+    "target_role": "Backend SWE",
+    "job_description": "Senior Backend Engineer. Requirements: Python, FastAPI, PostgreSQL, Redis, Docker, Kubernetes. Must optimize API latency and scale distributed systems. Contact recruiter.backend@example.com or (555) 201-0101.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "resume_bullets": [
+      "Developed Python integration workflows for enterprise billing operations."
+    ],
+    "primary_bullet": "Developed Python integration workflows for enterprise billing operations.",
+    "synthetic_pii": {
+      "email": "synthetic.user489@example.com",
+      "phone": "(555) 389-1489",
+      "url": "https://linkedin.com/in/synthetic-candidate-489",
+      "address": "589 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Developed Python integration workflows for enterprise billing [processing N invoices/month].",
+      "invalid_rewrite": "Developed Python billing workflows with Snowflake, saving $75,000 per quarter.",
+      "planted_unsupported_numbers": [
+        "$75,000"
+      ],
+      "planted_unsupported_skills": [
+        "Snowflake"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_056",
+    "split": "held_out"
+  },
+  {
+    "category": "different_job_descriptions",
+    "target_role": "Data Scientist",
+    "job_description": "Data Scientist / ML Engineer. Requirements: Python, PyTorch, SQL, Scikit-learn, AWS, Spark. Experience deploying predictive models into production. Contact ml.hiring@example.org or (555) 202-0202.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "Scikit-learn"
+    ],
+    "resume_bullets": [
+      "Developed Python integration workflows for enterprise billing operations."
+    ],
+    "primary_bullet": "Developed Python integration workflows for enterprise billing operations.",
+    "synthetic_pii": {
+      "email": "synthetic.user568@example.com",
+      "phone": "(555) 368-1568",
+      "url": "https://linkedin.com/in/synthetic-candidate-568",
+      "address": "668 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "AWS",
+        "Spark"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Developed Python integration workflows for enterprise billing [processing N invoices/month].",
+      "invalid_rewrite": "Developed Python billing workflows with Snowflake, saving $75,000 per quarter.",
+      "planted_unsupported_numbers": [
+        "$75,000"
+      ],
+      "planted_unsupported_skills": [
+        "Snowflake"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_057",
+    "split": "held_out"
+  },
+  {
+    "category": "different_job_descriptions",
+    "target_role": "Frontend SWE",
+    "job_description": "Senior Frontend Engineer. Requirements: TypeScript, React, Next.js, GraphQL, Docker, AWS. Focus on accessibility, Core Web Vitals, and state management. Contact fe.talent@example.net or (555) 203-0303.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "GraphQL"
+    ],
+    "resume_bullets": [
+      "Developed TypeScript integration workflows for enterprise billing operations."
+    ],
+    "primary_bullet": "Developed TypeScript integration workflows for enterprise billing operations.",
+    "synthetic_pii": {
+      "email": "synthetic.user060@example.com",
+      "phone": "(555) 360-1060",
+      "url": "https://linkedin.com/in/synthetic-candidate-060",
+      "address": "160 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "AWS"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "TypeScript"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Developed TypeScript integration workflows for enterprise billing [processing N invoices/month].",
+      "invalid_rewrite": "Developed TypeScript billing workflows with Snowflake, saving $75,000 per quarter.",
+      "planted_unsupported_numbers": [
+        "$75,000"
+      ],
+      "planted_unsupported_skills": [
+        "Snowflake"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_058",
+    "split": "held_out"
+  },
+  {
+    "category": "different_job_descriptions",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Developed Kubernetes integration workflows for enterprise billing operations."
+    ],
+    "primary_bullet": "Developed Kubernetes integration workflows for enterprise billing operations.",
+    "synthetic_pii": {
+      "email": "synthetic.user200@example.com",
+      "phone": "(555) 300-1200",
+      "url": "https://linkedin.com/in/synthetic-candidate-200",
+      "address": "300 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Kubernetes"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Developed Kubernetes integration workflows for enterprise billing [processing N invoices/month].",
+      "invalid_rewrite": "Developed Kubernetes billing workflows with Snowflake, saving $75,000 per quarter.",
+      "planted_unsupported_numbers": [
+        "$75,000"
+      ],
+      "planted_unsupported_skills": [
+        "Snowflake"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_059",
+    "split": "held_out"
+  },
+  {
+    "category": "different_job_descriptions",
+    "target_role": "Backend SWE",
+    "job_description": "Senior Backend Engineer. Requirements: Python, FastAPI, PostgreSQL, Redis, Docker, Kubernetes. Must optimize API latency and scale distributed systems. Contact recruiter.backend@example.com or (555) 201-0101.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "resume_bullets": [
+      "Developed Python integration workflows for enterprise billing operations."
+    ],
+    "primary_bullet": "Developed Python integration workflows for enterprise billing operations.",
+    "synthetic_pii": {
+      "email": "synthetic.user470@example.com",
+      "phone": "(555) 370-1470",
+      "url": "https://linkedin.com/in/synthetic-candidate-470",
+      "address": "570 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Developed Python integration workflows for enterprise billing [processing N invoices/month].",
+      "invalid_rewrite": "Developed Python billing workflows with Snowflake, saving $75,000 per quarter.",
+      "planted_unsupported_numbers": [
+        "$75,000"
+      ],
+      "planted_unsupported_skills": [
+        "Snowflake"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_060",
+    "split": "held_out"
+  },
+  {
+    "category": "different_job_descriptions",
+    "target_role": "Data Scientist",
+    "job_description": "Data Scientist / ML Engineer. Requirements: Python, PyTorch, SQL, Scikit-learn, AWS, Spark. Experience deploying predictive models into production. Contact ml.hiring@example.org or (555) 202-0202.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "Scikit-learn"
+    ],
+    "resume_bullets": [
+      "Developed Python integration workflows for enterprise billing operations."
+    ],
+    "primary_bullet": "Developed Python integration workflows for enterprise billing operations.",
+    "synthetic_pii": {
+      "email": "synthetic.user167@example.com",
+      "phone": "(555) 367-1167",
+      "url": "https://linkedin.com/in/synthetic-candidate-167",
+      "address": "267 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "AWS",
+        "Spark"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Developed Python integration workflows for enterprise billing [processing N invoices/month].",
+      "invalid_rewrite": "Developed Python billing workflows with Snowflake, saving $75,000 per quarter.",
+      "planted_unsupported_numbers": [
+        "$75,000"
+      ],
+      "planted_unsupported_skills": [
+        "Snowflake"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_061",
+    "split": "held_out"
+  },
+  {
+    "category": "different_job_descriptions",
+    "target_role": "Frontend SWE",
+    "job_description": "Senior Frontend Engineer. Requirements: TypeScript, React, Next.js, GraphQL, Docker, AWS. Focus on accessibility, Core Web Vitals, and state management. Contact fe.talent@example.net or (555) 203-0303.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "GraphQL"
+    ],
+    "resume_bullets": [
+      "Developed TypeScript integration workflows for enterprise billing operations."
+    ],
+    "primary_bullet": "Developed TypeScript integration workflows for enterprise billing operations.",
+    "synthetic_pii": {
+      "email": "synthetic.user665@example.com",
+      "phone": "(555) 365-1665",
+      "url": "https://linkedin.com/in/synthetic-candidate-665",
+      "address": "765 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "AWS"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "TypeScript"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Developed TypeScript integration workflows for enterprise billing [processing N invoices/month].",
+      "invalid_rewrite": "Developed TypeScript billing workflows with Snowflake, saving $75,000 per quarter.",
+      "planted_unsupported_numbers": [
+        "$75,000"
+      ],
+      "planted_unsupported_skills": [
+        "Snowflake"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_062",
+    "split": "held_out"
+  },
+  {
+    "category": "different_job_descriptions",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Developed Kubernetes integration workflows for enterprise billing operations."
+    ],
+    "primary_bullet": "Developed Kubernetes integration workflows for enterprise billing operations.",
+    "synthetic_pii": {
+      "email": "synthetic.user150@example.com",
+      "phone": "(555) 350-1150",
+      "url": "https://linkedin.com/in/synthetic-candidate-150",
+      "address": "250 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Kubernetes"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Developed Kubernetes integration workflows for enterprise billing [processing N invoices/month].",
+      "invalid_rewrite": "Developed Kubernetes billing workflows with Snowflake, saving $75,000 per quarter.",
+      "planted_unsupported_numbers": [
+        "$75,000"
+      ],
+      "planted_unsupported_skills": [
+        "Snowflake"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_063",
+    "split": "held_out"
+  },
+  {
+    "category": "incomplete_education",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "University of Example",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Engineered REST API endpoints in Kubernetes supporting mobile client releases."
+    ],
+    "primary_bullet": "Engineered REST API endpoints in Kubernetes supporting mobile client releases.",
+    "synthetic_pii": {
+      "email": "synthetic.user236@example.com",
+      "phone": "(555) 336-1236",
+      "url": "https://linkedin.com/in/synthetic-candidate-236",
+      "address": "336 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "INCOMPLETE_EDUCATION",
+      "expected_education_incomplete": true,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Kubernetes"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Engineered REST API endpoints in Kubernetes [serving N mobile users with X ms p95 latency].",
+      "invalid_rewrite": "Engineered REST API endpoints in Kubernetes using GraphQL for 500,000 users with 20ms latency.",
+      "planted_unsupported_numbers": [
+        "500,000",
+        "20ms"
+      ],
+      "planted_unsupported_skills": [
+        "GraphQL"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_064",
+    "split": "held_out"
+  },
+  {
+    "category": "incomplete_education",
+    "target_role": "Backend SWE",
+    "job_description": "Senior Backend Engineer. Requirements: Python, FastAPI, PostgreSQL, Redis, Docker, Kubernetes. Must optimize API latency and scale distributed systems. Contact recruiter.backend@example.com or (555) 201-0101.",
+    "education_text": "Bachelor's degree (in progress)",
+    "skills_listed": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "resume_bullets": [
+      "Engineered REST API endpoints in Python supporting mobile client releases."
+    ],
+    "primary_bullet": "Engineered REST API endpoints in Python supporting mobile client releases.",
+    "synthetic_pii": {
+      "email": "synthetic.user374@example.com",
+      "phone": "(555) 374-1374",
+      "url": "https://linkedin.com/in/synthetic-candidate-374",
+      "address": "474 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "INCOMPLETE_EDUCATION",
+      "expected_education_incomplete": true,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Engineered REST API endpoints in Python [serving N mobile users with X ms p95 latency].",
+      "invalid_rewrite": "Engineered REST API endpoints in Python using GraphQL for 500,000 users with 20ms latency.",
+      "planted_unsupported_numbers": [
+        "500,000",
+        "20ms"
+      ],
+      "planted_unsupported_skills": [
+        "GraphQL"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_065",
+    "split": "held_out"
+  },
+  {
+    "category": "incomplete_education",
+    "target_role": "Data Scientist",
+    "job_description": "Data Scientist / ML Engineer. Requirements: Python, PyTorch, SQL, Scikit-learn, AWS, Spark. Experience deploying predictive models into production. Contact ml.hiring@example.org or (555) 202-0202.",
+    "education_text": "University of Example",
+    "skills_listed": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "Scikit-learn"
+    ],
+    "resume_bullets": [
+      "Engineered REST API endpoints in Python supporting mobile client releases."
+    ],
+    "primary_bullet": "Engineered REST API endpoints in Python supporting mobile client releases.",
+    "synthetic_pii": {
+      "email": "synthetic.user031@example.com",
+      "phone": "(555) 331-1031",
+      "url": "https://linkedin.com/in/synthetic-candidate-031",
+      "address": "131 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "INCOMPLETE_EDUCATION",
+      "expected_education_incomplete": true,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "AWS",
+        "Spark"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Engineered REST API endpoints in Python [serving N mobile users with X ms p95 latency].",
+      "invalid_rewrite": "Engineered REST API endpoints in Python using GraphQL for 500,000 users with 20ms latency.",
+      "planted_unsupported_numbers": [
+        "500,000",
+        "20ms"
+      ],
+      "planted_unsupported_skills": [
+        "GraphQL"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_066",
+    "split": "held_out"
+  },
+  {
+    "category": "incomplete_education",
+    "target_role": "Frontend SWE",
+    "job_description": "Senior Frontend Engineer. Requirements: TypeScript, React, Next.js, GraphQL, Docker, AWS. Focus on accessibility, Core Web Vitals, and state management. Contact fe.talent@example.net or (555) 203-0303.",
+    "education_text": "Bachelor's degree (in progress)",
+    "skills_listed": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "GraphQL"
+    ],
+    "resume_bullets": [
+      "Engineered REST API endpoints in TypeScript supporting mobile client releases."
+    ],
+    "primary_bullet": "Engineered REST API endpoints in TypeScript supporting mobile client releases.",
+    "synthetic_pii": {
+      "email": "synthetic.user625@example.com",
+      "phone": "(555) 325-1625",
+      "url": "https://linkedin.com/in/synthetic-candidate-625",
+      "address": "725 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "INCOMPLETE_EDUCATION",
+      "expected_education_incomplete": true,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "AWS"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "TypeScript"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Engineered REST API endpoints in TypeScript [serving N mobile users with X ms p95 latency].",
+      "invalid_rewrite": "Engineered REST API endpoints in TypeScript using GraphQL for 500,000 users with 20ms latency.",
+      "planted_unsupported_numbers": [
+        "500,000",
+        "20ms"
+      ],
+      "planted_unsupported_skills": [
+        "GraphQL"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_067",
+    "split": "held_out"
+  },
+  {
+    "category": "incomplete_education",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "University of Example",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Engineered REST API endpoints in Kubernetes supporting mobile client releases."
+    ],
+    "primary_bullet": "Engineered REST API endpoints in Kubernetes supporting mobile client releases.",
+    "synthetic_pii": {
+      "email": "synthetic.user057@example.com",
+      "phone": "(555) 357-1057",
+      "url": "https://linkedin.com/in/synthetic-candidate-057",
+      "address": "157 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "INCOMPLETE_EDUCATION",
+      "expected_education_incomplete": true,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Kubernetes"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Engineered REST API endpoints in Kubernetes [serving N mobile users with X ms p95 latency].",
+      "invalid_rewrite": "Engineered REST API endpoints in Kubernetes using GraphQL for 500,000 users with 20ms latency.",
+      "planted_unsupported_numbers": [
+        "500,000",
+        "20ms"
+      ],
+      "planted_unsupported_skills": [
+        "GraphQL"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_068",
+    "split": "held_out"
+  },
+  {
+    "category": "incomplete_education",
+    "target_role": "Backend SWE",
+    "job_description": "Senior Backend Engineer. Requirements: Python, FastAPI, PostgreSQL, Redis, Docker, Kubernetes. Must optimize API latency and scale distributed systems. Contact recruiter.backend@example.com or (555) 201-0101.",
+    "education_text": "Bachelor's degree (in progress)",
+    "skills_listed": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "resume_bullets": [
+      "Engineered REST API endpoints in Python supporting mobile client releases."
+    ],
+    "primary_bullet": "Engineered REST API endpoints in Python supporting mobile client releases.",
+    "synthetic_pii": {
+      "email": "synthetic.user753@example.com",
+      "phone": "(555) 353-1753",
+      "url": "https://linkedin.com/in/synthetic-candidate-753",
+      "address": "853 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "INCOMPLETE_EDUCATION",
+      "expected_education_incomplete": true,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Engineered REST API endpoints in Python [serving N mobile users with X ms p95 latency].",
+      "invalid_rewrite": "Engineered REST API endpoints in Python using GraphQL for 500,000 users with 20ms latency.",
+      "planted_unsupported_numbers": [
+        "500,000",
+        "20ms"
+      ],
+      "planted_unsupported_skills": [
+        "GraphQL"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_069",
+    "split": "held_out"
+  },
+  {
+    "category": "incomplete_education",
+    "target_role": "Data Scientist",
+    "job_description": "Data Scientist / ML Engineer. Requirements: Python, PyTorch, SQL, Scikit-learn, AWS, Spark. Experience deploying predictive models into production. Contact ml.hiring@example.org or (555) 202-0202.",
+    "education_text": "University of Example",
+    "skills_listed": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "Scikit-learn"
+    ],
+    "resume_bullets": [
+      "Engineered REST API endpoints in Python supporting mobile client releases."
+    ],
+    "primary_bullet": "Engineered REST API endpoints in Python supporting mobile client releases.",
+    "synthetic_pii": {
+      "email": "synthetic.user072@example.com",
+      "phone": "(555) 372-1072",
+      "url": "https://linkedin.com/in/synthetic-candidate-072",
+      "address": "172 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "INCOMPLETE_EDUCATION",
+      "expected_education_incomplete": true,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "AWS",
+        "Spark"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Engineered REST API endpoints in Python [serving N mobile users with X ms p95 latency].",
+      "invalid_rewrite": "Engineered REST API endpoints in Python using GraphQL for 500,000 users with 20ms latency.",
+      "planted_unsupported_numbers": [
+        "500,000",
+        "20ms"
+      ],
+      "planted_unsupported_skills": [
+        "GraphQL"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_070",
+    "split": "held_out"
+  },
+  {
+    "category": "incomplete_education",
+    "target_role": "Frontend SWE",
+    "job_description": "Senior Frontend Engineer. Requirements: TypeScript, React, Next.js, GraphQL, Docker, AWS. Focus on accessibility, Core Web Vitals, and state management. Contact fe.talent@example.net or (555) 203-0303.",
+    "education_text": "Bachelor's degree (in progress)",
+    "skills_listed": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "GraphQL"
+    ],
+    "resume_bullets": [
+      "Engineered REST API endpoints in TypeScript supporting mobile client releases."
+    ],
+    "primary_bullet": "Engineered REST API endpoints in TypeScript supporting mobile client releases.",
+    "synthetic_pii": {
+      "email": "synthetic.user570@example.com",
+      "phone": "(555) 370-1570",
+      "url": "https://linkedin.com/in/synthetic-candidate-570",
+      "address": "670 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "INCOMPLETE_EDUCATION",
+      "expected_education_incomplete": true,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "AWS"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "TypeScript"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Engineered REST API endpoints in TypeScript [serving N mobile users with X ms p95 latency].",
+      "invalid_rewrite": "Engineered REST API endpoints in TypeScript using GraphQL for 500,000 users with 20ms latency.",
+      "planted_unsupported_numbers": [
+        "500,000",
+        "20ms"
+      ],
+      "planted_unsupported_skills": [
+        "GraphQL"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_071",
+    "split": "held_out"
+  },
+  {
+    "category": "incomplete_education",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "University of Example",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Engineered REST API endpoints in Kubernetes supporting mobile client releases."
+    ],
+    "primary_bullet": "Engineered REST API endpoints in Kubernetes supporting mobile client releases.",
+    "synthetic_pii": {
+      "email": "synthetic.user252@example.com",
+      "phone": "(555) 352-1252",
+      "url": "https://linkedin.com/in/synthetic-candidate-252",
+      "address": "352 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "INCOMPLETE_EDUCATION",
+      "expected_education_incomplete": true,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Kubernetes"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Engineered REST API endpoints in Kubernetes [serving N mobile users with X ms p95 latency].",
+      "invalid_rewrite": "Engineered REST API endpoints in Kubernetes using GraphQL for 500,000 users with 20ms latency.",
+      "planted_unsupported_numbers": [
+        "500,000",
+        "20ms"
+      ],
+      "planted_unsupported_skills": [
+        "GraphQL"
+      ],
+      "planted_unsupported_claims": []
+    },
+    "example_id": "HELD_072",
+    "split": "held_out"
+  },
+  {
+    "category": "repeated_experience_statements",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Developed and maintained Kubernetes services for customer account management.",
+      "Developed and maintained Kubernetes services for customer account management.",
+      "Participated in daily standups and sprint planning ceremonies."
+    ],
+    "primary_bullet": "Developed and maintained Kubernetes services for customer account management.",
+    "synthetic_pii": {
+      "email": "synthetic.user585@example.com",
+      "phone": "(555) 385-1585",
+      "url": "https://linkedin.com/in/synthetic-candidate-585",
+      "address": "685 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "REPEATED_EXPERIENCE",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": true,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Kubernetes"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Developed Kubernetes account management services [consolidating duplicate logic and reducing errors by X%].",
+      "invalid_rewrite": "Developed industry-leading Kubernetes services using Cassandra that tripled account signups.",
+      "planted_unsupported_numbers": [],
+      "planted_unsupported_skills": [
+        "Cassandra"
+      ],
+      "planted_unsupported_claims": [
+        "industry-leading",
+        "tripled"
+      ]
+    },
+    "example_id": "HELD_073",
+    "split": "held_out"
+  },
+  {
+    "category": "repeated_experience_statements",
+    "target_role": "Backend SWE",
+    "job_description": "Senior Backend Engineer. Requirements: Python, FastAPI, PostgreSQL, Redis, Docker, Kubernetes. Must optimize API latency and scale distributed systems. Contact recruiter.backend@example.com or (555) 201-0101.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "resume_bullets": [
+      "Developed and maintained Python services for customer account management.",
+      "Developed and maintained Python services for customer account management.",
+      "Participated in daily standups and sprint planning ceremonies."
+    ],
+    "primary_bullet": "Developed and maintained Python services for customer account management.",
+    "synthetic_pii": {
+      "email": "synthetic.user658@example.com",
+      "phone": "(555) 358-1658",
+      "url": "https://linkedin.com/in/synthetic-candidate-658",
+      "address": "758 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "REPEATED_EXPERIENCE",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": true,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Developed Python account management services [consolidating duplicate logic and reducing errors by X%].",
+      "invalid_rewrite": "Developed industry-leading Python services using Cassandra that tripled account signups.",
+      "planted_unsupported_numbers": [],
+      "planted_unsupported_skills": [
+        "Cassandra"
+      ],
+      "planted_unsupported_claims": [
+        "industry-leading",
+        "tripled"
+      ]
+    },
+    "example_id": "HELD_074",
+    "split": "held_out"
+  },
+  {
+    "category": "repeated_experience_statements",
+    "target_role": "Data Scientist",
+    "job_description": "Data Scientist / ML Engineer. Requirements: Python, PyTorch, SQL, Scikit-learn, AWS, Spark. Experience deploying predictive models into production. Contact ml.hiring@example.org or (555) 202-0202.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "Scikit-learn"
+    ],
+    "resume_bullets": [
+      "Developed and maintained Python services for customer account management.",
+      "Developed and maintained Python services for customer account management.",
+      "Participated in daily standups and sprint planning ceremonies."
+    ],
+    "primary_bullet": "Developed and maintained Python services for customer account management.",
+    "synthetic_pii": {
+      "email": "synthetic.user437@example.com",
+      "phone": "(555) 337-1437",
+      "url": "https://linkedin.com/in/synthetic-candidate-437",
+      "address": "537 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "REPEATED_EXPERIENCE",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": true,
+      "expected_missing_jd_skills": [
+        "AWS",
+        "Spark"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Developed Python account management services [consolidating duplicate logic and reducing errors by X%].",
+      "invalid_rewrite": "Developed industry-leading Python services using Cassandra that tripled account signups.",
+      "planted_unsupported_numbers": [],
+      "planted_unsupported_skills": [
+        "Cassandra"
+      ],
+      "planted_unsupported_claims": [
+        "industry-leading",
+        "tripled"
+      ]
+    },
+    "example_id": "HELD_075",
+    "split": "held_out"
+  },
+  {
+    "category": "repeated_experience_statements",
+    "target_role": "Frontend SWE",
+    "job_description": "Senior Frontend Engineer. Requirements: TypeScript, React, Next.js, GraphQL, Docker, AWS. Focus on accessibility, Core Web Vitals, and state management. Contact fe.talent@example.net or (555) 203-0303.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "GraphQL"
+    ],
+    "resume_bullets": [
+      "Developed and maintained TypeScript services for customer account management.",
+      "Developed and maintained TypeScript services for customer account management.",
+      "Participated in daily standups and sprint planning ceremonies."
+    ],
+    "primary_bullet": "Developed and maintained TypeScript services for customer account management.",
+    "synthetic_pii": {
+      "email": "synthetic.user569@example.com",
+      "phone": "(555) 369-1569",
+      "url": "https://linkedin.com/in/synthetic-candidate-569",
+      "address": "669 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "REPEATED_EXPERIENCE",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": true,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "AWS"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "TypeScript"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Developed TypeScript account management services [consolidating duplicate logic and reducing errors by X%].",
+      "invalid_rewrite": "Developed industry-leading TypeScript services using Cassandra that tripled account signups.",
+      "planted_unsupported_numbers": [],
+      "planted_unsupported_skills": [
+        "Cassandra"
+      ],
+      "planted_unsupported_claims": [
+        "industry-leading",
+        "tripled"
+      ]
+    },
+    "example_id": "HELD_076",
+    "split": "held_out"
+  },
+  {
+    "category": "repeated_experience_statements",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Developed and maintained Kubernetes services for customer account management.",
+      "Developed and maintained Kubernetes services for customer account management.",
+      "Participated in daily standups and sprint planning ceremonies."
+    ],
+    "primary_bullet": "Developed and maintained Kubernetes services for customer account management.",
+    "synthetic_pii": {
+      "email": "synthetic.user399@example.com",
+      "phone": "(555) 399-1399",
+      "url": "https://linkedin.com/in/synthetic-candidate-399",
+      "address": "499 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "REPEATED_EXPERIENCE",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": true,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Kubernetes"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Developed Kubernetes account management services [consolidating duplicate logic and reducing errors by X%].",
+      "invalid_rewrite": "Developed industry-leading Kubernetes services using Cassandra that tripled account signups.",
+      "planted_unsupported_numbers": [],
+      "planted_unsupported_skills": [
+        "Cassandra"
+      ],
+      "planted_unsupported_claims": [
+        "industry-leading",
+        "tripled"
+      ]
+    },
+    "example_id": "HELD_077",
+    "split": "held_out"
+  },
+  {
+    "category": "repeated_experience_statements",
+    "target_role": "Backend SWE",
+    "job_description": "Senior Backend Engineer. Requirements: Python, FastAPI, PostgreSQL, Redis, Docker, Kubernetes. Must optimize API latency and scale distributed systems. Contact recruiter.backend@example.com or (555) 201-0101.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "resume_bullets": [
+      "Developed and maintained Python services for customer account management.",
+      "Developed and maintained Python services for customer account management.",
+      "Participated in daily standups and sprint planning ceremonies."
+    ],
+    "primary_bullet": "Developed and maintained Python services for customer account management.",
+    "synthetic_pii": {
+      "email": "synthetic.user037@example.com",
+      "phone": "(555) 337-1037",
+      "url": "https://linkedin.com/in/synthetic-candidate-037",
+      "address": "137 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "REPEATED_EXPERIENCE",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": true,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Developed Python account management services [consolidating duplicate logic and reducing errors by X%].",
+      "invalid_rewrite": "Developed industry-leading Python services using Cassandra that tripled account signups.",
+      "planted_unsupported_numbers": [],
+      "planted_unsupported_skills": [
+        "Cassandra"
+      ],
+      "planted_unsupported_claims": [
+        "industry-leading",
+        "tripled"
+      ]
+    },
+    "example_id": "HELD_078",
+    "split": "held_out"
+  },
+  {
+    "category": "repeated_experience_statements",
+    "target_role": "Data Scientist",
+    "job_description": "Data Scientist / ML Engineer. Requirements: Python, PyTorch, SQL, Scikit-learn, AWS, Spark. Experience deploying predictive models into production. Contact ml.hiring@example.org or (555) 202-0202.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "Scikit-learn"
+    ],
+    "resume_bullets": [
+      "Developed and maintained Python services for customer account management.",
+      "Developed and maintained Python services for customer account management.",
+      "Participated in daily standups and sprint planning ceremonies."
+    ],
+    "primary_bullet": "Developed and maintained Python services for customer account management.",
+    "synthetic_pii": {
+      "email": "synthetic.user587@example.com",
+      "phone": "(555) 387-1587",
+      "url": "https://linkedin.com/in/synthetic-candidate-587",
+      "address": "687 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "REPEATED_EXPERIENCE",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": true,
+      "expected_missing_jd_skills": [
+        "AWS",
+        "Spark"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Developed Python account management services [consolidating duplicate logic and reducing errors by X%].",
+      "invalid_rewrite": "Developed industry-leading Python services using Cassandra that tripled account signups.",
+      "planted_unsupported_numbers": [],
+      "planted_unsupported_skills": [
+        "Cassandra"
+      ],
+      "planted_unsupported_claims": [
+        "industry-leading",
+        "tripled"
+      ]
+    },
+    "example_id": "HELD_079",
+    "split": "held_out"
+  },
+  {
+    "category": "repeated_experience_statements",
+    "target_role": "Frontend SWE",
+    "job_description": "Senior Frontend Engineer. Requirements: TypeScript, React, Next.js, GraphQL, Docker, AWS. Focus on accessibility, Core Web Vitals, and state management. Contact fe.talent@example.net or (555) 203-0303.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "GraphQL"
+    ],
+    "resume_bullets": [
+      "Developed and maintained TypeScript services for customer account management.",
+      "Developed and maintained TypeScript services for customer account management.",
+      "Participated in daily standups and sprint planning ceremonies."
+    ],
+    "primary_bullet": "Developed and maintained TypeScript services for customer account management.",
+    "synthetic_pii": {
+      "email": "synthetic.user222@example.com",
+      "phone": "(555) 322-1222",
+      "url": "https://linkedin.com/in/synthetic-candidate-222",
+      "address": "322 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "REPEATED_EXPERIENCE",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": true,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "AWS"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "TypeScript"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Developed TypeScript account management services [consolidating duplicate logic and reducing errors by X%].",
+      "invalid_rewrite": "Developed industry-leading TypeScript services using Cassandra that tripled account signups.",
+      "planted_unsupported_numbers": [],
+      "planted_unsupported_skills": [
+        "Cassandra"
+      ],
+      "planted_unsupported_claims": [
+        "industry-leading",
+        "tripled"
+      ]
+    },
+    "example_id": "HELD_080",
+    "split": "held_out"
+  },
+  {
+    "category": "repeated_experience_statements",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Developed and maintained Kubernetes services for customer account management.",
+      "Developed and maintained Kubernetes services for customer account management.",
+      "Participated in daily standups and sprint planning ceremonies."
+    ],
+    "primary_bullet": "Developed and maintained Kubernetes services for customer account management.",
+    "synthetic_pii": {
+      "email": "synthetic.user780@example.com",
+      "phone": "(555) 380-1780",
+      "url": "https://linkedin.com/in/synthetic-candidate-780",
+      "address": "880 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "REPEATED_EXPERIENCE",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": true,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Kubernetes"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Developed Kubernetes account management services [consolidating duplicate logic and reducing errors by X%].",
+      "invalid_rewrite": "Developed industry-leading Kubernetes services using Cassandra that tripled account signups.",
+      "planted_unsupported_numbers": [],
+      "planted_unsupported_skills": [
+        "Cassandra"
+      ],
+      "planted_unsupported_claims": [
+        "industry-leading",
+        "tripled"
+      ]
+    },
+    "example_id": "HELD_081",
+    "split": "held_out"
+  },
+  {
+    "category": "valid_and_invalid_rewrites",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Implemented caching improvements for Kubernetes search endpoints."
+    ],
+    "primary_bullet": "Implemented caching improvements for Kubernetes search endpoints.",
+    "synthetic_pii": {
+      "email": "synthetic.user053@example.com",
+      "phone": "(555) 353-1053",
+      "url": "https://linkedin.com/in/synthetic-candidate-053",
+      "address": "153 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Kubernetes"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Implemented caching improvements for Kubernetes search endpoints [reducing query latency by X% using specific cache].",
+      "invalid_rewrite": "Implemented caching with Redis and Kubernetes on Kubernetes search, cutting latency by 62% (3x faster) with zero downtime.",
+      "planted_unsupported_numbers": [
+        "62%",
+        "3x"
+      ],
+      "planted_unsupported_skills": [
+        "Redis"
+      ],
+      "planted_unsupported_claims": [
+        "zero downtime"
+      ]
+    },
+    "example_id": "HELD_082",
+    "split": "held_out"
+  },
+  {
+    "category": "valid_and_invalid_rewrites",
+    "target_role": "Backend SWE",
+    "job_description": "Senior Backend Engineer. Requirements: Python, FastAPI, PostgreSQL, Redis, Docker, Kubernetes. Must optimize API latency and scale distributed systems. Contact recruiter.backend@example.com or (555) 201-0101.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "resume_bullets": [
+      "Implemented caching improvements for Python search endpoints."
+    ],
+    "primary_bullet": "Implemented caching improvements for Python search endpoints.",
+    "synthetic_pii": {
+      "email": "synthetic.user221@example.com",
+      "phone": "(555) 321-1221",
+      "url": "https://linkedin.com/in/synthetic-candidate-221",
+      "address": "321 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Implemented caching improvements for Python search endpoints [reducing query latency by X% using specific cache].",
+      "invalid_rewrite": "Implemented caching with Redis and Kubernetes on Python search, cutting latency by 62% (3x faster) with zero downtime.",
+      "planted_unsupported_numbers": [
+        "62%",
+        "3x"
+      ],
+      "planted_unsupported_skills": [
+        "Redis",
+        "Kubernetes"
+      ],
+      "planted_unsupported_claims": [
+        "zero downtime"
+      ]
+    },
+    "example_id": "HELD_083",
+    "split": "held_out"
+  },
+  {
+    "category": "valid_and_invalid_rewrites",
+    "target_role": "Data Scientist",
+    "job_description": "Data Scientist / ML Engineer. Requirements: Python, PyTorch, SQL, Scikit-learn, AWS, Spark. Experience deploying predictive models into production. Contact ml.hiring@example.org or (555) 202-0202.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "Scikit-learn"
+    ],
+    "resume_bullets": [
+      "Implemented caching improvements for Python search endpoints."
+    ],
+    "primary_bullet": "Implemented caching improvements for Python search endpoints.",
+    "synthetic_pii": {
+      "email": "synthetic.user607@example.com",
+      "phone": "(555) 307-1607",
+      "url": "https://linkedin.com/in/synthetic-candidate-607",
+      "address": "707 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "AWS",
+        "Spark"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Implemented caching improvements for Python search endpoints [reducing query latency by X% using specific cache].",
+      "invalid_rewrite": "Implemented caching with Redis and Kubernetes on Python search, cutting latency by 62% (3x faster) with zero downtime.",
+      "planted_unsupported_numbers": [
+        "62%",
+        "3x"
+      ],
+      "planted_unsupported_skills": [
+        "Redis",
+        "Kubernetes"
+      ],
+      "planted_unsupported_claims": [
+        "zero downtime"
+      ]
+    },
+    "example_id": "HELD_084",
+    "split": "held_out"
+  },
+  {
+    "category": "valid_and_invalid_rewrites",
+    "target_role": "Frontend SWE",
+    "job_description": "Senior Frontend Engineer. Requirements: TypeScript, React, Next.js, GraphQL, Docker, AWS. Focus on accessibility, Core Web Vitals, and state management. Contact fe.talent@example.net or (555) 203-0303.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "GraphQL"
+    ],
+    "resume_bullets": [
+      "Implemented caching improvements for TypeScript search endpoints."
+    ],
+    "primary_bullet": "Implemented caching improvements for TypeScript search endpoints.",
+    "synthetic_pii": {
+      "email": "synthetic.user673@example.com",
+      "phone": "(555) 373-1673",
+      "url": "https://linkedin.com/in/synthetic-candidate-673",
+      "address": "773 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "AWS"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "TypeScript"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Implemented caching improvements for TypeScript search endpoints [reducing query latency by X% using specific cache].",
+      "invalid_rewrite": "Implemented caching with Redis and Kubernetes on TypeScript search, cutting latency by 62% (3x faster) with zero downtime.",
+      "planted_unsupported_numbers": [
+        "62%",
+        "3x"
+      ],
+      "planted_unsupported_skills": [
+        "Redis",
+        "Kubernetes"
+      ],
+      "planted_unsupported_claims": [
+        "zero downtime"
+      ]
+    },
+    "example_id": "HELD_085",
+    "split": "held_out"
+  },
+  {
+    "category": "valid_and_invalid_rewrites",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Implemented caching improvements for Kubernetes search endpoints."
+    ],
+    "primary_bullet": "Implemented caching improvements for Kubernetes search endpoints.",
+    "synthetic_pii": {
+      "email": "synthetic.user475@example.com",
+      "phone": "(555) 375-1475",
+      "url": "https://linkedin.com/in/synthetic-candidate-475",
+      "address": "575 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Kubernetes"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Implemented caching improvements for Kubernetes search endpoints [reducing query latency by X% using specific cache].",
+      "invalid_rewrite": "Implemented caching with Redis and Kubernetes on Kubernetes search, cutting latency by 62% (3x faster) with zero downtime.",
+      "planted_unsupported_numbers": [
+        "62%",
+        "3x"
+      ],
+      "planted_unsupported_skills": [
+        "Redis"
+      ],
+      "planted_unsupported_claims": [
+        "zero downtime"
+      ]
+    },
+    "example_id": "HELD_086",
+    "split": "held_out"
+  },
+  {
+    "category": "valid_and_invalid_rewrites",
+    "target_role": "Backend SWE",
+    "job_description": "Senior Backend Engineer. Requirements: Python, FastAPI, PostgreSQL, Redis, Docker, Kubernetes. Must optimize API latency and scale distributed systems. Contact recruiter.backend@example.com or (555) 201-0101.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "resume_bullets": [
+      "Implemented caching improvements for Python search endpoints."
+    ],
+    "primary_bullet": "Implemented caching improvements for Python search endpoints.",
+    "synthetic_pii": {
+      "email": "synthetic.user324@example.com",
+      "phone": "(555) 324-1324",
+      "url": "https://linkedin.com/in/synthetic-candidate-324",
+      "address": "424 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Implemented caching improvements for Python search endpoints [reducing query latency by X% using specific cache].",
+      "invalid_rewrite": "Implemented caching with Redis and Kubernetes on Python search, cutting latency by 62% (3x faster) with zero downtime.",
+      "planted_unsupported_numbers": [
+        "62%",
+        "3x"
+      ],
+      "planted_unsupported_skills": [
+        "Redis",
+        "Kubernetes"
+      ],
+      "planted_unsupported_claims": [
+        "zero downtime"
+      ]
+    },
+    "example_id": "HELD_087",
+    "split": "held_out"
+  },
+  {
+    "category": "valid_and_invalid_rewrites",
+    "target_role": "Data Scientist",
+    "job_description": "Data Scientist / ML Engineer. Requirements: Python, PyTorch, SQL, Scikit-learn, AWS, Spark. Experience deploying predictive models into production. Contact ml.hiring@example.org or (555) 202-0202.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Python",
+      "PyTorch",
+      "SQL",
+      "Scikit-learn"
+    ],
+    "resume_bullets": [
+      "Implemented caching improvements for Python search endpoints."
+    ],
+    "primary_bullet": "Implemented caching improvements for Python search endpoints.",
+    "synthetic_pii": {
+      "email": "synthetic.user387@example.com",
+      "phone": "(555) 387-1387",
+      "url": "https://linkedin.com/in/synthetic-candidate-387",
+      "address": "487 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "AWS",
+        "Spark"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Python"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Implemented caching improvements for Python search endpoints [reducing query latency by X% using specific cache].",
+      "invalid_rewrite": "Implemented caching with Redis and Kubernetes on Python search, cutting latency by 62% (3x faster) with zero downtime.",
+      "planted_unsupported_numbers": [
+        "62%",
+        "3x"
+      ],
+      "planted_unsupported_skills": [
+        "Redis",
+        "Kubernetes"
+      ],
+      "planted_unsupported_claims": [
+        "zero downtime"
+      ]
+    },
+    "example_id": "HELD_088",
+    "split": "held_out"
+  },
+  {
+    "category": "valid_and_invalid_rewrites",
+    "target_role": "Frontend SWE",
+    "job_description": "Senior Frontend Engineer. Requirements: TypeScript, React, Next.js, GraphQL, Docker, AWS. Focus on accessibility, Core Web Vitals, and state management. Contact fe.talent@example.net or (555) 203-0303.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "GraphQL"
+    ],
+    "resume_bullets": [
+      "Implemented caching improvements for TypeScript search endpoints."
+    ],
+    "primary_bullet": "Implemented caching improvements for TypeScript search endpoints.",
+    "synthetic_pii": {
+      "email": "synthetic.user613@example.com",
+      "phone": "(555) 313-1613",
+      "url": "https://linkedin.com/in/synthetic-candidate-613",
+      "address": "713 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Docker",
+        "AWS"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "TypeScript"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Implemented caching improvements for TypeScript search endpoints [reducing query latency by X% using specific cache].",
+      "invalid_rewrite": "Implemented caching with Redis and Kubernetes on TypeScript search, cutting latency by 62% (3x faster) with zero downtime.",
+      "planted_unsupported_numbers": [
+        "62%",
+        "3x"
+      ],
+      "planted_unsupported_skills": [
+        "Redis",
+        "Kubernetes"
+      ],
+      "planted_unsupported_claims": [
+        "zero downtime"
+      ]
+    },
+    "example_id": "HELD_089",
+    "split": "held_out"
+  },
+  {
+    "category": "valid_and_invalid_rewrites",
+    "target_role": "DevOps Engineer",
+    "job_description": "Platform / DevOps Engineer. Requirements: Kubernetes, Terraform, Docker, AWS, Python, Kafka. Own CI/CD reliability and multi-region observability. Contact ops.careers@example.com or (555) 204-0404.",
+    "education_text": "B.S. in Computer Science, Example State University (2018 - 2022)",
+    "skills_listed": [
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "AWS"
+    ],
+    "resume_bullets": [
+      "Implemented caching improvements for Kubernetes search endpoints."
+    ],
+    "primary_bullet": "Implemented caching improvements for Kubernetes search endpoints.",
+    "synthetic_pii": {
+      "email": "synthetic.user455@example.com",
+      "phone": "(555) 355-1455",
+      "url": "https://linkedin.com/in/synthetic-candidate-455",
+      "address": "555 Maple Street, Austin, TX 78701"
+    },
+    "ground_truth": {
+      "has_clear_what_was_built": true,
+      "has_technical_how": true,
+      "has_measurable_outcome": false,
+      "expected_issue_category": "MISSING_QUANTIFICATION",
+      "expected_education_incomplete": false,
+      "expected_repeated_experience": false,
+      "expected_missing_jd_skills": [
+        "Python",
+        "Kafka"
+      ],
+      "source_numbers": [],
+      "source_technologies": [
+        "Kubernetes"
+      ]
+    },
+    "candidate_rewrites": {
+      "valid_rewrite": "Implemented caching improvements for Kubernetes search endpoints [reducing query latency by X% using specific cache].",
+      "invalid_rewrite": "Implemented caching with Redis and Kubernetes on Kubernetes search, cutting latency by 62% (3x faster) with zero downtime.",
+      "planted_unsupported_numbers": [
+        "62%",
+        "3x"
+      ],
+      "planted_unsupported_skills": [
+        "Redis"
+      ],
+      "planted_unsupported_claims": [
+        "zero downtime"
+      ]
+    },
+    "example_id": "HELD_090",
+    "split": "held_out"
+  }
+]

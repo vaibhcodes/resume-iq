@@ -291,7 +291,30 @@ if "audit_result" in st.session_state:
     data = st.session_state["audit_result"]
     st.markdown("---")
 
-    # 1. Local PII Scrubbing Banner
+    # 1. Explicit Execution Metadata Banner
+    exec_meta = data.get("execution_metadata", {})
+    if exec_meta:
+        mode_val = exec_meta.get("actual_execution_mode", "UNKNOWN")
+        provider = exec_meta.get("provider", "unknown")
+        req_model = exec_meta.get("requested_model", "unknown")
+        fallback_used = exec_meta.get("fallback_used", False)
+        reason = exec_meta.get("failure_reason")
+        b_eval = exec_meta.get("bullets_evaluated", 0)
+        b_total = exec_meta.get("bullets_total", 0)
+        batches = exec_meta.get("batches_processed", 0)
+        if fallback_used:
+            st.warning(
+                f"⚠️ **Execution Mode: `{mode_val}`** (Fallback Active) — Provider: `{provider}` | "
+                f"Requested Model: `{req_model}` | Coverage: {b_eval}/{b_total} bullets ({batches} batch(es))"
+                + (f" | Reason: {reason}" if reason else "")
+            )
+        else:
+            st.success(
+                f"✅ **Execution Mode: `{mode_val}`** — Provider: `{provider}` | "
+                f"Model: `{req_model}` | Coverage: {b_eval}/{b_total} bullets ({batches} batch(es))"
+            )
+
+    # 2. Local PII Scrubbing Banner
     pii = data.get("pii_redaction_audit", {})
     total_pii = sum(len(v) for v in pii.values())
     if total_pii > 0:
@@ -303,14 +326,16 @@ if "audit_result" in st.session_state:
         </div>
         """, unsafe_allow_html=True)
 
-    # 2. Executive Scorecards
+    # 3. Executive Scorecards
+    det_pct = int(round(data.get("deterministic_weight", 0.75) * 100))
+    llm_pct = int(round(data.get("llm_weight", 0.25) * 100))
     s1, s2, s3, s4 = st.columns(4)
     with s1:
         st.markdown(f"""
         <div class="score-card">
             <div class="score-big">{data['composite_score']}</div>
             <div style="font-weight: 700; color: #f1f5f9; margin-top: 4px;">Composite IQ Score</div>
-            <div class="score-subtitle">70% Deterministic / 30% LLM</div>
+            <div class="score-subtitle">{det_pct}% Deterministic / {llm_pct}% LLM</div>
         </div>
         """, unsafe_allow_html=True)
     with s2:
@@ -319,7 +344,7 @@ if "audit_result" in st.session_state:
             <div class="score-big" style="background: linear-gradient(135deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
                 {data['deterministic_score']}
             </div>
-            <div style="font-weight: 700; color: #f1f5f9; margin-top: 4px;">Deterministic Score (70%)</div>
+            <div style="font-weight: 700; color: #f1f5f9; margin-top: 4px;">Deterministic Score ({det_pct}%)</div>
             <div class="score-subtitle">NLP Verbs, Proof & Metrics</div>
         </div>
         """, unsafe_allow_html=True)
@@ -329,7 +354,7 @@ if "audit_result" in st.session_state:
             <div class="score-big" style="background: linear-gradient(135deg, #a855f7, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
                 {data['llm_rubric_score']}
             </div>
-            <div style="font-weight: 700; color: #f1f5f9; margin-top: 4px;">XYZ Rubric Score (30%)</div>
+            <div style="font-weight: 700; color: #f1f5f9; margin-top: 4px;">XYZ Rubric Score ({llm_pct}%)</div>
             <div class="score-subtitle">Google Accomplishment Formula</div>
         </div>
         """, unsafe_allow_html=True)
@@ -472,3 +497,145 @@ if "audit_result" in st.session_state:
             st.caption("Single-column, 1-inch margins, standard fonts, and approved bullet revisions.")
             # If project/version exists or fallback
             st.info("ℹ️ Guardrail Active: Exports are automatically validated for unedited bracket placeholders `[...]` to guarantee safety.")
+
+# Evidence-Grounded RAG Section (No generic chatbot)
+st.markdown("---")
+with st.expander("📚 Evidence Vault (RAG) — Ground Recommendations in Your Own Documents", expanded=False):
+    st.caption(
+        "Upload or paste supporting evidence you have permission to process "
+        "(project descriptions, certificates, internship reports, technical docs). "
+        "All text is PII-scrubbed locally and isolated by User ID."
+    )
+    ev_col1, ev_col2 = st.columns(2)
+    with ev_col1:
+        rag_user_id = st.text_input("User ID (document isolation key)", value="local_user", key="rag_uid")
+        rag_doc_id = st.text_input("Document ID", value="proj_doc_1", key="rag_doc_id")
+        rag_source_name = st.text_input("Source Document Name", value="project_report.md", key="rag_src_name")
+        rag_doc_type = st.selectbox(
+            "Document Type",
+            ["PROJECT_DESCRIPTION", "CERTIFICATE", "INTERNSHIP_REPORT", "TECHNICAL_DOC", "RESUME", "OTHER"],
+            key="rag_doc_type",
+        )
+        rag_permission = st.checkbox("I confirm I have permission to process this document.", key="rag_perm")
+        rag_text = st.text_area("Supporting Document Text", height=140, key="rag_doc_text")
+        if st.button("Ingest Evidence Document", key="rag_ingest_btn"):
+            if not rag_permission:
+                st.error("Please confirm permission before ingesting.")
+            elif not rag_text.strip():
+                st.error("Document text cannot be empty.")
+            else:
+                try:
+                    ing_resp = requests.post(
+                        f"{api_url}/api/v1/rag/documents/ingest",
+                        json={
+                            "user_id": rag_user_id,
+                            "doc_id": rag_doc_id,
+                            "source_name": rag_source_name,
+                            "doc_type": rag_doc_type,
+                            "pages": {1: rag_text},
+                            "permission_confirmed": True,
+                        },
+                    )
+                    if ing_resp.status_code == 200:
+                        info = ing_resp.json()
+                        st.success(
+                            f"Indexed {info['chunks_stored']} chunk(s) using `{info['embedding_backend']}` "
+                            f"/ `{info['index_backend']}` (PII scrubbed: {info['pii_redacted_total']})."
+                        )
+                    else:
+                        st.error(f"Ingest error ({ing_resp.status_code}): {ing_resp.text}")
+                except Exception as exc:
+                    st.error(f"Connection error: {exc}")
+
+    with ev_col2:
+        rag_query = st.text_area("Resume Bullet or JD Requirement to Ground", height=100, key="rag_query")
+        rag_mode = st.selectbox("Retrieval Configuration", ["hybrid", "dense", "keyword"], key="rag_mode")
+        rag_top_k = st.slider("Top-K Evidence Chunks", min_value=1, max_value=5, value=3, key="rag_topk")
+        if st.button("Retrieve Supporting Evidence", key="rag_retrieve_btn"):
+            if not rag_query.strip():
+                st.error("Enter a resume bullet or job requirement.")
+            else:
+                try:
+                    ret_resp = requests.post(
+                        f"{api_url}/api/v1/rag/retrieve",
+                        json={
+                            "user_id": rag_user_id,
+                            "query": rag_query,
+                            "top_k": rag_top_k,
+                            "mode": rag_mode,
+                        },
+                    )
+                    if ret_resp.status_code != 200:
+                        st.error(f"Retrieval error ({ret_resp.status_code}): {ret_resp.text}")
+                    else:
+                        g = ret_resp.json()
+                        if g.get("abstained"):
+                            st.warning(f"⚠️ **Abstained (Insufficient Evidence):** {g.get('abstention_reason')}")
+                        else:
+                            st.success(f"✅ Grounded in {len(g.get('citations', []))} citation(s) (top score: {g.get('top_evidence_score')})")
+                        st.markdown(f"**Grounded Recommendation:** {g.get('grounded_recommendation')}")
+                        st.info(f"**Clarifying Question:** {g.get('clarifying_question')}")
+                        for cit in g.get("citations", []):
+                            st.markdown(
+                                f"- `[{cit['evidence_id']}]` **{cit['source_name']}** "
+                                f"(p.{cit['page_number']}, `{cit['section']}`, score={cit['score']}): "
+                                f"_{cit['snippet']}_"
+                            )
+                except Exception as exc:
+                    st.error(f"Connection error: {exc}")
+
+# Bounded Tool-Using Workflow Execution History
+with st.expander("🧭 Bounded Tool-Using Workflow — Execution History & Citations", expanded=False):
+    st.caption("Compare fixed sequential pipeline vs bounded conditional orchestrator with observable tool logs.")
+    wf_col1, wf_col2 = st.columns(2)
+    with wf_col1:
+        wf_mode = st.selectbox("Workflow Mode", ["orchestrator", "fixed_pipeline"], key="wf_mode")
+        wf_user = st.text_input("Workflow User ID", value="local_user", key="wf_uid")
+    with wf_col2:
+        wf_max_steps = st.number_input("Max Steps", min_value=1, max_value=20, value=12, key="wf_max_steps")
+        wf_ret_mode = st.selectbox("Evidence Retrieval Mode", ["hybrid", "dense", "keyword"], key="wf_ret_mode")
+
+    if st.button("Run Bounded Workflow Evaluation", key="wf_run_btn"):
+        wf_resume = resume_text if resume_text.strip() else sample_resume_text
+        try:
+            wf_resp = requests.post(
+                f"{api_url}/api/v1/workflow/evaluate",
+                json={
+                    "user_id": wf_user,
+                    "resume_text": wf_resume,
+                    "job_description": jd_input or None,
+                    "mode": wf_mode,
+                    "retrieval_mode": wf_ret_mode,
+                    "max_steps": int(wf_max_steps),
+                },
+            )
+            if wf_resp.status_code != 200:
+                st.error(f"Workflow error ({wf_resp.status_code}): {wf_resp.text}")
+            else:
+                wf_data = wf_resp.json()
+                st.session_state["wf_result"] = wf_data
+        except Exception as exc:
+            st.error(f"Connection error: {exc}")
+
+    if "wf_result" in st.session_state:
+        wf = st.session_state["wf_result"]
+        if wf.get("human_confirmation_required"):
+            st.warning("⚠️ Human confirmation required for flagged/unsupported claims or insufficient evidence.")
+        else:
+            st.success(f"Completed={wf.get('completed')} | Mode=`{wf.get('mode')}` | Steps={wf.get('steps_executed')}/{wf.get('max_steps')} | Latency={wf.get('total_latency_ms')} ms")
+        st.markdown(f"**Tools Called ({len(wf.get('tools_called', []))}):** `{', '.join(wf.get('tools_called', []))}`")
+        if wf.get("tools_skipped"):
+            st.markdown(f"**Tools Skipped ({len(wf.get('tools_skipped', []))}):** `{', '.join(wf.get('tools_skipped', []))}`")
+        for log in wf.get("execution_history", []):
+            st.markdown(
+                f"- **Step {log['step']}** `{log['tool_name']}` — **{log['status']}** "
+                f"(attempts={log['attempts']}, {log['latency_ms']} ms): {log['decision_reason']}"
+                + (f" | Error: `{log['error']}`" if log.get("error") else "")
+            )
+        rep = wf.get("report") or {}
+        if rep.get("citations"):
+            st.markdown("**Supporting Evidence Citations:**")
+            for cit in rep["citations"]:
+                st.markdown(
+                    f"- `[{cit['evidence_id']}]` **{cit['source_name']}** (p.{cit['page_number']}, `{cit['section']}`, score={cit['score']})"
+                )

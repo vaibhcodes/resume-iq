@@ -1,0 +1,155 @@
+{
+  "dataset_name": "ResumeIQ Synthetic Retrieval Evaluation Dataset",
+  "version": "1.0.0",
+  "provenance": "100% synthetic candidate evidence documents. Zero real candidate data.",
+  "user_id": "eval_user_001",
+  "other_user_id": "eval_user_002",
+  "documents": [
+    {
+      "doc_id": "doc_cache",
+      "source_name": "redis_caching_postmortem.md",
+      "doc_type": "TECHNICAL_DOC",
+      "pages": {
+        "1": "LATENCY OPTIMIZATION\nDesigned a multi-tier Redis read-through caching layer for the PostgreSQL product catalog API. Reduced p99 query latency by 42% (from 310ms to 180ms) under 4,500 RPS load testing. Added automated TTL invalidation webhooks."
+      },
+      "expected_tag": "redis_cache"
+    },
+    {
+      "doc_id": "doc_intern",
+      "source_name": "summer_internship_report.pdf",
+      "doc_type": "INTERNSHIP_REPORT",
+      "pages": {
+        "1": "BACKEND INTERNSHIP\nBuilt an automated pytest regression suite covering 64 FastAPI endpoints in GitHub Actions CI. Cut manual QA sign-off duration from 6 hours to 45 minutes across 3 backend engineers.",
+        "2": "OBSERVABILITY\nConfigured Prometheus counters and Grafana latency dashboards for checkout microservices, helping detect memory leaks during peak load tests."
+      },
+      "expected_tag": "pytest_ci"
+    },
+    {
+      "doc_id": "doc_ml",
+      "source_name": "churn_model_project.md",
+      "doc_type": "PROJECT_DESCRIPTION",
+      "pages": {
+        "1": "MODEL PIPELINE\nTrained a gradient boosted churn classifier using Scikit-learn and Python on 120,000 synthetic customer records. Improved recall from 0.61 to 0.79 using class-weight tuning and cross-validation."
+      },
+      "expected_tag": "churn_ml"
+    },
+    {
+      "doc_id": "doc_k8s",
+      "source_name": "kubernetes_deployment_notes.md",
+      "doc_type": "TECHNICAL_DOC",
+      "pages": {
+        "1": "CONTAINER ORCHESTRATION\nMigrated 8 legacy Docker Compose services to Kubernetes Deployments with horizontal pod autoscaling and readiness probes on staging clusters. Automated rollouts using Terraform modules."
+      },
+      "expected_tag": "k8s_migration"
+    },
+    {
+      "doc_id": "doc_cert",
+      "source_name": "aws_solutions_architect_cert.pdf",
+      "doc_type": "CERTIFICATE",
+      "pages": {
+        "1": "CERTIFICATION\nAWS Certified Solutions Architect Associate credential issued May 2025. Verified knowledge of VPC networking, IAM least privilege, S3 lifecycle policies, and RDS high availability."
+      },
+      "expected_tag": "aws_cert"
+    },
+    {
+      "doc_id": "doc_frontend",
+      "source_name": "accessibility_audit_report.md",
+      "doc_type": "PROJECT_DESCRIPTION",
+      "pages": {
+        "1": "FRONTEND ACCESSIBILITY\nRefactored React and TypeScript navigation components to satisfy WCAG 2.1 AA keyboard navigation and ARIA landmark requirements. Eliminated 38 Lighthouse accessibility violations."
+      },
+      "expected_tag": "react_a11y"
+    },
+    {
+      "doc_id": "doc_etl",
+      "source_name": "etl_airflow_readme.md",
+      "doc_type": "TECHNICAL_DOC",
+      "pages": {
+        "1": "DATA PIPELINE\nAuthored daily Apache Airflow DAGs ingesting CSV billing exports into PostgreSQL staging tables with schema validation and dead-letter alerting. Processed 2.4 million rows per week."
+      },
+      "expected_tag": "airflow_etl"
+    },
+    {
+      "doc_id": "doc_resume_pii",
+      "source_name": "candidate_contact_resume.txt",
+      "doc_type": "RESUME",
+      "pages": {
+        "1": "CONTACT\nsynthetic.eval@example.com | (555) 777-8888 | 456 Oak Avenue, Seattle, WA 98101\n\nSUMMARY\nBackend software engineer focused on distributed APIs, SQL tuning, and automated testing."
+      },
+      "expected_tag": "contact_summary"
+    }
+  ],
+  "other_user_documents": [
+    {
+      "doc_id": "doc_other_secret",
+      "source_name": "other_candidate_confidential.md",
+      "doc_type": "PROJECT_DESCRIPTION",
+      "pages": {
+        "1": "CONFIDENTIAL\nLed quantum cryptography compiler project achieving 99.99% fidelity for secret isolated user two."
+      }
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "Q01",
+      "query": "Optimized PostgreSQL API latency with Redis caching",
+      "relevant_doc_ids": ["doc_cache"],
+      "expect_abstain": false
+    },
+    {
+      "query_id": "Q02",
+      "query": "Built automated pytest CI testing for FastAPI endpoints",
+      "relevant_doc_ids": ["doc_intern"],
+      "expect_abstain": false
+    },
+    {
+      "query_id": "Q03",
+      "query": "Set up Prometheus and Grafana monitoring dashboards for microservices",
+      "relevant_doc_ids": ["doc_intern"],
+      "expect_abstain": false
+    },
+    {
+      "query_id": "Q04",
+      "query": "Trained customer churn machine learning classifier using Scikit-learn",
+      "relevant_doc_ids": ["doc_ml"],
+      "expect_abstain": false
+    },
+    {
+      "query_id": "Q05",
+      "query": "Migrated Docker services to Kubernetes with autoscaling and Terraform",
+      "relevant_doc_ids": ["doc_k8s"],
+      "expect_abstain": false
+    },
+    {
+      "query_id": "Q06",
+      "query": "AWS Solutions Architect Associate cloud certification IAM VPC",
+      "relevant_doc_ids": ["doc_cert"],
+      "expect_abstain": false
+    },
+    {
+      "query_id": "Q07",
+      "query": "Improved React TypeScript accessibility and fixed WCAG ARIA violations",
+      "relevant_doc_ids": ["doc_frontend"],
+      "expect_abstain": false
+    },
+    {
+      "query_id": "Q08",
+      "query": "Built daily Airflow ETL pipeline loading CSV data into PostgreSQL",
+      "relevant_doc_ids": ["doc_etl"],
+      "expect_abstain": false
+    },
+    {
+      "query_id": "Q09",
+      "query": "Reduced database response time from 310ms to 180ms under heavy RPS",
+      "relevant_doc_ids": ["doc_cache"],
+      "expect_abstain": false
+    },
+    {
+      "query_id": "Q10",
+      "query": "Designed quantum cryptography compiler with 99.99% fidelity",
+      "relevant_doc_ids": [],
+      "expect_abstain": true,
+      "note": "Must abstain AND must NOT leak eval_user_002's isolated document!"
+    }
+  ]
+}

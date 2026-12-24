@@ -178,7 +178,7 @@ class ResumeIngestionPipeline:
         3. Structured bullet extraction
         4. Skill token recognition
         """
-        redacted_text, pii_audit = PIIScrubber.scrub(raw_text)
+        redacted_text, pii_audit, _ = PIIScrubber.scrub(raw_text)
         sections = cls.segment_sections(redacted_text)
         
         all_bullets: List[BulletItem] = []

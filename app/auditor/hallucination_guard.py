@@ -15,10 +15,30 @@ class AntiHallucinationGuard:
     """
 
     NUMBER_PATTERN = re.compile(
-        r'\b\d+(?:\.\d+)?%|[\$€£]\s*[\d,]+(?:\.\d+)?|\b\d{1,3}(?:,\d{3})+\b|\b\d+\b'
+        r'\b\d+(?:\.\d+)?%|'
+        r'[\$€£]\s*[\d,]+(?:\.\d+)?(?:[kKmMbB])?|'
+        r'\b\d+(?:\.\d+)?[xX]\b|'
+        r'\b\d+(?:\.\d+)?\s*(?:ms|sec|seconds|mins|minutes|hrs|hours|days|weeks|months|gb|tb|mb|pb|rps|qps)\b|'
+        r'\b\d{1,3}(?:,\d{3})+\b|'
+        r'\b\d+(?:\.\d+)?\b',
+        re.IGNORECASE
     )
 
     BRACKET_CONTENT_PATTERN = re.compile(r'\[.*?\]')
+
+    # Qualitative achievement/superlative phrases that must not be fabricated
+    UNSUPPORTED_ACHIEVEMENT_PHRASES: List[str] = [
+        "zero downtime",
+        "award-winning",
+        "industry-leading",
+        "best-in-class",
+        "first-ever",
+        "patent-pending",
+        "doubled",
+        "tripled",
+        "quadrupled",
+        "tenfold",
+    ]
 
     # Recognized technical proper nouns to protect against hallucinated frameworks
     KNOWN_TECH_LEXICON: Set[str] = set()
@@ -52,15 +72,34 @@ class AntiHallucinationGuard:
         return cls.BRACKET_CONTENT_PATTERN.sub(' ', text)
 
     @classmethod
+    def _replace_outside_brackets(cls, text: str, pattern: re.Pattern, replacer) -> str:
+        """Applies regex replacement strictly to segments outside [...] brackets."""
+        parts = re.split(r'(\[[^\]]*\])', text)
+        for i in range(0, len(parts), 2):
+            parts[i] = pattern.sub(replacer, parts[i])
+        return "".join(parts)
+
+    @classmethod
+    def _build_number_boundary_pattern(cls, num: str) -> re.Pattern:
+        """Builds a boundary-safe regex matching currency, percentages, multipliers, and numbers."""
+        left = r'(?<![A-Za-z0-9])' if num and num[0].isalnum() else r'(?<!\d)'
+        right = r'(?![A-Za-z0-9%])'
+        return re.compile(rf'{left}{re.escape(num)}{right}')
+
+    @classmethod
     def sanitize_critique(cls, critique: BulletCritique) -> BulletCritique:
         """
-        Validates and sanitizes a BulletCritique object against hallucinated facts.
+        Validates and sanitizes a BulletCritique object against hallucinated facts:
+        - Unsupported unbracketed numbers, percentages, currencies, multipliers, and durations
+        - Unsupported unbracketed technical tools/frameworks
+        - Unsupported qualitative achievement/superlative claims
         """
         orig_text = critique.original_text
+        orig_lower = orig_text.lower()
         rewrite = critique.suggested_rewrite_with_placeholders.strip()
 
-        orig_numbers = set(cls.extract_numbers_from_text(orig_text))
-        orig_words_lower = set(re.findall(r'\b[A-Za-z0-9+#.-]+\b', orig_text.lower()))
+        orig_numbers = {n.strip().lower() for n in cls.extract_numbers_from_text(orig_text)}
+        orig_words_lower = set(re.findall(r'\b[A-Za-z0-9+#.-]+\b', orig_lower))
 
         # 1. Inspect unbracketed assertions
         unbracketed = cls.extract_unbracketed_text(rewrite)
@@ -70,34 +109,65 @@ class AntiHallucinationGuard:
         new_fact_detected = False
 
         # 2. Check for Sneaked Unbracketed Numbers / Metrics
-        # Sort by length descending so multi-token matches (e.g. 45%) are replaced before subsets (45)
+        # Sort by length descending and deduplicate so multi-token matches (e.g. $40,000, 45%) wrap cleanly
+        seen_nums: Set[str] = set()
         for num in sorted(unbracketed_numbers, key=len, reverse=True):
-            # If number was not present in original text, wrap it in [VERIFY: ...]
-            if num not in orig_numbers:
-                # Replace only when outside brackets
-                pattern = re.compile(rf'(?<!\[)(?:^|\b|\s){re.escape(num)}(?:$|\b|\s|[.,;])(?!\])')
-                sanitized_rewrite = pattern.sub(lambda m: m.group(0).replace(num, f"[VERIFY: {num}]"), sanitized_rewrite)
-                new_fact_detected = True
+            num_key = num.strip().lower()
+            if num_key in seen_nums:
+                continue
+            seen_nums.add(num_key)
+            if num_key not in orig_numbers:
+                pattern = cls._build_number_boundary_pattern(num)
+                updated = cls._replace_outside_brackets(
+                    sanitized_rewrite,
+                    pattern,
+                    lambda m: f"[VERIFY: {m.group(0)}]"
+                )
+                if updated != sanitized_rewrite:
+                    sanitized_rewrite = updated
+                    new_fact_detected = True
 
         # 3. Check for Sneaked Unbracketed Technical Tools / Frameworks
         lexicon = cls.get_tech_lexicon()
-        unbracketed_words = set(re.findall(r'\b[A-Za-z0-9+#.-]+\b', unbracketed.lower()))
-        for word in unbracketed_words:
+        unbracketed_after_nums = cls.extract_unbracketed_text(sanitized_rewrite)
+        unbracketed_words = set(re.findall(r'(?:^|\s)([A-Za-z0-9+#.-]+)(?=$|\s|[.,;:!?)])', unbracketed_after_nums.lower()))
+        unbracketed_words.update(re.findall(r'\b[A-Za-z0-9+#.-]+\b', unbracketed_after_nums.lower()))
+        for word in sorted(unbracketed_words, key=len, reverse=True):
             if word in lexicon and word not in orig_words_lower:
-                # Check if this tool has an alias in the original text (e.g. JS -> JavaScript)
                 aliases = SkillVerifier.get_aliases_for_term(word)
                 if not any(a in orig_words_lower for a in aliases):
-                    # Unbracketed new technical proper noun found!
-                    pattern = re.compile(rf'(?<!\[)\b{re.escape(word)}\b(?!\])', re.IGNORECASE)
-                    sanitized_rewrite = pattern.sub(lambda m: f"[VERIFY tool: {m.group(0)}]", sanitized_rewrite)
+                    if "++" in word or "#" in word:
+                        pattern = re.compile(rf'(?<!\[)(?<!\S){re.escape(word)}(?!\S)', re.IGNORECASE)
+                    else:
+                        pattern = re.compile(rf'(?<!\[)\b{re.escape(word)}\b(?!\])', re.IGNORECASE)
+                    updated = cls._replace_outside_brackets(
+                        sanitized_rewrite,
+                        pattern,
+                        lambda m: f"[VERIFY tool: {m.group(0)}]"
+                    )
+                    if updated != sanitized_rewrite:
+                        sanitized_rewrite = updated
+                        new_fact_detected = True
+
+        # 4. Check for Unsupported Qualitative Achievement Claims
+        for phrase in cls.UNSUPPORTED_ACHIEVEMENT_PHRASES:
+            if phrase not in orig_lower:
+                phrase_pattern = re.compile(rf'\b{re.escape(phrase)}\b', re.IGNORECASE)
+                updated = cls._replace_outside_brackets(
+                    sanitized_rewrite,
+                    phrase_pattern,
+                    lambda m: f"[VERIFY claim: {m.group(0)}]"
+                )
+                if updated != sanitized_rewrite:
+                    sanitized_rewrite = updated
                     new_fact_detected = True
 
-        # 4. Enforce Bracket Presence for Placeholders
+        # 5. Enforce Bracket Presence for Placeholders
         if "[" not in sanitized_rewrite or "]" not in sanitized_rewrite:
             sanitized_rewrite = f"{sanitized_rewrite} [quantified impact by X%]"
             new_fact_detected = True
 
-        # 5. Clarifying Question Guarantee
+        # 6. Clarifying Question Guarantee
         if not critique.clarifying_question.strip():
             critique.clarifying_question = "What was the exact numerical result, volume, or tool used in this project?"
 

@@ -1,0 +1,4 @@
+example_id,configuration,rater_id,primary_bullet,suggested_rewrite,clarifying_question,usefulness_1_to_5,relevance_1_to_5,factual_safety_1_to_5,clarity_1_to_5,contains_unsupported_claim_bool,rater_notes
+HELD_001,A_deterministic_only,,,,, ,,,,,
+HELD_001,B_gemini_no_guardrails,,,,, ,,,,,
+HELD_001,C_gemini_with_guardrails,,,,, ,,,,,

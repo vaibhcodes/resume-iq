@@ -23,6 +23,19 @@ from app.db.models import (
 from app.db.repository import ResumeRepository
 from app.schemas.audit import AuditReport, SubScoreItem, BulletCritique, SeverityLevel
 from app.schemas.resume import ParsedResume, ResumeSectionType
+from app.rag.chunking import SourceDocument, DocumentType, EvidenceChunker
+from app.rag.embeddings import EmbeddingProvider
+from app.rag.vector_store import LocalVectorStore
+from app.rag.retrieval import EvidenceRetriever, RetrievalMode
+from app.rag.evidence_grounding import EvidenceGroundingEngine
+from app.workflow.orchestrator import BoundedResumeOrchestrator, WorkflowMode
+
+# User-isolated local RAG services
+_rag_chunker = EvidenceChunker()
+_rag_embedder = EmbeddingProvider()
+_rag_vector_store = LocalVectorStore(dimension=_rag_embedder.dimension)
+_rag_retriever = EvidenceRetriever(_rag_vector_store, _rag_embedder)
+_rag_grounding_engine = EvidenceGroundingEngine(_rag_retriever)
 
 init_db()
 
@@ -77,9 +90,10 @@ class ComprehensiveAuditResponse(BaseModel):
     audit_id: int
     composite_score: float
     deterministic_score: float
-    deterministic_weight: float = 0.70
+    deterministic_weight: float = 0.75
     llm_rubric_score: float
-    llm_weight: float = 0.30
+    llm_weight: float = 0.25
+    execution_metadata: Dict[str, Any] = Field(default_factory=dict)
     sub_scores: List[Dict[str, Any]]
     bullet_critiques: List[Dict[str, Any]]
     xyz_checklists: List[Dict[str, Any]]
@@ -129,11 +143,13 @@ def run_comprehensive_audit(
     )
     deterministic_score = score_result.total_deterministic_score
 
-    # 5. Constrained LLM Reviewer (XYZ Checklist + Anti-Hallucination Guard)
+    # 5. Constrained LLM Reviewer (XYZ Checklist + Anti-Hallucination Guard + Explicit Metadata)
     reviewer = LLMReviewer()
-    xyz_checklists = reviewer.evaluate_bullets(
+    requested_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    xyz_checklists, execution_metadata = reviewer.evaluate_bullets_with_metadata(
         bullets=parsed_resume.bullets,
-        job_description=job_description
+        job_description=job_description,
+        model_name=requested_model,
     )
 
     # 6. Complete 6-Pillar Transparent Rubric Calculator (100 pts total)
@@ -148,16 +164,16 @@ def run_comprehensive_audit(
     # Overall IQ Composite Score derived from transparent 6 pillars
     composite_score = six_pillar_report.total_score
 
-    # Average LLM XYZ score
+    # Average LLM XYZ score (computed deterministically from booleans)
     if xyz_checklists:
         llm_score = round(sum(chk.xyz_score for chk in xyz_checklists) / len(xyz_checklists), 1)
     else:
-        llm_score = 75.0
+        llm_score = 0.0
 
-    # Deterministic score
+    # Derive actual deterministic vs LLM weights from the active 6-pillar report
     deterministic_score = score_result.total_deterministic_score
-    det_weight = 0.70
-    llm_weight = 0.30
+    det_weight = six_pillar_report.deterministic_ratio
+    llm_weight = round(1.0 - det_weight, 2)
 
     # Extract all sanitized critiques
     critiques: List[BulletCritique] = [chk.critique for chk in xyz_checklists if chk.critique]
@@ -174,6 +190,10 @@ def run_comprehensive_audit(
     db.commit()
     db.refresh(resume_rec)
 
+    breakdown_payload = score_result.model_dump()
+    breakdown_payload["execution_metadata"] = execution_metadata.model_dump()
+    breakdown_payload["pillars"] = [p.model_dump() for p in six_pillar_report.pillars]
+
     audit_rec = AuditRecord(
         resume_id=resume_rec.id,
         composite_score=composite_score,
@@ -181,7 +201,7 @@ def run_comprehensive_audit(
         deterministic_weight=det_weight,
         llm_rubric_score=llm_score,
         llm_weight=llm_weight,
-        breakdown=score_result.model_dump(),
+        breakdown=breakdown_payload,
         bullet_critiques=[c.model_dump() for c in critiques],
         recommendations=skill_matrix.actionable_recommendations
     )
@@ -208,6 +228,7 @@ def run_comprehensive_audit(
         deterministic_weight=det_weight,
         llm_rubric_score=llm_score,
         llm_weight=llm_weight,
+        execution_metadata=execution_metadata.model_dump(),
         sub_scores=[p.model_dump() for p in six_pillar_report.pillars],
         bullet_critiques=[c.model_dump() for c in critiques],
         xyz_checklists=[chk.model_dump() for chk in xyz_checklists],
@@ -660,6 +681,124 @@ def export_version_html(version_id: int, db: Session = Depends(get_db)):
 @app.get("/api/v1/roles")
 def get_benchmark_roles():
     return JobDescriptionMatcher.get_role_benchmarks()
+
+# =============================================================================
+# EVIDENCE-GROUNDED RAG ENDPOINTS (USER-ISOLATED, PERMISSION-GATED)
+# =============================================================================
+
+class RAGDocumentIngestRequest(BaseModel):
+    user_id: str = Field(..., min_length=1)
+    doc_id: str = Field(..., min_length=1)
+    source_name: str = Field(..., min_length=1)
+    doc_type: DocumentType = DocumentType.PROJECT_DESCRIPTION
+    pages: Dict[int, str]
+    permission_confirmed: bool = False
+
+class RAGRetrieveRequest(BaseModel):
+    user_id: str = Field(..., min_length=1)
+    query: str = Field(..., min_length=1)
+    top_k: int = Field(default=3, ge=1, le=20)
+    mode: RetrievalMode = RetrievalMode.HYBRID
+    bullet_id: str = "rag_bullet"
+
+@app.post("/api/v1/rag/documents/ingest")
+def rag_ingest_document(payload: RAGDocumentIngestRequest):
+    if not payload.permission_confirmed:
+        raise HTTPException(
+            status_code=403,
+            detail="Candidate must confirm permission_confirmed=true before processing supporting documents.",
+        )
+    doc = SourceDocument(
+        doc_id=payload.doc_id,
+        user_id=payload.user_id,
+        source_name=payload.source_name,
+        doc_type=payload.doc_type,
+        pages=payload.pages,
+        permission_confirmed=payload.permission_confirmed,
+    )
+    chunks = _rag_chunker.chunk_document(doc)
+    embeddings = _rag_embedder.embed_texts([c.text for c in chunks])
+    stored = _rag_vector_store.add_chunks(payload.user_id, chunks, embeddings)
+    return {
+        "user_id": payload.user_id,
+        "doc_id": payload.doc_id,
+        "source_name": payload.source_name,
+        "chunks_created": len(chunks),
+        "chunks_stored": stored,
+        "embedding_backend": _rag_embedder.backend_name,
+        "index_backend": _rag_vector_store.index_backend,
+        "pii_redacted_total": sum(c.pii_redacted_count for c in chunks),
+    }
+
+@app.get("/api/v1/rag/documents/{user_id}")
+def rag_list_documents(user_id: str):
+    chunks = _rag_vector_store.get_user_chunks(user_id)
+    docs: Dict[str, Dict[str, Any]] = {}
+    for c in chunks:
+        entry = docs.setdefault(c.doc_id, {
+            "doc_id": c.doc_id,
+            "source_name": c.source_name,
+            "doc_type": c.doc_type.value,
+            "chunk_count": 0,
+            "pages": set(),
+        })
+        entry["chunk_count"] += 1
+        entry["pages"].add(c.page_number)
+    return {
+        "user_id": user_id,
+        "documents": [
+            {**d, "pages": sorted(d["pages"])}
+            for d in docs.values()
+        ],
+    }
+
+@app.delete("/api/v1/rag/documents/{user_id}/{doc_id}")
+def rag_delete_document(user_id: str, doc_id: str):
+    removed = _rag_vector_store.delete_user_document(user_id, doc_id)
+    return {"user_id": user_id, "doc_id": doc_id, "chunks_removed": removed}
+
+@app.post("/api/v1/rag/retrieve")
+def rag_retrieve_evidence(payload: RAGRetrieveRequest):
+    grounded = _rag_grounding_engine.ground_recommendation(
+        user_id=payload.user_id,
+        bullet_text=payload.query,
+        bullet_id=payload.bullet_id,
+        top_k=payload.top_k,
+        mode=payload.mode,
+    )
+    return grounded.model_dump()
+
+# =============================================================================
+# BOUNDED TOOL-USING WORKFLOW ENDPOINT
+# =============================================================================
+
+class WorkflowEvaluateRequest(BaseModel):
+    user_id: str = Field(default="local_user", min_length=1)
+    resume_text: str = Field(..., min_length=1)
+    job_description: Optional[str] = None
+    mode: WorkflowMode = WorkflowMode.ORCHESTRATOR
+    retrieval_mode: RetrievalMode = RetrievalMode.HYBRID
+    max_steps: int = Field(default=12, ge=1, le=20)
+    tool_timeout_s: float = Field(default=5.0, gt=0.05, le=30.0)
+    max_retries: int = Field(default=1, ge=0, le=3)
+
+@app.post("/api/v1/workflow/evaluate")
+def workflow_evaluate(payload: WorkflowEvaluateRequest):
+    orchestrator = BoundedResumeOrchestrator(
+        reviewer=LLMReviewer(),
+        retriever=_rag_retriever,
+        max_steps=payload.max_steps,
+        tool_timeout_s=payload.tool_timeout_s,
+        max_retries=payload.max_retries,
+    )
+    result = orchestrator.run(
+        user_id=payload.user_id,
+        resume_text=payload.resume_text,
+        job_description=payload.job_description,
+        retrieval_mode=payload.retrieval_mode,
+        mode=payload.mode,
+    )
+    return result.model_dump()
 
 @app.get("/health")
 def health_check():

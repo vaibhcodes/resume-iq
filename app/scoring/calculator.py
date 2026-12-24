@@ -348,13 +348,16 @@ class ScoringCalculator:
         ))
 
         # =========================================================================
-        # TOTAL OVERALL SCORE
+        # TOTAL OVERALL SCORE & TRUE DETERMINISTIC RATIO
+        # Pillar 2 (25 pts GENERAL / 20 pts JD_MATCH) uses LLM XYZ checklists.
+        # Remaining 5 pillars are deterministic (75 pts GENERAL / 80 pts JD_MATCH).
         # =========================================================================
         overall_score = round(sum(p.earned_points for p in pillars), 1)
+        deterministic_ratio = round((100.0 - p2_max) / 100.0, 2)
 
         return AuditScoreReport(
             overall_score=min(100.0, max(0.0, overall_score)),
-            profile_mode=mode,
+            profile_mode=effective_mode,
             pillars=pillars,
-            deterministic_ratio=0.70
+            deterministic_ratio=deterministic_ratio
         )

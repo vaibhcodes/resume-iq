@@ -1,0 +1,451 @@
+{
+  "top_k": 3,
+  "embedding_backend": "deterministic_hashed_ngram",
+  "index_backend": "numpy_exact_cosine",
+  "indexed_chunks_eval_user": 10,
+  "pii_tokens_redacted_at_ingest": 8,
+  "n_queries": 10,
+  "configurations": {
+    "keyword": {
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "mrr": 1.0,
+      "citation_correctness": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "abstention_accuracy": 1.0,
+      "user_isolation_violations": 0,
+      "retrieval_latency": {
+        "count": 10,
+        "median_ms": 0.1948,
+        "p95_ms": 0.4976,
+        "mean_ms": 0.2565,
+        "min_ms": 0.1806,
+        "max_ms": 0.674
+      },
+      "end_to_end_latency": {
+        "count": 10,
+        "median_ms": 0.5028,
+        "p95_ms": 1.2429,
+        "mean_ms": 0.6271,
+        "min_ms": 0.1841,
+        "max_ms": 1.6708
+      },
+      "per_query": [
+        {
+          "query_id": "Q01",
+          "retrieved_doc_ids": [
+            "doc_cache",
+            "doc_intern",
+            "doc_etl"
+          ],
+          "top_score": 0.6934,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q02",
+          "retrieved_doc_ids": [
+            "doc_intern",
+            "doc_resume_pii",
+            "doc_k8s"
+          ],
+          "top_score": 0.8268,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q03",
+          "retrieved_doc_ids": [
+            "doc_intern",
+            "doc_cache",
+            "doc_cert"
+          ],
+          "top_score": 0.86,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q04",
+          "retrieved_doc_ids": [
+            "doc_ml",
+            "doc_cache",
+            "doc_cert"
+          ],
+          "top_score": 0.9968,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q05",
+          "retrieved_doc_ids": [
+            "doc_k8s",
+            "doc_cache",
+            "doc_cert"
+          ],
+          "top_score": 1.0,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q06",
+          "retrieved_doc_ids": [
+            "doc_cert",
+            "doc_cache",
+            "doc_etl"
+          ],
+          "top_score": 0.9757,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q07",
+          "retrieved_doc_ids": [
+            "doc_frontend",
+            "doc_ml",
+            "doc_cache"
+          ],
+          "top_score": 0.8722,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q08",
+          "retrieved_doc_ids": [
+            "doc_etl",
+            "doc_intern",
+            "doc_cache"
+          ],
+          "top_score": 0.5411,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q09",
+          "retrieved_doc_ids": [
+            "doc_cache",
+            "doc_cert",
+            "doc_etl"
+          ],
+          "top_score": 0.5965,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q10",
+          "retrieved_doc_ids": [
+            "doc_cache",
+            "doc_cert",
+            "doc_etl"
+          ],
+          "top_score": 0.1988,
+          "abstained": true,
+          "expect_abstain": true,
+          "citation_correctness": 1.0
+        }
+      ]
+    },
+    "dense": {
+      "recall_at_3": 0.8889,
+      "precision_at_3": 0.3333,
+      "mrr": 0.8889,
+      "citation_correctness": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "abstention_accuracy": 1.0,
+      "user_isolation_violations": 0,
+      "retrieval_latency": {
+        "count": 10,
+        "median_ms": 0.3674,
+        "p95_ms": 0.5284,
+        "mean_ms": 0.3845,
+        "min_ms": 0.2826,
+        "max_ms": 0.582
+      },
+      "end_to_end_latency": {
+        "count": 10,
+        "median_ms": 0.5772,
+        "p95_ms": 0.7473,
+        "mean_ms": 0.5408,
+        "min_ms": 0.3413,
+        "max_ms": 0.7481
+      },
+      "per_query": [
+        {
+          "query_id": "Q01",
+          "retrieved_doc_ids": [
+            "doc_etl",
+            "doc_intern",
+            "doc_ml"
+          ],
+          "top_score": 0.0832,
+          "abstained": true,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q02",
+          "retrieved_doc_ids": [
+            "doc_intern",
+            "doc_intern",
+            "doc_resume_pii"
+          ],
+          "top_score": 0.2237,
+          "abstained": true,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q03",
+          "retrieved_doc_ids": [
+            "doc_intern",
+            "doc_cert",
+            "doc_ml"
+          ],
+          "top_score": 0.287,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q04",
+          "retrieved_doc_ids": [
+            "doc_ml",
+            "doc_etl",
+            "doc_intern"
+          ],
+          "top_score": 0.2848,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q05",
+          "retrieved_doc_ids": [
+            "doc_k8s",
+            "doc_frontend",
+            "doc_intern"
+          ],
+          "top_score": 0.4412,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q06",
+          "retrieved_doc_ids": [
+            "doc_cert",
+            "doc_cache",
+            "doc_intern"
+          ],
+          "top_score": 0.2888,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q07",
+          "retrieved_doc_ids": [
+            "doc_frontend",
+            "doc_cert",
+            "doc_k8s"
+          ],
+          "top_score": 0.2422,
+          "abstained": true,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q08",
+          "retrieved_doc_ids": [
+            "doc_etl",
+            "doc_resume_pii",
+            "doc_resume_pii"
+          ],
+          "top_score": 0.2064,
+          "abstained": true,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q09",
+          "retrieved_doc_ids": [
+            "doc_cache",
+            "doc_intern",
+            "doc_k8s"
+          ],
+          "top_score": 0.3043,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q10",
+          "retrieved_doc_ids": [
+            "doc_k8s",
+            "doc_cache",
+            "doc_frontend"
+          ],
+          "top_score": 0.036,
+          "abstained": true,
+          "expect_abstain": true,
+          "citation_correctness": 1.0
+        }
+      ]
+    },
+    "hybrid": {
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3704,
+      "mrr": 1.0,
+      "citation_correctness": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "abstention_accuracy": 1.0,
+      "user_isolation_violations": 0,
+      "retrieval_latency": {
+        "count": 10,
+        "median_ms": 0.4362,
+        "p95_ms": 0.7294,
+        "mean_ms": 0.4824,
+        "min_ms": 0.3009,
+        "max_ms": 0.7758
+      },
+      "end_to_end_latency": {
+        "count": 10,
+        "median_ms": 0.7647,
+        "p95_ms": 1.2504,
+        "mean_ms": 0.8193,
+        "min_ms": 0.5617,
+        "max_ms": 1.4143
+      },
+      "per_query": [
+        {
+          "query_id": "Q01",
+          "retrieved_doc_ids": [
+            "doc_cache",
+            "doc_etl",
+            "doc_intern"
+          ],
+          "top_score": 0.3374,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q02",
+          "retrieved_doc_ids": [
+            "doc_intern",
+            "doc_resume_pii",
+            "doc_intern"
+          ],
+          "top_score": 0.4951,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q03",
+          "retrieved_doc_ids": [
+            "doc_intern",
+            "doc_cert",
+            "doc_ml"
+          ],
+          "top_score": 0.5449,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q04",
+          "retrieved_doc_ids": [
+            "doc_ml",
+            "doc_etl",
+            "doc_intern"
+          ],
+          "top_score": 0.6052,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q05",
+          "retrieved_doc_ids": [
+            "doc_k8s",
+            "doc_frontend",
+            "doc_intern"
+          ],
+          "top_score": 0.6927,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q06",
+          "retrieved_doc_ids": [
+            "doc_cert",
+            "doc_cache",
+            "doc_intern"
+          ],
+          "top_score": 0.5979,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q07",
+          "retrieved_doc_ids": [
+            "doc_frontend",
+            "doc_cert",
+            "doc_ml"
+          ],
+          "top_score": 0.5257,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q08",
+          "retrieved_doc_ids": [
+            "doc_etl",
+            "doc_intern",
+            "doc_resume_pii"
+          ],
+          "top_score": 0.357,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q09",
+          "retrieved_doc_ids": [
+            "doc_cache",
+            "doc_intern",
+            "doc_k8s"
+          ],
+          "top_score": 0.4358,
+          "abstained": false,
+          "expect_abstain": false,
+          "citation_correctness": 1.0
+        },
+        {
+          "query_id": "Q10",
+          "retrieved_doc_ids": [
+            "doc_cache",
+            "doc_k8s",
+            "doc_frontend"
+          ],
+          "top_score": 0.1063,
+          "abstained": true,
+          "expect_abstain": true,
+          "citation_correctness": 1.0
+        }
+      ]
+    }
+  }
+}

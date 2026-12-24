@@ -12,6 +12,72 @@ class SeverityLevel(str, Enum):
     OPTIONAL_POLISH = "OPTIONAL_POLISH"
 
 
+class ExecutionMode(str, Enum):
+    """
+    Explicit execution mode for LLM rubric evaluation.
+    """
+    LIVE_LLM = "LIVE_LLM"
+    PARTIAL_FALLBACK = "PARTIAL_FALLBACK"
+    OFFLINE_FALLBACK = "OFFLINE_FALLBACK"
+    OFFLINE_NO_CLIENT = "OFFLINE_NO_CLIENT"
+
+
+class ExecutionMetadata(BaseModel):
+    """
+    Explicit execution metadata replacing silent offline fallbacks.
+    Tracks provider, requested model, actual mode, fallback status, and batch coverage.
+    """
+    provider: str = Field(
+        ...,
+        description="Execution provider used, e.g. 'google_gemini' or 'offline_heuristic'"
+    )
+    requested_model: str = Field(
+        ...,
+        description="Model identifier requested by the application, e.g. 'gemini-2.5-flash'"
+    )
+    actual_execution_mode: ExecutionMode = Field(
+        ...,
+        description="Actual mode executed: LIVE_LLM, PARTIAL_FALLBACK, OFFLINE_FALLBACK, or OFFLINE_NO_CLIENT"
+    )
+    fallback_used: bool = Field(
+        default=False,
+        description="True whenever any bullet fell back to the local offline heuristic evaluator"
+    )
+    failure_reason: Optional[str] = Field(
+        default=None,
+        description="Human-readable reason why live LLM execution was skipped or fell back"
+    )
+    batch_size: int = Field(
+        default=10,
+        ge=1,
+        description="Configured number of bullets processed per LLM batch"
+    )
+    batches_processed: int = Field(
+        default=0,
+        ge=0,
+        description="Total number of batches executed"
+    )
+    failed_batches: int = Field(
+        default=0,
+        ge=0,
+        description="Number of batches that failed live LLM execution and fell back offline"
+    )
+    bullets_total: int = Field(
+        default=0,
+        ge=0,
+        description="Total number of input bullets supplied for evaluation"
+    )
+    bullets_evaluated: int = Field(
+        default=0,
+        ge=0,
+        description="Total number of bullets actually evaluated"
+    )
+    complete_coverage: bool = Field(
+        default=True,
+        description="True when bullets_evaluated == bullets_total"
+    )
+
+
 class BulletCritique(BaseModel):
     """
     Constrained rubric evaluation for an individual resume bullet.
@@ -118,4 +184,8 @@ class AuditReport(BaseModel):
     skill_match_matrix: Dict[str, Any] = Field(
         default_factory=dict,
         description="Matrix of matched skills, missing target competencies, and keyword alignment"
+    )
+    execution_metadata: Optional[ExecutionMetadata] = Field(
+        default=None,
+        description="Explicit execution metadata identifying model provider, mode, fallback status, and batch coverage"
     )

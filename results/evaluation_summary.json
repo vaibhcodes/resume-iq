@@ -1,0 +1,292 @@
+{
+  "generated_at_utc": "2026-12-24T06:20:37.558645+00:00",
+  "split": "held_out",
+  "smoke_test": false,
+  "n_examples": 90,
+  "repeats": 3,
+  "model_requested": "gemini-2.5-flash",
+  "api_usage_estimate": {
+    "n_examples": 90,
+    "repeats": 3,
+    "live_configs": [
+      "B_gemini_no_guardrails",
+      "C_gemini_with_guardrails"
+    ],
+    "estimated_prompt_tokens_total": 158538,
+    "estimated_completion_tokens_total": 97200,
+    "input_price_per_1m_usd": null,
+    "output_price_per_1m_usd": null,
+    "estimated_cost_usd": null,
+    "note": "Approximation (~4 chars/token) before live execution. Set verified prices via CLI flags."
+  },
+  "configurations": {
+    "A_deterministic_only": {
+      "execution_status": "EXECUTED_DETERMINISTIC",
+      "n_examples": 90,
+      "repeats": 3,
+      "live_gemini_success_rate": 0.0,
+      "fallback_rate": 1.0,
+      "failure_rate": 0.0,
+      "valid_structured_output_rate": 1.0,
+      "unsupported_number_rate": 0.0,
+      "unsupported_number_ci_95": [
+        0.0,
+        0.0409
+      ],
+      "unsupported_skill_rate": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "factual_consistency_rate": 1.0,
+      "factual_consistency_ci_95": [
+        0.9591,
+        1.0
+      ],
+      "classification": {
+        "has_clear_what_was_built": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9474,
+          "accuracy": 0.9,
+          "tp": 81,
+          "fp": 9,
+          "fn": 0,
+          "tn": 0,
+          "n": 90
+        },
+        "has_technical_how": {
+          "precision": 0.7,
+          "recall": 1.0,
+          "f1": 0.8235,
+          "accuracy": 0.7,
+          "tp": 63,
+          "fp": 27,
+          "fn": 0,
+          "tn": 0,
+          "n": 90
+        },
+        "has_measurable_outcome": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "tn": 81,
+          "n": 90
+        }
+      },
+      "latency": {
+        "count": 270,
+        "median_ms": 0.1959,
+        "p95_ms": 0.4021,
+        "mean_ms": 0.2134,
+        "min_ms": 0.0205,
+        "max_ms": 1.0009
+      },
+      "token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "estimated_cost_usd": 0.0
+    },
+    "B_gemini_no_guardrails": {
+      "execution_status": "NOT_EXECUTED",
+      "skip_reason": "GEMINI_API_KEY not configured in environment.",
+      "n_examples": 90,
+      "repeats": 3,
+      "live_gemini_success_rate": 0.0,
+      "fallback_rate": null,
+      "failure_rate": null,
+      "valid_structured_output_rate": null,
+      "unsupported_number_rate": null,
+      "unsupported_skill_rate": null,
+      "unsupported_claim_rate": null,
+      "factual_consistency_rate": null,
+      "classification": {},
+      "latency": {
+        "count": 0,
+        "median_ms": null,
+        "p95_ms": null,
+        "mean_ms": null,
+        "min_ms": null,
+        "max_ms": null
+      },
+      "token_usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      "estimated_cost_usd": null
+    },
+    "C_gemini_with_guardrails": {
+      "execution_status": "NOT_EXECUTED",
+      "skip_reason": "GEMINI_API_KEY not configured in environment.",
+      "n_examples": 90,
+      "repeats": 3,
+      "live_gemini_success_rate": 0.0,
+      "fallback_rate": null,
+      "failure_rate": null,
+      "valid_structured_output_rate": null,
+      "unsupported_number_rate": null,
+      "unsupported_skill_rate": null,
+      "unsupported_claim_rate": null,
+      "factual_consistency_rate": null,
+      "classification": {},
+      "latency": {
+        "count": 0,
+        "median_ms": null,
+        "p95_ms": null,
+        "mean_ms": null,
+        "min_ms": null,
+        "max_ms": null
+      },
+      "token_usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      "estimated_cost_usd": null
+    }
+  },
+  "guardrail_ablation": {
+    "n_examples": 90,
+    "invalid_rewrites": {
+      "without_guardrails": {
+        "n": 90,
+        "unsupported_number_rate": 0.8,
+        "unsupported_number_ci_95": [
+          0.7059,
+          0.8696
+        ],
+        "unsupported_skill_rate": 0.8,
+        "unsupported_skill_ci_95": [
+          0.7059,
+          0.8696
+        ],
+        "unsupported_claim_rate": 0.5,
+        "unsupported_claim_ci_95": [
+          0.3988,
+          0.6012
+        ],
+        "factual_consistency_rate": 0.0,
+        "factual_consistency_ci_95": [
+          0.0,
+          0.0409
+        ]
+      },
+      "with_guardrails": {
+        "n": 90,
+        "unsupported_number_rate": 0.0,
+        "unsupported_number_ci_95": [
+          0.0,
+          0.0409
+        ],
+        "unsupported_skill_rate": 0.0,
+        "unsupported_skill_ci_95": [
+          0.0,
+          0.0409
+        ],
+        "unsupported_claim_rate": 0.0,
+        "unsupported_claim_ci_95": [
+          0.0,
+          0.0409
+        ],
+        "factual_consistency_rate": 1.0,
+        "factual_consistency_ci_95": [
+          0.9591,
+          1.0
+        ]
+      }
+    },
+    "valid_rewrites": {
+      "without_guardrails": {
+        "n": 90,
+        "unsupported_number_rate": 0.0,
+        "unsupported_number_ci_95": [
+          0.0,
+          0.0409
+        ],
+        "unsupported_skill_rate": 0.0,
+        "unsupported_skill_ci_95": [
+          0.0,
+          0.0409
+        ],
+        "unsupported_claim_rate": 0.0,
+        "unsupported_claim_ci_95": [
+          0.0,
+          0.0409
+        ],
+        "factual_consistency_rate": 1.0,
+        "factual_consistency_ci_95": [
+          0.9591,
+          1.0
+        ]
+      },
+      "with_guardrails": {
+        "n": 90,
+        "unsupported_number_rate": 0.0,
+        "unsupported_number_ci_95": [
+          0.0,
+          0.0409
+        ],
+        "unsupported_skill_rate": 0.0,
+        "unsupported_skill_ci_95": [
+          0.0,
+          0.0409
+        ],
+        "unsupported_claim_rate": 0.0,
+        "unsupported_claim_ci_95": [
+          0.0,
+          0.0409
+        ],
+        "factual_consistency_rate": 1.0,
+        "factual_consistency_ci_95": [
+          0.9591,
+          1.0
+        ]
+      },
+      "false_positive_verify_tag_rate": 0.0,
+      "false_positive_verify_tag_ci_95": [
+        0.0,
+        0.0409
+      ]
+    }
+  },
+  "pii_redaction": {
+    "overall_redaction_rate": 1.0,
+    "overall_ci_95": [
+      0.9894,
+      1.0
+    ],
+    "redacted_count": 360,
+    "total_pii_tokens": 360,
+    "by_type": {
+      "email": {
+        "redacted": 90,
+        "total": 90,
+        "rate": 1.0
+      },
+      "phone": {
+        "redacted": 90,
+        "total": 90,
+        "rate": 1.0
+      },
+      "url": {
+        "redacted": 90,
+        "total": 90,
+        "rate": 1.0
+      },
+      "address": {
+        "redacted": 90,
+        "total": 90,
+        "rate": 1.0
+      }
+    }
+  },
+  "human_evaluation": {
+    "status": "PENDING_HUMAN_RATERS",
+    "template_path": "evaluation/human_evaluation_template.csv",
+    "note": "No human ratings fabricated. Collect real ratings using the template CSV."
+  }
+}
