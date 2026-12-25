@@ -1,0 +1,15 @@
+FICTIONAL DEMONSTRATION JOB DESCRIPTION
+Role: Machine Learning Engineering Intern (Summer 2027)
+
+Requirements:
+- Currently pursuing a Bachelor's degree in Computer Science or related field.
+- Hands-on experience with Python, PyTorch, and Machine Learning modeling.
+- Strong foundation in SQL and data preprocessing with Pandas.
+
+Preferred:
+- Experience with Scikit-learn evaluation workflows.
+- Familiarity with Docker containerization and TensorFlow.
+
+Responsibilities:
+- Train, evaluate, and document baseline ML models on curated datasets.
+- Collaborate with engineers to analyze model errors and improve validation metrics.

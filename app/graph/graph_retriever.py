@@ -34,10 +34,12 @@ class GraphAssistedRetriever:
         vector_retriever: EvidenceRetriever,
         knowledge_graph: ResumeKnowledgeGraph,
         max_hops: int = 4,
+        min_backfill_score: float = 0.0,
     ):
         self.vector_retriever = vector_retriever
         self.knowledge_graph = knowledge_graph
         self.max_hops = max_hops
+        self.min_backfill_score = min_backfill_score
 
     def retrieve(
         self,
@@ -45,14 +47,17 @@ class GraphAssistedRetriever:
         query: str,
         top_k: int = 3,
         hybrid_alpha: float = 0.55,
+        graph_only: bool = False,
     ) -> GraphAssistedResult:
-        # 1. Start with hybrid retrieval results
-        hybrid_hits: List[RetrievedEvidence] = self.vector_retriever.retrieve(
-            user_id=user_id,
-            query=query,
-            top_k=top_k,
-            mode=RetrievalMode.HYBRID,
-        )
+        # 1. Start with hybrid retrieval results (unless graph_only)
+        hybrid_hits: List[RetrievedEvidence] = []
+        if not graph_only:
+            hybrid_hits = self.vector_retriever.retrieve(
+                user_id=user_id,
+                query=query,
+                top_k=top_k,
+                mode=RetrievalMode.HYBRID,
+            )
 
         # 2. Run bounded multi-hop traversal inside the user's isolated knowledge graph
         start_nodes = self.knowledge_graph.find_matching_start_nodes(user_id=user_id, query=query)
@@ -90,10 +95,14 @@ class GraphAssistedRetriever:
                     merged_chunks.append(user_chunks_by_ev[eid])
                     graph_ev_ids.append(eid)
 
-        # Fill remaining slots up to top_k from hybrid retrieval
+        # Fill remaining slots up to top_k from hybrid retrieval (gated by min_backfill_score)
+        blocked_count = 0
         for hit in hybrid_hits:
             if len(merged_chunks) >= top_k:
                 break
+            if hit.score < self.min_backfill_score:
+                blocked_count += 1
+                continue
             if hit.chunk.evidence_id not in seen_ev:
                 seen_ev.add(hit.chunk.evidence_id)
                 merged_chunks.append(hit.chunk)
@@ -117,4 +126,5 @@ class GraphAssistedRetriever:
             evidence_ids=[c.evidence_id for c in final_chunks],
             graph_paths=graph_paths[:6],
             formatted_context="\n".join(context_lines),
+            false_association_candidates_blocked=blocked_count,
         )

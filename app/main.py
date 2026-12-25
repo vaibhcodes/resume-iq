@@ -1,10 +1,14 @@
 import os
 from typing import Optional, List, Dict, Any
-from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Depends, Response
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Depends, Response, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
+from app.core.config import get_settings
+from app.core.exceptions import ResumeIQError
+from app.core.logging_config import configure_logging
 from app.ingestion.parser import DocumentParser
 from app.ingestion.pii_scrubber import PIIScrubber, ContactCompleteness
 from app.ingestion.segmenter import ResumeSegmenter
@@ -23,35 +27,58 @@ from app.db.models import (
 from app.db.repository import ResumeRepository
 from app.schemas.audit import AuditReport, SubScoreItem, BulletCritique, SeverityLevel
 from app.schemas.resume import ParsedResume, ResumeSectionType
-from app.rag.chunking import SourceDocument, DocumentType, EvidenceChunker
+from app.rag.chunking import SourceDocument, DocumentType, EvidenceChunker, build_resume_evidence_chunks
+from app.rag.citations import VerificationStatus, validate_citations
 from app.rag.embeddings import EmbeddingProvider
 from app.rag.vector_store import LocalVectorStore
 from app.rag.retrieval import EvidenceRetriever, RetrievalMode
 from app.rag.evidence_grounding import EvidenceGroundingEngine
 from app.workflow.orchestrator import BoundedResumeOrchestrator, WorkflowMode
+from app.nlp.evidence_matcher import EvidenceBasedSkillMatcher
 
-# User-isolated local RAG services
-_rag_chunker = EvidenceChunker()
-_rag_embedder = EmbeddingProvider()
-_rag_vector_store = LocalVectorStore(dimension=_rag_embedder.dimension)
-_rag_retriever = EvidenceRetriever(_rag_vector_store, _rag_embedder)
-_rag_grounding_engine = EvidenceGroundingEngine(_rag_retriever)
+class RAGServiceContainer:
+    """Encapsulates RAG runtime services to avoid scattered module globals."""
+
+    def __init__(self, min_evidence_score: float = 0.25):
+        self.chunker = EvidenceChunker()
+        self.embedder = EmbeddingProvider()
+        self.vector_store = LocalVectorStore(dimension=self.embedder.dimension)
+        self.retriever = EvidenceRetriever(self.vector_store, self.embedder)
+        self.grounding_engine = EvidenceGroundingEngine(
+            self.retriever,
+            min_evidence_score=min_evidence_score,
+        )
+
+
+settings = get_settings()
+configure_logging(settings.log_level)
+_rag_services = RAGServiceContainer(min_evidence_score=settings.rag_min_evidence_score)
+
+def get_rag_services() -> RAGServiceContainer:
+    return _rag_services
 
 init_db()
 
 app = FastAPI(
     title="ResumeIQ API",
     description="AI-Powered Resume Auditor & Job-Match Optimizer with strict non-hallucination guardrails and >=65% deterministic scoring.",
-    version="2.0.0"
+    version="2.1.0"
 )
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=settings.cors_origins_list,
+    allow_credentials=settings.allow_credentials,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.exception_handler(ResumeIQError)
+async def resumeiq_exception_handler(request: Request, exc: ResumeIQError) -> JSONResponse:
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={"error": exc.error_code, "message": exc.message},
+    )
 
 def get_db():
     db = SessionLocal()
@@ -62,10 +89,11 @@ def get_db():
 
 # Request & Response Models
 class AuditTextRequest(BaseModel):
-    resume_text: str = Field(..., description="Raw text of the resume")
+    resume_text: str = Field(..., max_length=50000, description="Raw text of the resume")
     mode: str = Field("GENERAL", description="Matching mode: GENERAL, TARGET_ROLE, JD_MATCH")
     target_role: Optional[str] = Field(None, description="Target role e.g. 'Backend SWE', 'Frontend SWE', 'Data Scientist / AI-ML Engineer'")
-    job_description: Optional[str] = Field(None, description="Optional target job description")
+    job_description: Optional[str] = Field(None, max_length=25000, description="Optional target job description")
+    local_only: bool = Field(default=False, description="When True, guarantees zero external LLM API calls")
 
 class ProjectCreateRequest(BaseModel):
     title: str = Field(..., description="Project title e.g. 'Senior Backend SWE 2026'")
@@ -102,6 +130,7 @@ class ComprehensiveAuditResponse(BaseModel):
     contact_completeness: Dict[str, Any]
     scrubbed_resume_preview: str
     layout_warnings: List[str]
+    evidence_grounding: List[Dict[str, Any]] = Field(default_factory=list)
 
 def run_comprehensive_audit(
     raw_text: str,
@@ -110,7 +139,8 @@ def run_comprehensive_audit(
     job_description: Optional[str] = None,
     filename: Optional[str] = None,
     layout_warnings: Optional[List[str]] = None,
-    db: Session = None
+    db: Session = None,
+    local_only: bool = False,
 ) -> ComprehensiveAuditResponse:
     # 1. Local PII Scrubbing
     scrubbed_text, pii_audit, completeness = PIIScrubber.scrub(raw_text)
@@ -135,22 +165,77 @@ def run_comprehensive_audit(
         job_description=job_description
     )
 
-    # 4. Transparent 100-Point Deterministic Rubric Calculator (>=65% weight)
-    score_result = RubricCalculator.calculate_rubric(
+    # 4. Secondary 5-Category Diagnostic Rubric (retained for backward compatibility)
+    secondary_rubric = RubricCalculator.calculate_rubric(
         parsed_resume=parsed_resume,
         contact_info=completeness,
         job_description=job_description
     )
-    deterministic_score = score_result.total_deterministic_score
 
-    # 5. Constrained LLM Reviewer (XYZ Checklist + Anti-Hallucination Guard + Explicit Metadata)
-    reviewer = LLMReviewer()
-    requested_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-    xyz_checklists, execution_metadata = reviewer.evaluate_bullets_with_metadata(
+    # 5. Ephemeral Evidence-Grounded Retrieval + Constrained LLM Reviewer
+    # Connects lightweight in-memory RAG directly to the live audit path without requiring an external vector DB.
+    ephemeral_rag = RAGServiceContainer(min_evidence_score=settings.rag_min_evidence_score)
+    ephemeral_user = f"audit_{parsed_resume.version_id}"
+    resume_chunks = build_resume_evidence_chunks(parsed_resume, user_id=ephemeral_user, source_name=filename)
+    if resume_chunks:
+        chunk_vecs = ephemeral_rag.embedder.embed_texts([c.text for c in resume_chunks])
+        ephemeral_rag.vector_store.add_chunks(ephemeral_user, resume_chunks, chunk_vecs)
+
+    evidence_by_bullet: Dict[str, List[Dict[str, Any]]] = {}
+    retrieved_hits_by_bullet: Dict[str, List[Any]] = {}
+    for b in parsed_resume.bullets:
+        hits = ephemeral_rag.retriever.retrieve(
+            user_id=ephemeral_user,
+            query=b.raw_text,
+            top_k=2,
+            mode=RetrievalMode.HYBRID,
+            max_context_words=200,
+        )
+        retrieved_hits_by_bullet[b.id] = hits
+        evidence_by_bullet[b.id] = [
+            {
+                "evidence_id": h.chunk.evidence_id,
+                "source_name": h.chunk.source_name,
+                "page_number": h.chunk.page_number,
+                "section": h.chunk.section,
+                "text": h.chunk.text,
+            }
+            for h in hits
+        ]
+
+    reviewer = LLMReviewer(api_key="" if local_only else settings.gemini_api_key)
+    requested_model = settings.gemini_model
+    xyz_checklists, execution_metadata = reviewer.evaluate_bullets_with_evidence(
         bullets=parsed_resume.bullets,
+        evidence_by_bullet_id=evidence_by_bullet,
         job_description=job_description,
         model_name=requested_model,
     )
+
+    evidence_grounding_payload: List[Dict[str, Any]] = []
+    for chk in xyz_checklists:
+        hits = retrieved_hits_by_bullet.get(chk.bullet_id, [])
+        rec_text = chk.critique.suggested_rewrite_with_placeholders if chk.critique else chk.original_text
+        cit_check = validate_citations(rec_text, hits, expected_version=parsed_resume.version_id)
+        if not hits:
+            ver_status = VerificationStatus.MISSING_EVIDENCE.value
+        elif "[VERIFY" in rec_text:
+            ver_status = VerificationStatus.UNSUPPORTED_CLAIM.value
+        elif "[" in rec_text and "]" in rec_text:
+            ver_status = VerificationStatus.CANDIDATE_CONFIRMATION_REQUIRED.value
+        else:
+            ver_status = VerificationStatus.SUPPORTED.value
+
+        evidence_grounding_payload.append({
+            "bullet_id": chk.bullet_id,
+            "recommendation": rec_text,
+            "supporting_evidence": [h.chunk.model_dump() for h in hits],
+            "evidence_ids": [h.chunk.evidence_id for h in hits],
+            "retrieval_method": RetrievalMode.HYBRID.value,
+            "relevant_source_text": hits[0].chunk.text if hits else "",
+            "citation_validation": cit_check,
+            "verification_status": ver_status,
+        })
 
     # 6. Complete 6-Pillar Transparent Rubric Calculator (100 pts total)
     six_pillar_report = ScoringCalculator.calculate_6_pillars(
@@ -161,17 +246,10 @@ def run_comprehensive_audit(
         profile="JD_MATCH" if (job_description and len(job_description.strip()) > 30) else "GENERAL"
     )
 
-    # Overall IQ Composite Score derived from transparent 6 pillars
+    # Canonical scores derived mathematically from the 6-pillar report
     composite_score = six_pillar_report.total_score
-
-    # Average LLM XYZ score (computed deterministically from booleans)
-    if xyz_checklists:
-        llm_score = round(sum(chk.xyz_score for chk in xyz_checklists) / len(xyz_checklists), 1)
-    else:
-        llm_score = 0.0
-
-    # Derive actual deterministic vs LLM weights from the active 6-pillar report
-    deterministic_score = score_result.total_deterministic_score
+    deterministic_score = six_pillar_report.deterministic_score
+    llm_score = six_pillar_report.llm_component_score
     det_weight = six_pillar_report.deterministic_ratio
     llm_weight = round(1.0 - det_weight, 2)
 
@@ -190,9 +268,12 @@ def run_comprehensive_audit(
     db.commit()
     db.refresh(resume_rec)
 
-    breakdown_payload = score_result.model_dump()
-    breakdown_payload["execution_metadata"] = execution_metadata.model_dump()
-    breakdown_payload["pillars"] = [p.model_dump() for p in six_pillar_report.pillars]
+    breakdown_payload = {
+        "canonical_profile_mode": six_pillar_report.profile_mode,
+        "pillars": [p.model_dump() for p in six_pillar_report.pillars],
+        "execution_metadata": execution_metadata.model_dump(),
+        "secondary_5cat_diagnostic": secondary_rubric.model_dump(),
+    }
 
     audit_rec = AuditRecord(
         resume_id=resume_rec.id,
@@ -236,7 +317,8 @@ def run_comprehensive_audit(
         pii_redaction_audit=pii_audit,
         contact_completeness=completeness.model_dump(),
         scrubbed_resume_preview=scrubbed_text[:1200],
-        layout_warnings=layout_warnings or []
+        layout_warnings=layout_warnings or [],
+        evidence_grounding=evidence_grounding_payload,
     )
 
 @app.post("/api/v1/audit/upload", response_model=ComprehensiveAuditResponse)
@@ -279,7 +361,8 @@ def audit_text(
         job_description=payload.job_description,
         filename="raw_text_entry",
         layout_warnings=[],
-        db=db
+        db=db,
+        local_only=payload.local_only,
     )
 
 @app.get("/api/v1/audit/{audit_id}")
@@ -682,6 +765,43 @@ def export_version_html(version_id: int, db: Session = Depends(get_db)):
 def get_benchmark_roles():
     return JobDescriptionMatcher.get_role_benchmarks()
 
+@app.get("/api/v1/demo/sample")
+def get_demo_sample():
+    """Returns fictional ML Internship demo data (no hardcoded scores)."""
+    from pathlib import Path
+    import json as _json
+    ex_dir = Path(__file__).resolve().parent.parent / "examples"
+    return {
+        "fictional_disclaimer": "100% fictional demonstration data — not a real candidate.",
+        "resume_text": (ex_dir / "sample_ml_resume.txt").read_text(encoding="utf-8"),
+        "improved_resume_text": (ex_dir / "improved_ml_resume.txt").read_text(encoding="utf-8"),
+        "job_description": (ex_dir / "sample_job_description.txt").read_text(encoding="utf-8"),
+        "evidence": _json.loads((ex_dir / "sample_evidence.json").read_text(encoding="utf-8")),
+    }
+
+@app.delete("/api/v1/projects/{project_id}")
+def delete_project_record(project_id: int, db: Session = Depends(get_db)):
+    if not ResumeRepository.delete_project(db=db, project_id=project_id):
+        raise HTTPException(status_code=404, detail="Project not found.")
+    return {"status": "deleted", "project_id": project_id}
+
+@app.delete("/api/v1/versions/{version_id}")
+def delete_version_record(version_id: int, db: Session = Depends(get_db)):
+    if not ResumeRepository.delete_version(db=db, version_id=version_id):
+        raise HTTPException(status_code=404, detail="Version not found.")
+    return {"status": "deleted", "version_id": version_id}
+
+class SkillEvidenceVerifyRequest(BaseModel):
+    resume_text: str = Field(..., min_length=1)
+    job_description: str = Field(default="")
+
+@app.post("/api/v1/skills/verify-evidence")
+def verify_skill_evidence(payload: SkillEvidenceVerifyRequest):
+    scrubbed, _, _ = PIIScrubber.scrub(payload.resume_text)
+    parsed = ResumeSegmenter.build_parsed_resume(redacted_text=scrubbed, filename="skill_verify")
+    report = EvidenceBasedSkillMatcher.match(parsed, payload.job_description)
+    return report.model_dump()
+
 # =============================================================================
 # EVIDENCE-GROUNDED RAG ENDPOINTS (USER-ISOLATED, PERMISSION-GATED)
 # =============================================================================
@@ -702,7 +822,10 @@ class RAGRetrieveRequest(BaseModel):
     bullet_id: str = "rag_bullet"
 
 @app.post("/api/v1/rag/documents/ingest")
-def rag_ingest_document(payload: RAGDocumentIngestRequest):
+def rag_ingest_document(
+    payload: RAGDocumentIngestRequest,
+    rag: RAGServiceContainer = Depends(get_rag_services),
+):
     if not payload.permission_confirmed:
         raise HTTPException(
             status_code=403,
@@ -716,23 +839,26 @@ def rag_ingest_document(payload: RAGDocumentIngestRequest):
         pages=payload.pages,
         permission_confirmed=payload.permission_confirmed,
     )
-    chunks = _rag_chunker.chunk_document(doc)
-    embeddings = _rag_embedder.embed_texts([c.text for c in chunks])
-    stored = _rag_vector_store.add_chunks(payload.user_id, chunks, embeddings)
+    chunks = rag.chunker.chunk_document(doc)
+    embeddings = rag.embedder.embed_texts([c.text for c in chunks])
+    stored = rag.vector_store.add_chunks(payload.user_id, chunks, embeddings)
     return {
         "user_id": payload.user_id,
         "doc_id": payload.doc_id,
         "source_name": payload.source_name,
         "chunks_created": len(chunks),
         "chunks_stored": stored,
-        "embedding_backend": _rag_embedder.backend_name,
-        "index_backend": _rag_vector_store.index_backend,
+        "embedding_backend": rag.embedder.backend_name,
+        "index_backend": rag.vector_store.index_backend,
         "pii_redacted_total": sum(c.pii_redacted_count for c in chunks),
     }
 
 @app.get("/api/v1/rag/documents/{user_id}")
-def rag_list_documents(user_id: str):
-    chunks = _rag_vector_store.get_user_chunks(user_id)
+def rag_list_documents(
+    user_id: str,
+    rag: RAGServiceContainer = Depends(get_rag_services),
+):
+    chunks = rag.vector_store.get_user_chunks(user_id)
     docs: Dict[str, Dict[str, Any]] = {}
     for c in chunks:
         entry = docs.setdefault(c.doc_id, {
@@ -753,13 +879,20 @@ def rag_list_documents(user_id: str):
     }
 
 @app.delete("/api/v1/rag/documents/{user_id}/{doc_id}")
-def rag_delete_document(user_id: str, doc_id: str):
-    removed = _rag_vector_store.delete_user_document(user_id, doc_id)
+def rag_delete_document(
+    user_id: str,
+    doc_id: str,
+    rag: RAGServiceContainer = Depends(get_rag_services),
+):
+    removed = rag.vector_store.delete_user_document(user_id, doc_id)
     return {"user_id": user_id, "doc_id": doc_id, "chunks_removed": removed}
 
 @app.post("/api/v1/rag/retrieve")
-def rag_retrieve_evidence(payload: RAGRetrieveRequest):
-    grounded = _rag_grounding_engine.ground_recommendation(
+def rag_retrieve_evidence(
+    payload: RAGRetrieveRequest,
+    rag: RAGServiceContainer = Depends(get_rag_services),
+):
+    grounded = rag.grounding_engine.ground_recommendation(
         user_id=payload.user_id,
         bullet_text=payload.query,
         bullet_id=payload.bullet_id,
@@ -783,10 +916,13 @@ class WorkflowEvaluateRequest(BaseModel):
     max_retries: int = Field(default=1, ge=0, le=3)
 
 @app.post("/api/v1/workflow/evaluate")
-def workflow_evaluate(payload: WorkflowEvaluateRequest):
+def workflow_evaluate(
+    payload: WorkflowEvaluateRequest,
+    rag: RAGServiceContainer = Depends(get_rag_services),
+):
     orchestrator = BoundedResumeOrchestrator(
         reviewer=LLMReviewer(),
-        retriever=_rag_retriever,
+        retriever=rag.retriever,
         max_steps=payload.max_steps,
         tool_timeout_s=payload.tool_timeout_s,
         max_retries=payload.max_retries,

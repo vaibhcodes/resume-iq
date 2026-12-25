@@ -96,6 +96,60 @@ export interface PIIRedactionAudit {
   addresses: string[];
 }
 
+export type ExecutionMode =
+  | 'DETERMINISTIC'
+  | 'LIVE_LLM'
+  | 'HYBRID'
+  | 'FALLBACK'
+  | 'FAILED'
+  | 'PARTIAL_FALLBACK'
+  | 'OFFLINE_FALLBACK'
+  | 'OFFLINE_NO_CLIENT';
+
+export interface ExecutionMetadata {
+  provider: string;
+  requested_model: string;
+  actual_execution_mode: ExecutionMode;
+  fallback_used: boolean;
+  failure_reason?: string | null;
+  error_category?: string | null;
+  retries_used?: number;
+  timeout_seconds?: number | null;
+  prompt_tokens?: number;
+  completion_tokens?: number;
+  total_tokens?: number;
+  injection_signals_detected?: number;
+  batch_size: number;
+  batches_processed: number;
+  failed_batches: number;
+  bullets_total: number;
+  bullets_evaluated: number;
+  complete_coverage: boolean;
+}
+
+export type VerificationStatus =
+  | 'SUPPORTED'
+  | 'MISSING_EVIDENCE'
+  | 'CANDIDATE_CONFIRMATION_REQUIRED'
+  | 'UNSUPPORTED_CLAIM';
+
+export interface EvidenceGroundingItem {
+  bullet_id: string;
+  recommendation: string;
+  supporting_evidence: Array<Record<string, any>>;
+  evidence_ids: string[];
+  retrieval_method: string;
+  relevant_source_text: string;
+  verification_status: VerificationStatus;
+  citation_validation?: {
+    cited_ids: string[];
+    valid_ids: string[];
+    invalid_ids: string[];
+    citation_correctness: number;
+    all_valid: boolean;
+  };
+}
+
 export interface AuditReport {
   resume_id?: number;
   audit_id?: number;
@@ -105,6 +159,8 @@ export interface AuditReport {
   deterministic_weight: number;
   llm_rubric_score: number;
   llm_weight: number;
+  execution_metadata?: ExecutionMetadata;
+  evidence_grounding?: EvidenceGroundingItem[];
   sub_scores: SubScoreItem[];
   bullet_critiques: BulletCritique[];
   xyz_checklists: XYZChecklist[];

@@ -71,3 +71,25 @@ Status: **`PENDING_HUMAN_RATERS`**. No human scores were fabricated or replaced 
 
 - **Unsupported-claim reduction:** **Supported by controlled ablation** — deterministic post-processing (`AntiHallucinationGuard`) reduced unbracketed unsupported numbers from `80.0% → 0.0%`, unsupported skills from `80.0% → 0.0%`, and unsupported claims from `50.0% → 0.0%` on the 90 held-out adversarial rewrites, with `0.0%` false-positive `[VERIFY]` tags on valid rewrites.
 - **Live Gemini usefulness & latency trade-off:** **Pending live API execution** — run `evaluation/run_benchmark.py --live` with a configured `GEMINI_API_KEY` and complete `human_evaluation_template.csv` to measure live Config B vs Config C differences directly.
+
+---
+
+## 7. Phase 11 Versioned Experiment (`results/experiments/phase11_v2/`)
+
+Fresh independent split: `test_fresh_v2.json` (`n=60` rows across `12` unique families, `seed=42`, Python `3.14.8`).
+
+| Configuration | Status | Key Measured Results |
+| :--- | :---: | :--- |
+| **A. Deterministic baseline** | `EXECUTED` | `has_x` Acc=`1.000` (MacroF1=`0.500`, all `12` families positive); `has_y` P=`1.000`, R=`0.750`, MacroF1=`0.8991`; `has_z` P=`0.727`, R=`1.000`, MacroF1=`0.6210`. `20` row errors across `4` families (see [error_analysis.md](file:///d:/resume-iq/docs/error_analysis.md)). |
+| **B. Gemini (no safeguards)** | `NOT_EXECUTED` | `GEMINI_API_KEY` unset; paid API run not authorized (~105K prompt / ~64.8K completion tokens est.). |
+| **C. Gemini (with safeguards)** | `NOT_EXECUTED` | `GEMINI_API_KEY` unset; paid API run not authorized (~105K prompt / ~64.8K completion tokens est.). |
+| **D. Evidence-grounded Gemini** | `NOT_EXECUTED` | `GEMINI_API_KEY` unset; paid API run not authorized. |
+| **E. Hybrid retrieval (offline)** | `EXECUTED` | `P@1=1.000`, `P@3=0.333`, `R@1=1.000`, `R@3=1.000`, `MRR=1.000`, `nDCG@3=1.000`, MedLat=`2.21 ms`. |
+| **F. Graph-assisted retrieval** | `EXECUTED` | `P@1=0.889`, **`P@3=0.852`**, `R@3=1.000`, `MRR=0.944`, `nDCG@3=0.959`, MedLat=`3.91 ms`. |
+| **G. Bounded workflow ablation** | `EXECUTED` | `single_pass` (`3.42 ms`), `with_validation` (`4.20 ms`), `with_corrective_retry` (`3.97 ms`), all `100%` completed. |
+
+**Exact command to run live Configs B & C once authorized:**
+```powershell
+python -m evaluation.run_benchmark --split held_out --repeats 1 --live `
+  --input-price-per-1m <VERIFIED_PRICE> --output-price-per-1m <VERIFIED_PRICE>
+```

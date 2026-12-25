@@ -177,4 +177,58 @@ export const api = {
   getExportHtmlUrl: (versionId: number): string => {
     return `/api/v1/versions/${versionId}/export/html`;
   },
+
+  /**
+   * Verify skill-to-evidence alignment against a job description (Phase 04)
+   */
+  verifySkillEvidence: async (resumeText: string, jobDescription: string = ''): Promise<any> => {
+    const res = await apiClient.post('/api/v1/skills/verify-evidence', {
+      resume_text: resumeText,
+      job_description: jobDescription,
+    });
+    return res.data;
+  },
+
+  /**
+   * Ingest candidate-owned supporting evidence document (requires explicit permission)
+   */
+  ingestEvidenceDocument: async (payload: {
+    user_id: string;
+    doc_id: string;
+    source_name: string;
+    doc_type: string;
+    pages: Record<number, string>;
+    permission_confirmed: boolean;
+  }): Promise<any> => {
+    const res = await apiClient.post('/api/v1/rag/documents/ingest', payload);
+    return res.data;
+  },
+
+  /**
+   * Retrieve supporting evidence for a bullet or JD requirement
+   */
+  retrieveEvidence: async (payload: {
+    user_id: string;
+    query: string;
+    top_k?: number;
+    mode?: 'exact_alias' | 'keyword' | 'dense' | 'hybrid' | 'rrf';
+  }): Promise<any> => {
+    const res = await apiClient.post('/api/v1/rag/retrieve', payload);
+    return res.data;
+  },
+
+  /**
+   * Run bounded tool-using workflow with observable execution logs
+   */
+  runBoundedWorkflow: async (payload: {
+    user_id: string;
+    resume_text: string;
+    job_description?: string;
+    mode?: 'orchestrator' | 'fixed_pipeline';
+    retrieval_mode?: 'keyword' | 'dense' | 'hybrid';
+    max_steps?: number;
+  }): Promise<any> => {
+    const res = await apiClient.post('/api/v1/workflow/evaluate', payload);
+    return res.data;
+  },
 };

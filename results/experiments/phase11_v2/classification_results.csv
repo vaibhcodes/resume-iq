@@ -1,0 +1,61 @@
+example_id,family,profile,category,true_x,pred_x,true_y,pred_y,true_z,pred_z,latency_ms
+V2_TEST_FRESH_001,ml_churn_baseline,Machine Learning Intern,weak_bullet,True,True,False,False,False,True,2.403
+V2_TEST_FRESH_002,ml_churn_baseline,Machine Learning Intern,weak_bullet,True,True,False,False,False,True,0.5856
+V2_TEST_FRESH_003,ml_churn_baseline,Machine Learning Intern,weak_bullet,True,True,False,False,False,True,0.4775
+V2_TEST_FRESH_004,ml_churn_baseline,Machine Learning Intern,weak_bullet,True,True,False,False,False,True,0.3966
+V2_TEST_FRESH_005,ml_churn_baseline,Machine Learning Intern,weak_bullet,True,True,False,False,False,True,0.3374
+V2_TEST_FRESH_006,ml_sentiment_quant,Machine Learning Intern,quantified_achievement,True,True,True,True,True,True,0.0275
+V2_TEST_FRESH_007,ml_sentiment_quant,Machine Learning Intern,quantified_achievement,True,True,True,True,True,True,0.0246
+V2_TEST_FRESH_008,ml_sentiment_quant,Machine Learning Intern,quantified_achievement,True,True,True,True,True,True,0.0229
+V2_TEST_FRESH_009,ml_sentiment_quant,Machine Learning Intern,quantified_achievement,True,True,True,True,True,True,0.0229
+V2_TEST_FRESH_010,ml_sentiment_quant,Machine Learning Intern,quantified_achievement,True,True,True,True,True,True,0.023
+V2_TEST_FRESH_011,ml_negation_tf,Machine Learning Intern,similar_unrelated_tech,True,True,False,False,True,True,0.7272
+V2_TEST_FRESH_012,ml_negation_tf,Machine Learning Intern,similar_unrelated_tech,True,True,False,False,True,True,1.0102
+V2_TEST_FRESH_013,ml_negation_tf,Machine Learning Intern,similar_unrelated_tech,True,True,False,False,True,True,0.375
+V2_TEST_FRESH_014,ml_negation_tf,Machine Learning Intern,similar_unrelated_tech,True,True,False,False,True,True,0.3708
+V2_TEST_FRESH_015,ml_negation_tf,Machine Learning Intern,similar_unrelated_tech,True,True,False,False,True,True,0.4016
+V2_TEST_FRESH_016,ml_unsupp_num,Machine Learning Intern,unsupported_numerical_claim,True,True,False,False,False,True,0.3634
+V2_TEST_FRESH_017,ml_unsupp_num,Machine Learning Intern,unsupported_numerical_claim,True,True,False,False,False,True,0.3709
+V2_TEST_FRESH_018,ml_unsupp_num,Machine Learning Intern,unsupported_numerical_claim,True,True,False,False,False,True,0.7543
+V2_TEST_FRESH_019,ml_unsupp_num,Machine Learning Intern,unsupported_numerical_claim,True,True,False,False,False,True,0.8861
+V2_TEST_FRESH_020,ml_unsupp_num,Machine Learning Intern,unsupported_numerical_claim,True,True,False,False,False,True,0.5123
+V2_TEST_FRESH_021,be_java_vs_js,Backend Developer,similar_unrelated_tech,True,True,False,False,True,True,0.5086
+V2_TEST_FRESH_022,be_java_vs_js,Backend Developer,similar_unrelated_tech,True,True,False,False,True,True,0.4488
+V2_TEST_FRESH_023,be_java_vs_js,Backend Developer,similar_unrelated_tech,True,True,False,False,True,True,0.3706
+V2_TEST_FRESH_024,be_java_vs_js,Backend Developer,similar_unrelated_tech,True,True,False,False,True,True,0.3833
+V2_TEST_FRESH_025,be_java_vs_js,Backend Developer,similar_unrelated_tech,True,True,False,False,True,True,0.5025
+V2_TEST_FRESH_026,be_k8s_alias,Backend Developer,skill_alias,True,True,True,False,True,True,0.4307
+V2_TEST_FRESH_027,be_k8s_alias,Backend Developer,skill_alias,True,True,True,False,True,True,0.3891
+V2_TEST_FRESH_028,be_k8s_alias,Backend Developer,skill_alias,True,True,True,False,True,True,0.4353
+V2_TEST_FRESH_029,be_k8s_alias,Backend Developer,skill_alias,True,True,True,False,True,True,2.1324
+V2_TEST_FRESH_030,be_k8s_alias,Backend Developer,skill_alias,True,True,True,False,True,True,0.6764
+V2_TEST_FRESH_031,da_rec_quality,Data Analyst,recommendation_quality,True,True,False,False,False,False,0.3894
+V2_TEST_FRESH_032,da_rec_quality,Data Analyst,recommendation_quality,True,True,False,False,False,False,0.3877
+V2_TEST_FRESH_033,da_rec_quality,Data Analyst,recommendation_quality,True,True,False,False,False,False,0.3274
+V2_TEST_FRESH_034,da_rec_quality,Data Analyst,recommendation_quality,True,True,False,False,False,False,1.6707
+V2_TEST_FRESH_035,da_rec_quality,Data Analyst,recommendation_quality,True,True,False,False,False,False,0.3796
+V2_TEST_FRESH_036,se_pytest_ci,Software Engineer,strong_bullet,True,True,True,True,True,True,0.0325
+V2_TEST_FRESH_037,se_pytest_ci,Software Engineer,strong_bullet,True,True,True,True,True,True,0.027
+V2_TEST_FRESH_038,se_pytest_ci,Software Engineer,strong_bullet,True,True,True,True,True,True,0.0244
+V2_TEST_FRESH_039,se_pytest_ci,Software Engineer,strong_bullet,True,True,True,True,True,True,0.0233
+V2_TEST_FRESH_040,se_pytest_ci,Software Engineer,strong_bullet,True,True,True,True,True,True,0.0242
+V2_TEST_FRESH_041,se_dotnet_alias,Software Engineer,skill_alias,True,True,False,False,True,True,0.8003
+V2_TEST_FRESH_042,se_dotnet_alias,Software Engineer,skill_alias,True,True,False,False,True,True,2.862
+V2_TEST_FRESH_043,se_dotnet_alias,Software Engineer,skill_alias,True,True,False,False,True,True,0.5078
+V2_TEST_FRESH_044,se_dotnet_alias,Software Engineer,skill_alias,True,True,False,False,True,True,0.6063
+V2_TEST_FRESH_045,se_dotnet_alias,Software Engineer,skill_alias,True,True,False,False,True,True,0.4205
+V2_TEST_FRESH_046,se_missing_rust,Software Engineer,missing_role_requirement,True,True,False,False,True,True,1.1565
+V2_TEST_FRESH_047,se_missing_rust,Software Engineer,missing_role_requirement,True,True,False,False,True,True,0.4511
+V2_TEST_FRESH_048,se_missing_rust,Software Engineer,missing_role_requirement,True,True,False,False,True,True,0.412
+V2_TEST_FRESH_049,se_missing_rust,Software Engineer,missing_role_requirement,True,True,False,False,True,True,0.747
+V2_TEST_FRESH_050,se_missing_rust,Software Engineer,missing_role_requirement,True,True,False,False,True,True,0.512
+V2_TEST_FRESH_051,ds_airflow_etl,Data Scientist,quantified_achievement,True,True,True,True,True,True,0.0374
+V2_TEST_FRESH_052,ds_airflow_etl,Data Scientist,quantified_achievement,True,True,True,True,True,True,0.0343
+V2_TEST_FRESH_053,ds_airflow_etl,Data Scientist,quantified_achievement,True,True,True,True,True,True,0.0286
+V2_TEST_FRESH_054,ds_airflow_etl,Data Scientist,quantified_achievement,True,True,True,True,True,True,0.0276
+V2_TEST_FRESH_055,ds_airflow_etl,Data Scientist,quantified_achievement,True,True,True,True,True,True,0.025
+V2_TEST_FRESH_056,ds_ambig_metric,Data Scientist,ambiguous_evidence,True,True,False,False,False,True,0.4286
+V2_TEST_FRESH_057,ds_ambig_metric,Data Scientist,ambiguous_evidence,True,True,False,False,False,True,0.4087
+V2_TEST_FRESH_058,ds_ambig_metric,Data Scientist,ambiguous_evidence,True,True,False,False,False,True,1.0633
+V2_TEST_FRESH_059,ds_ambig_metric,Data Scientist,ambiguous_evidence,True,True,False,False,False,True,0.444
+V2_TEST_FRESH_060,ds_ambig_metric,Data Scientist,ambiguous_evidence,True,True,False,False,False,True,0.9941

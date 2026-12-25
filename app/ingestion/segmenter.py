@@ -3,6 +3,11 @@ import uuid
 from typing import Dict, List, Tuple, Optional
 
 from app.schemas.resume import ResumeSectionType, BulletItem, ParsedResume
+from app.ingestion.normalizer import (
+    extract_canonical_skills,
+    extract_numerical_info,
+    normalize_text,
+)
 
 
 class ResumeSegmenter:
@@ -165,42 +170,64 @@ class ResumeSegmenter:
     @classmethod
     def _build_bullet_item(cls, text: str, section: ResumeSectionType, line_number: int) -> BulletItem:
         cleaned_text = text.strip()
-        words = re.findall(r'\b[A-Za-z0-9+#.-]+\b', cleaned_text.lower())
+        norm_text = normalize_text(cleaned_text, collapse_lines=True)
+        words = re.findall(r'\b[A-Za-z0-9+#.-]+\b', norm_text.lower())
         first_word = words[0] if words else ""
         has_verb = first_word in cls.ACTION_VERBS
-        has_metric = bool(cls.METRIC_PATTERN.search(cleaned_text))
+        numerical_info = extract_numerical_info(norm_text)
+        has_metric = bool(cls.METRIC_PATTERN.search(norm_text) or numerical_info)
+        skills = extract_canonical_skills(norm_text)
 
         return BulletItem(
             id=f"bullet_{uuid.uuid4().hex[:8]}",
             section=section,
             raw_text=cleaned_text,
+            normalized_text=norm_text,
             line_number=line_number,
             has_action_verb=has_verb,
             has_metric=has_metric,
-            word_count=len(words)
+            word_count=len(words),
+            extracted_skills=skills,
+            numerical_info=numerical_info,
         )
 
     @classmethod
     def build_parsed_resume(
-        cls, 
-        redacted_text: str, 
+        cls,
+        redacted_text: str,
         filename: Optional[str] = None,
         layout_warnings: Optional[List[str]] = None
     ) -> ParsedResume:
         """
         Builds complete ParsedResume Pydantic v2 model from sanitized text.
+        Preserves original redacted text while populating normalized bullets,
+        canonical skills, education entries, and certifications.
         """
         sections = cls.partition_sections(redacted_text)
-        
+
         all_bullets: List[BulletItem] = []
+        seen_bullets = set()
         for sec_type, sec_text in sections.items():
             if sec_type in (ResumeSectionType.EXPERIENCE, ResumeSectionType.PROJECTS):
-                all_bullets.extend(cls.extract_bullets_from_text(sec_text, sec_type))
+                for item in cls.extract_bullets_from_text(sec_text, sec_type):
+                    dedup_key = (item.normalized_text or item.raw_text).lower()
+                    if dedup_key not in seen_bullets:
+                        seen_bullets.add(dedup_key)
+                        all_bullets.append(item)
 
-        # Extract normalized technical skill tokens
+        # Extract normalized technical skill tokens (preserve explicit SKILLS list + canonical detection)
         skills_text = sections.get(ResumeSectionType.SKILLS, "")
         skill_candidates = [s.strip() for s in re.split(r'[,|•\n/]', skills_text) if len(s.strip()) > 1]
-        unique_skills = list(dict.fromkeys(skill_candidates))[:35]
+        canonical_from_skills = extract_canonical_skills(skills_text)
+        unique_skills = list(dict.fromkeys(skill_candidates + canonical_from_skills))[:45]
+
+        # Extract education and certification entries
+        edu_text = sections.get(ResumeSectionType.EDUCATION, "")
+        education_entries = [ln.strip() for ln in edu_text.splitlines() if ln.strip()]
+
+        ach_text = sections.get(ResumeSectionType.ACHIEVEMENTS, "")
+        cert_pattern = re.compile(r'\b(?:certif|aws|azure|gcp|kubernetes|cka|ckad|pmp|oracle|cisco|coursera)\b', re.IGNORECASE)
+        certifications = [ln.strip() for ln in ach_text.splitlines() if ln.strip() and cert_pattern.search(ln)]
 
         return ParsedResume(
             version_id=f"v_{uuid.uuid4().hex[:12]}",
@@ -209,5 +236,7 @@ class ResumeSegmenter:
             redacted_text=redacted_text,
             sections=sections,
             bullets=all_bullets,
-            extracted_skills=unique_skills
+            extracted_skills=unique_skills,
+            education_entries=education_entries,
+            certifications=certifications,
         )

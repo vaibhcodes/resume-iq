@@ -32,3 +32,4 @@ On the first evaluation run, `keyword` and `hybrid` scored `Abstain=0.0000` on o
 ## Limitations
 - Evaluation uses 10 synthetic queries and the local `deterministic_hashed_ngram` embedding fallback; installing `sentence-transformers` and `faiss-cpu` in a `.venv` will allow benchmarking true neural dense embeddings (`all-MiniLM-L6-v2`) on paraphrased queries where lexical overlap is low.
 - Notice `Precision@3` is bounded around `~0.33–0.37` because each query targets 1 relevant document while `top_k=3` always returns up to 3 chunks.
+- **Phase 06 Update:** A zero-leakage 6-strategy comparison (`keyword`, `bm25`, `dense`, `hybrid`, `graph_only`, `hybrid_plus_graph`) is documented in [graph_rag_evaluation.md](file:///d:/resume-iq/docs/graph_rag_evaluation.md). Recommendation: keep `hybrid` as the default single-resume retriever and `hybrid_plus_graph` opt-in for multi-document evidence vaults.

@@ -4,6 +4,7 @@ import {
   BarChart3,
   CheckSquare,
   GitBranch,
+  FileSearch,
   AlertCircle,
 } from 'lucide-react';
 import { Header } from './components/Header';
@@ -11,6 +12,8 @@ import { UploadTab } from './components/UploadTab';
 import { ScoreMatrixTab } from './components/ScoreMatrixTab';
 import { BulletReviewTab } from './components/BulletReviewTab';
 import { VersionExportTab } from './components/VersionExportTab';
+import { ExecutionStatusBanner } from './components/ExecutionStatusBanner';
+import { EvidenceExplorerPanel } from './components/EvidenceExplorerPanel';
 import { api } from './api/client';
 import type {
   ResumeProject,
@@ -42,7 +45,7 @@ SKILLS
 Python, FastAPI, PostgreSQL, Redis, Kubernetes, Docker, Go, Kafka, Cassandra`;
 
 export const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'upload' | 'matrix' | 'workbench' | 'export'>('upload');
+  const [activeTab, setActiveTab] = useState<'upload' | 'matrix' | 'evidence' | 'workbench' | 'export'>('upload');
   const [isBackendConnected, setIsBackendConnected] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isRescoring, setIsRescoring] = useState<boolean>(false);
@@ -201,14 +204,15 @@ export const App: React.FC = () => {
 
   const navTabs = [
     { id: 'upload', label: '1. Upload & Configure', icon: FileText, disabled: false },
-    { id: 'matrix', label: '2. Diagnostic Score & Skill Matrix', icon: BarChart3, disabled: !auditData },
-    { id: 'workbench', label: '3. Bullet Review Workbench', icon: CheckSquare, disabled: !auditData },
-    { id: 'export', label: '4. Version Comparison & Export', icon: GitBranch, disabled: !currentVersion },
+    { id: 'matrix', label: '2. Score & Skill Matrix', icon: BarChart3, disabled: !auditData },
+    { id: 'evidence', label: '3. Evidence Explorer', icon: FileSearch, disabled: !auditData },
+    { id: 'workbench', label: '4. Bullet Review', icon: CheckSquare, disabled: !auditData },
+    { id: 'export', label: '5. Version Diff & Export', icon: GitBranch, disabled: !currentVersion },
   ];
 
   return (
-    <div className="min-h-screen bg-surface-950 text-slate-100 flex flex-col font-sans selection:bg-brand-500/30 selection:text-brand-400">
-      {/* Production Sticky Glassmorphic Navbar */}
+    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col font-sans">
+      {/* Sticky Header */}
       <Header
         isBackendConnected={isBackendConnected}
         activeFilename={activeFilename}
@@ -219,25 +223,45 @@ export const App: React.FC = () => {
       />
 
       {/* Main Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+        {!isBackendConnected && (
+          <div
+            role="status"
+            className="bg-amber-50 border border-amber-300 rounded-xl px-4 py-3 text-xs text-amber-900"
+          >
+            Backend API is currently unreachable. Start FastAPI on port 8000 to run audits.
+          </div>
+        )}
+
         {/* Error notification banner */}
         {errorMessage && (
-          <div className="bg-rose-500/10 border border-rose-500/30 rounded-xl p-4 flex items-center justify-between text-rose-300 text-xs">
+          <div
+            role="alert"
+            className="bg-red-50 border border-red-300 rounded-xl p-4 flex items-center justify-between text-red-900 text-xs"
+          >
             <div className="flex items-center space-x-2">
-              <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-400" />
+              <AlertCircle className="w-4 h-4 flex-shrink-0 text-red-700" aria-hidden="true" />
               <span>{errorMessage}</span>
             </div>
             <button
               onClick={() => setErrorMessage(null)}
-              className="text-slate-400 hover:text-white text-xs underline ml-4"
+              className="text-red-800 hover:underline text-xs ml-4 font-medium"
             >
               Dismiss
             </button>
           </div>
         )}
 
-        {/* Tab Navigation Pill Bar */}
-        <div className="flex border-b border-surface-800 space-x-2 overflow-x-auto scrollbar-none pb-2">
+        {/* Explicit Execution Mode Banner */}
+        {auditData?.execution_metadata && (
+          <ExecutionStatusBanner metadata={auditData.execution_metadata} />
+        )}
+
+        {/* Accessible Tab Navigation Bar */}
+        <nav
+          aria-label="ResumeIQ workspace views"
+          className="flex border-b border-slate-200 space-x-2 overflow-x-auto pb-2"
+        >
           {navTabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -245,27 +269,28 @@ export const App: React.FC = () => {
               <button
                 key={tab.id}
                 type="button"
+                aria-current={isActive ? 'page' : undefined}
                 disabled={tab.disabled}
                 onClick={() => setActiveTab(tab.id as any)}
-                className={`flex items-center space-x-2 py-2.5 px-4 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
+                className={`flex items-center space-x-2 py-2 px-3.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
                   isActive
-                    ? 'bg-brand-600 text-white shadow-md shadow-brand-600/30'
+                    ? 'bg-[#0F172A] text-white'
                     : tab.disabled
                     ? 'opacity-40 cursor-not-allowed text-slate-500'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-surface-900'
+                    : 'text-[#475569] hover:text-[#0F172A] hover:bg-slate-200/70'
                 }`}
               >
-                <Icon className="w-4 h-4" />
+                <Icon className="w-4 h-4" aria-hidden="true" />
                 <span>{tab.label}</span>
                 {tab.id === 'workbench' && bulletDecisions.length > 0 && (
-                  <span className="ml-1 px-1.5 py-0.5 rounded-full text-[10px] bg-brand-950 text-brand-300 border border-brand-500/30">
+                  <span className="ml-1 px-1.5 py-0.5 rounded-full text-[10px] bg-blue-100 text-blue-800 border border-blue-200">
                     {bulletDecisions.length}
                   </span>
                 )}
               </button>
             );
           })}
-        </div>
+        </nav>
 
         {/* Tab View Routing */}
         <div className="pt-2">
@@ -290,6 +315,10 @@ export const App: React.FC = () => {
                 setActiveTab('workbench');
               }}
             />
+          )}
+
+          {activeTab === 'evidence' && auditData && (
+            <EvidenceExplorerPanel items={auditData.evidence_grounding} />
           )}
 
           {activeTab === 'workbench' && (

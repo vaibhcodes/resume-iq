@@ -1,0 +1,25 @@
+FICTIONAL DEMONSTRATION DATA — NOT A REAL CANDIDATE
+Maya Chen (Fictional Demo)
+maya.chen.demo@example.com | (555) 100-2000 | Austin, TX | https://linkedin.com/in/maya-chen-demo
+
+SUMMARY
+Third-year Computer Science student (fictional profile) applying for a Machine Learning Internship.
+
+EDUCATION
+B.S. in Computer Science, Example State University (2023 - Expected May 2027)
+Relevant Coursework: Machine Learning, Linear Algebra, Databases, Data Structures
+
+PROJECTS
+Retinal Disease Detection Prototype (2025)
+- Worked on a machine learning project for retinal disease classification using PyTorch.
+- Responsible for preparing image datasets and running model training scripts.
+
+Customer Churn Baseline (2024)
+- Built logistic regression baseline in Python and Scikit-learn on 15,000 synthetic rows, achieving 0.78 ROC-AUC.
+
+EXPERIENCE
+Undergraduate Teaching Assistant | Example State University (2024 - Present)
+- Helped students debug Python assignments and SQL queries during weekly lab sessions.
+
+SKILLS
+Python, PyTorch, Scikit-learn, SQL, Pandas, TensorFlow, Docker

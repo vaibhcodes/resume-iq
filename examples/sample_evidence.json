@@ -1,0 +1,24 @@
+{
+  "disclaimer": "100% FICTIONAL DEMONSTRATION DATA — NOT A REAL CANDIDATE.",
+  "user_id": "demo_maya_chen",
+  "documents": [
+    {
+      "doc_id": "demo_resnet_log",
+      "source_name": "retinal_resnet18_experiment_log.md",
+      "doc_type": "TECHNICAL_DOC",
+      "pages": {
+        "1": "EXPERIMENT LOG (FICTIONAL DEMO)\nFine-tuned ResNet-18 in PyTorch on 3,200 labeled retinal fundus images using cosine annealing and stratified patient-level splits. Validation AUC reached 0.91."
+      },
+      "permission_confirmed": true
+    },
+    {
+      "doc_id": "demo_ta_summary",
+      "source_name": "ta_semester_summary.txt",
+      "doc_type": "INTERNSHIP_REPORT",
+      "pages": {
+        "1": "TEACHING ASSISTANT SUMMARY (FICTIONAL DEMO)\nMentored 28 students per semester in CS Lab covering Python debugging, SQL joins, and pytest basics."
+      },
+      "permission_confirmed": true
+    }
+  ]
+}

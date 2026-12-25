@@ -109,8 +109,11 @@ class BulletRevision(Base):
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
 
 
-DATABASE_URL = "sqlite:///./resumeiq.db"
-engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
+from app.core.config import get_settings
+
+DATABASE_URL = get_settings().database_url
+_connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
+engine = create_engine(DATABASE_URL, connect_args=_connect_args)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 

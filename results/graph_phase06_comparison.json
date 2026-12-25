@@ -1,0 +1,102 @@
+{
+  "top_k": 3,
+  "label_leakage_prevention": "Graph built strictly from raw EvidenceChunk objects via build_graph_from_chunks()",
+  "embedding_backend": "deterministic_hashed_ngram",
+  "index_backend": "numpy_exact_cosine",
+  "auto_graph_nodes": 34,
+  "auto_graph_edges": 36,
+  "graph_build_peak_memory_kb": 52.97,
+  "n_queries": 9,
+  "configurations": {
+    "keyword": {
+      "precision_at_3": 0.6667,
+      "recall_at_3": 0.7778,
+      "mrr": 0.7222,
+      "evidence_coverage": 0.7778,
+      "latency": {
+        "count": 9,
+        "median_ms": 3.3351,
+        "p95_ms": 4.3588,
+        "mean_ms": 3.264,
+        "min_ms": 1.9768,
+        "max_ms": 4.6689
+      },
+      "peak_memory_kb": 33.8
+    },
+    "bm25": {
+      "precision_at_3": 0.7222,
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "evidence_coverage": 1.0,
+      "latency": {
+        "count": 9,
+        "median_ms": 5.8607,
+        "p95_ms": 7.1345,
+        "mean_ms": 5.8226,
+        "min_ms": 3.7917,
+        "max_ms": 7.3068
+      },
+      "peak_memory_kb": 23.92
+    },
+    "dense": {
+      "precision_at_3": 0.3333,
+      "recall_at_3": 0.8889,
+      "mrr": 0.8889,
+      "evidence_coverage": 0.8889,
+      "latency": {
+        "count": 9,
+        "median_ms": 8.952,
+        "p95_ms": 18.1482,
+        "mean_ms": 10.1872,
+        "min_ms": 6.846,
+        "max_ms": 20.4124
+      },
+      "peak_memory_kb": 25.2
+    },
+    "hybrid": {
+      "precision_at_3": 0.3519,
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "evidence_coverage": 1.0,
+      "latency": {
+        "count": 9,
+        "median_ms": 7.9039,
+        "p95_ms": 13.6041,
+        "mean_ms": 8.2508,
+        "min_ms": 3.9234,
+        "max_ms": 16.5245
+      },
+      "peak_memory_kb": 23.71
+    },
+    "graph_only": {
+      "precision_at_3": 0.6296,
+      "recall_at_3": 0.7778,
+      "mrr": 0.7222,
+      "evidence_coverage": 0.7778,
+      "latency": {
+        "count": 9,
+        "median_ms": 1.4019,
+        "p95_ms": 3.8507,
+        "mean_ms": 1.8907,
+        "min_ms": 0.2599,
+        "max_ms": 4.3074
+      },
+      "peak_memory_kb": 28.19
+    },
+    "hybrid_plus_graph": {
+      "precision_at_3": 0.8519,
+      "recall_at_3": 1.0,
+      "mrr": 0.9444,
+      "evidence_coverage": 1.0,
+      "latency": {
+        "count": 9,
+        "median_ms": 11.8515,
+        "p95_ms": 24.4036,
+        "mean_ms": 12.5314,
+        "min_ms": 3.3506,
+        "max_ms": 28.6278
+      },
+      "peak_memory_kb": 31.69
+    }
+  }
+}

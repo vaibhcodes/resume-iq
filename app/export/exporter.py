@@ -1,3 +1,4 @@
+import html
 import io
 import re
 from typing import List, Dict, Any, Optional
@@ -36,7 +37,14 @@ class ResumeExporter:
         Ignores PII scrub tokens like [EMAIL_REDACTED], [PHONE_REDACTED], [URL_REDACTED], [ADDRESS_REDACTED].
         """
         matches = cls.BRACKET_PLACEHOLDER_REGEX.findall(text)
-        ignored = {"EMAIL_REDACTED", "PHONE_REDACTED", "URL_REDACTED", "ADDRESS_REDACTED"}
+        ignored = {
+            "EMAIL_REDACTED",
+            "PHONE_REDACTED",
+            "URL_REDACTED",
+            "ADDRESS_REDACTED",
+            "LOCATION_REDACTED",
+            "NAME_REDACTED",
+        }
         return [f"[{m}]" for m in matches if m not in ignored]
 
     @classmethod
@@ -166,16 +174,18 @@ class ResumeExporter:
             f"""
             <div style="margin-bottom: 12px; padding: 10px; background: #f8fafc; border-radius: 6px; border-left: 4px solid #3b82f6;">
                 <div style="display: flex; justify-content: space-between; font-weight: bold; color: #1e293b;">
-                    <span>{p.get('category_name')}</span>
-                    <span>{p.get('earned_points')} / {p.get('max_points')} pts</span>
+                    <span>{html.escape(str(p.get('category_name', '')))}</span>
+                    <span>{html.escape(str(p.get('earned_points', 0)))} / {html.escape(str(p.get('max_points', 0)))} pts</span>
                 </div>
                 <div style="font-size: 13px; color: #64748b; margin-top: 4px;">
-                    {"; ".join(p.get('deductions_ledger', [])) if p.get('deductions_ledger') else 'Full points awarded.'}
+                    {html.escape("; ".join(str(x) for x in p.get('deductions_ledger', []))) if p.get('deductions_ledger') else 'Full points awarded.'}
                 </div>
             </div>
             """
             for p in pillars
         ])
+        safe_candidate = html.escape(candidate_name or "Candidate")
+        safe_resume = html.escape(version.scrubbed_text or "")
 
         return f"""<!DOCTYPE html>
 <html lang="en">
@@ -194,7 +204,7 @@ class ResumeExporter:
 <body>
     <div class="header">
         <h1>ResumeIQ Executive Audit Report</h1>
-        <p>Candidate: <b>{candidate_name or 'Candidate'}</b> | Draft Version: <b>#{version.version_number}</b></p>
+        <p>Candidate: <b>{safe_candidate}</b> | Draft Version: <b>#{version.version_number}</b></p>
         <div class="badge">Overall Score: {score} / 100</div>
     </div>
     <div class="section">
@@ -203,7 +213,7 @@ class ResumeExporter:
     </div>
     <div class="section">
         <h2>Optimized Resume Text Preview</h2>
-        <pre>{version.scrubbed_text}</pre>
+        <pre>{safe_resume}</pre>
     </div>
 </body>
 </html>

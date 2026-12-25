@@ -130,3 +130,21 @@ class ResumeRepository:
         db.commit()
         db.refresh(decision)
         return decision
+
+    @staticmethod
+    def delete_version(db: Session, version_id: int) -> bool:
+        version = db.query(ResumeVersion).filter(ResumeVersion.id == version_id).first()
+        if not version:
+            return False
+        db.delete(version)
+        db.commit()
+        return True
+
+    @staticmethod
+    def delete_project(db: Session, project_id: int) -> bool:
+        project = db.query(ResumeProject).filter(ResumeProject.id == project_id).first()
+        if not project:
+            return False
+        db.delete(project)
+        db.commit()
+        return True

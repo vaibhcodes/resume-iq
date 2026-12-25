@@ -1,0 +1,63 @@
+[project]
+name = "resume-iq"
+version = "2.1.0"
+description = "Evidence-grounded, deterministic-first AI resume auditing platform with non-hallucination guardrails."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "pydantic>=2.8.0",
+    "python-dotenv>=1.0.0",
+    "python-multipart>=0.0.9",
+    "numpy>=1.26.0",
+    "scikit-learn>=1.5.0",
+    "networkx>=3.2",
+    "sqlalchemy>=2.0.0",
+    "aiosqlite>=0.20.0",
+    "pymupdf>=1.24.0",
+    "python-docx>=1.1.0",
+    "google-genai>=1.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+nlp = [
+    "spacy>=3.7.0",
+    "sentence-transformers>=3.0.0",
+]
+rag = [
+    "faiss-cpu>=1.8.0",
+]
+ui = [
+    "streamlit>=1.38.0",
+    "requests>=2.31.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+    "matplotlib>=3.9.0",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 110
+exclude = [".venv", "frontend", "results", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = false
+exclude = ["frontend/", "results/", "data/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q"

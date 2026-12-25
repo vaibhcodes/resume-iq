@@ -23,6 +23,18 @@ Generated deterministically by `evaluation/datasets/build_dataset.py` using `eva
 - **Held-out split (`synthetic_resumes_held_out.json`):** **90** examples (9 per category) frozen for final reporting.
 - **10 Categories:** `missing_numerical_achievements`, `unsupported_percentages`, `existing_numerical_achievements`, `missing_technical_skills`, `ambiguous_responsibilities`, `team_projects_unclear_ownership`, `different_job_descriptions`, `incomplete_education`, `repeated_experience_statements`, `valid_and_invalid_rewrites`.
 
+## Phase 10 Update — Versioned Dataset `v2.0.0` & Human Labeling Protocol
+
+- Original `v1` datasets (`30 dev` / `90 held_out`) and historical results are preserved untouched.
+- A fresh `v2.0.0` dataset (`150` examples, `30` unique families, `seed=42`) is stored under `evaluation/datasets/v2/` with strict family-level split isolation: `dev` (`45`), `val` (`45`), and `test_fresh` (`60`). See [dataset_card.md](file:///d:/resume-iq/docs/dataset_card.md).
+- Reproduce & verify integrity with:
+  ```powershell
+  python evaluation/datasets/build_dataset_v2.py
+  python evaluation/validate_dataset.py
+  ```
+- **Human Labeling Instructions (`evaluation/human_evaluation_template.csv`):**
+  Rate each output blindly (hide configuration name during grading) on `1–5` scales for `factual_correctness`, `relevance`, `usefulness`, `evidence_support`, and `clarity`, plus `unsupported_claim_severity` (`0=none`, `1=minor`, `2=moderate`, `3=severe fabricated claim/metric/tool`). Never populate ratings with LLM-generated scores.
+
 ## Evaluation Metrics & Uncertainty
 
 Implemented in `evaluation/metrics.py`:

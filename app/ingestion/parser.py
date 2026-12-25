@@ -4,28 +4,61 @@ from typing import List, Tuple, Dict, Any, Optional
 import fitz  # PyMuPDF
 from docx import Document
 
+from app.core.exceptions import DocumentProcessingError
+from app.ingestion.normalizer import (
+    ExtractionStatus,
+    deduplicate_lines,
+    normalize_text,
+)
+
 
 class DocumentParser:
     """
-    Robust ATS-aware document parser for PDF and DOCX formats.
+    Robust ATS-aware document parser for PDF, DOCX, and TXT formats.
     Inspects bounding-box coordinates for multi-column detection and reading-order sort.
-    Extracts text trapped in tables, headers, and footers.
+    Extracts text trapped in tables, headers, footers, and hyperlinks.
+    Raises structured DocumentProcessingError on empty, corrupted, password-protected,
+    oversized, unsupported, or image-only scanned documents.
     """
+
+    MAX_FILE_SIZE_BYTES: int = 10 * 1024 * 1024  # 10 MB
+    SUPPORTED_EXTENSIONS = (".pdf", ".docx", ".txt", ".md")
 
     @classmethod
     def parse_pdf(cls, file_bytes: bytes) -> Tuple[str, List[str], Dict[str, Any]]:
         """
         Parses PDF bytes, inspecting bounding-box coordinates (x0, y0, x1, y1).
-        Detects multi-column layouts, tables/images, and sorts blocks in true reading order.
+        Detects encrypted/corrupted/scanned PDFs, multi-column layouts, tables/images,
+        and hyperlinks, sorting blocks in human reading order.
         """
-        doc = fitz.open(stream=file_bytes, filetype="pdf")
+        try:
+            doc = fitz.open(stream=file_bytes, filetype="pdf")
+        except Exception as exc:
+            raise DocumentProcessingError(
+                f"Corrupted or unreadable PDF document: {exc}",
+                status_code=400,
+                error_code=ExtractionStatus.CORRUPTED.value,
+            ) from exc
+
+        if getattr(doc, "is_encrypted", False):
+            doc.close()
+            raise DocumentProcessingError(
+                "Password-protected PDF documents cannot be parsed automatically.",
+                status_code=422,
+                error_code=ExtractionStatus.PASSWORD_PROTECTED.value,
+            )
+
         layout_warnings: List[str] = []
         ordered_pages_text: List[str] = []
+        hyperlinks: List[str] = []
         metadata: Dict[str, Any] = {
+            "extraction_status": ExtractionStatus.OK.value,
             "page_count": len(doc),
             "is_multi_column": False,
             "has_images": False,
             "has_tables_or_drawings": False,
+            "hyperlinks": hyperlinks,
+            "duplicate_lines_removed": 0,
         }
 
         if len(doc) > 3:
@@ -127,22 +160,64 @@ class DocumentParser:
                 "Complex vector tables or graphical dividers detected. Simple text formatting is recommended for ATS."
             )
 
-        full_extracted_text = "\n\n".join(ordered_pages_text)
-        return full_extracted_text, layout_warnings, metadata
+        # Extract hyperlink URIs when supported
+        for page in doc:
+            try:
+                for link in page.get_links():
+                    uri = link.get("uri")
+                    if uri and uri not in hyperlinks:
+                        hyperlinks.append(uri)
+            except Exception:
+                pass
+        doc.close()
+
+        raw_joined = "\n\n".join(ordered_pages_text)
+        normalized = normalize_text(raw_joined)
+        deduped, removed = deduplicate_lines(normalized)
+        metadata["duplicate_lines_removed"] = removed
+
+        if len(deduped.strip()) < 20:
+            if total_images > 0:
+                metadata["extraction_status"] = ExtractionStatus.IMAGE_ONLY_SCANNED.value
+                raise DocumentProcessingError(
+                    "PDF appears to be image-only/scanned with insufficient extractable text. OCR is not enabled in this pipeline.",
+                    status_code=422,
+                    error_code=ExtractionStatus.IMAGE_ONLY_SCANNED.value,
+                )
+            metadata["extraction_status"] = ExtractionStatus.EMPTY.value
+            raise DocumentProcessingError(
+                "PDF document contains no extractable text.",
+                status_code=400,
+                error_code=ExtractionStatus.EMPTY.value,
+            )
+
+        return deduped, layout_warnings, metadata
 
     @classmethod
     def parse_docx(cls, file_bytes: bytes) -> Tuple[str, List[str], Dict[str, Any]]:
         """
         Parses DOCX document, extracting text from standard paragraphs, tables,
-        and header/footer zones where contact details or metadata may be trapped.
+        hyperlinks, and header/footer zones where contact details or metadata may be trapped.
         """
-        doc = Document(io.BytesIO(file_bytes))
+        try:
+            doc = Document(io.BytesIO(file_bytes))
+        except Exception as exc:
+            raise DocumentProcessingError(
+                f"Corrupted or unreadable DOCX document: {exc}",
+                status_code=400,
+                error_code=ExtractionStatus.CORRUPTED.value,
+            ) from exc
+
         layout_warnings: List[str] = []
+        hyperlinks: List[str] = []
         metadata: Dict[str, Any] = {
+            "extraction_status": ExtractionStatus.OK.value,
             "paragraph_count": len(doc.paragraphs),
             "table_count": len(doc.tables),
             "has_trapped_header_text": False,
             "has_trapped_table_text": False,
+            "hyperlinks": hyperlinks,
+            "duplicate_lines_removed": 0,
         }
 
         extracted_parts: List[str] = []
@@ -193,24 +268,74 @@ class DocumentParser:
                     if unique_cells:
                         extracted_parts.append(" | ".join(unique_cells))
 
-        full_extracted_text = "\n".join(extracted_parts)
-        return full_extracted_text, layout_warnings, metadata
+        # Extract DOCX hyperlink relationships when present
+        try:
+            for rel in doc.part.rels.values():
+                if "hyperlink" in str(rel.reltype).lower() and rel.target_ref:
+                    if rel.target_ref not in hyperlinks:
+                        hyperlinks.append(str(rel.target_ref))
+        except Exception:
+            pass
+
+        normalized = normalize_text("\n".join(extracted_parts))
+        deduped, removed = deduplicate_lines(normalized)
+        metadata["duplicate_lines_removed"] = removed
+
+        if not deduped.strip():
+            raise DocumentProcessingError(
+                "DOCX document contains no extractable text.",
+                status_code=400,
+                error_code=ExtractionStatus.EMPTY.value,
+            )
+
+        return deduped, layout_warnings, metadata
 
     @classmethod
     def parse_document(
-        cls, 
-        file_bytes: bytes, 
+        cls,
+        file_bytes: bytes,
         filename: Optional[str] = None
     ) -> Tuple[str, List[str], Dict[str, Any]]:
         """
         Unified ingestion entrypoint routing to appropriate parser by file extension or content.
+        Validates file size, emptiness, and supported formats before parsing.
         """
+        if not file_bytes:
+            raise DocumentProcessingError(
+                "Uploaded document is empty.",
+                status_code=400,
+                error_code=ExtractionStatus.EMPTY.value,
+            )
+        if len(file_bytes) > cls.MAX_FILE_SIZE_BYTES:
+            raise DocumentProcessingError(
+                f"File exceeds maximum allowed size of {cls.MAX_FILE_SIZE_BYTES // (1024 * 1024)} MB.",
+                status_code=413,
+                error_code=ExtractionStatus.FILE_TOO_LARGE.value,
+            )
+
         fname = (filename or "").lower()
         if fname.endswith(".pdf") or file_bytes[:4] == b"%PDF":
             return cls.parse_pdf(file_bytes)
         elif fname.endswith(".docx") or file_bytes[:2] == b"PK":
             return cls.parse_docx(file_bytes)
-        else:
-            # Fallback for plain text
+        elif fname.endswith((".txt", ".md")) or not ("." in fname):
             text = file_bytes.decode("utf-8", errors="ignore")
-            return text, [], {"format": "plain_text"}
+            normalized = normalize_text(text)
+            deduped, removed = deduplicate_lines(normalized)
+            if not deduped.strip():
+                raise DocumentProcessingError(
+                    "Text document contains no readable content.",
+                    status_code=400,
+                    error_code=ExtractionStatus.EMPTY.value,
+                )
+            return deduped, [], {
+                "extraction_status": ExtractionStatus.OK.value,
+                "format": "plain_text",
+                "duplicate_lines_removed": removed,
+            }
+        else:
+            raise DocumentProcessingError(
+                f"Unsupported document format for '{filename}'. Supported formats: PDF, DOCX, TXT, MD.",
+                status_code=415,
+                error_code=ExtractionStatus.UNSUPPORTED_FORMAT.value,
+            )

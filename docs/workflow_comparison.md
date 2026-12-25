@@ -30,6 +30,18 @@ Environment note: `GEMINI_API_KEY` is unset, so `evaluate_resume_bullets` ran in
 | **Model request count** | `0` | `0` |
 | **Token usage / Cost** | `0` / `$0.00` | `0` / `$0.00` |
 
+## Phase 09 — 12-Stage Bounded State Machine (NOT Autonomous Multi-Agent AI)
+
+Added [state_machine.py](file:///d:/resume-iq/app/workflow/state_machine.py) implementing explicit processing stages (`1_resume_ingestion` → `12_final_report_generation`) with typed `StageTrace` logs (zero sensitive document content), `max_model_calls`, `max_corrective_retries`, `max_context_chars`, and deterministic fallback.
+
+Measured 3-strategy comparison using a fabricating mock reviewer (`"Saved $90,000 and 75% latency [check]."` on `"Built Python API service."`):
+
+| Strategy | Duration (ms) | Corrective Retries | Model Calls | Review Required | Unsupported Claims Remaining | Behavior |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`single_pass`** | `2.84` | `0` | `0` | `False` | `0` *(unchecked)* | **Unsafe:** skips validation/verification stages. |
+| **`with_validation`** | `3.29` | `0` | `0` | **`True`** | `1` *(flagged)* | Safe: wraps fabricated values as `[VERIFY]` and requires human review. |
+| **`with_corrective_retry`** | `2.23` | `1` | `1` | `False` | **`0`** | Safe + clean: bounded retry resolves the flagged rewrite within budget. |
+
 ## Practical Advantages & Disadvantages
 
 ### Where the Bounded Orchestrator Performs Better

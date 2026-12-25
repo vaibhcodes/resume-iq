@@ -53,8 +53,16 @@ class PIIScrubber:
     )
 
     PHONE_PATTERN = re.compile(
+        r'(?:\+\d{1,3}[-.\s]?(?:\d{2,5}[-.\s]?){2,4}\d{2,5}\b)|'
         r'(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b'
     )
+
+    _NON_NAME_HEADERS = {
+        "SUMMARY", "EXPERIENCE", "WORK EXPERIENCE", "EDUCATION", "SKILLS",
+        "PROJECTS", "CERTIFICATIONS", "ACHIEVEMENTS", "CONTACT", "PROFILE",
+        "OBJECTIVE", "RESUME", "CURRICULUM VITAE",
+    }
+    _HEADER_NAME_PATTERN = re.compile(r'^[A-Z][a-z]+(?: [A-Z]\.?)?(?: [A-Z][a-z]+){1,2}$')
 
     LINKEDIN_PATTERN = re.compile(
         r'(?:https?://)?(?:www\.)?linkedin\.com/in/[A-Za-z0-9_-]+/?',
@@ -94,6 +102,7 @@ class PIIScrubber:
             "urls": [],
             "addresses": [],
             "locations": [],
+            "names": [],
         }
 
         # 1. Evaluate Contact Completeness before masking
@@ -140,21 +149,37 @@ class PIIScrubber:
             return "[ADDRESS_REDACTED]"
         scrubbed = cls.ADDRESS_REGEX.sub(address_sub, scrubbed)
 
-        # 8. spaCy NER Pass for GPE / LOC (City, State, Country) in header/contact zone
+        # 7b. Header candidate name heuristic (partial masking — not guaranteed full anonymization)
+        scrub_lines = scrubbed.splitlines()
+        for idx, line in enumerate(scrub_lines[:2]):
+            cand = line.strip()
+            if (
+                cand
+                and cand.upper() not in cls._NON_NAME_HEADERS
+                and cls._HEADER_NAME_PATTERN.match(cand)
+            ):
+                audit["names"].append(cand)
+                scrub_lines[idx] = "[NAME_REDACTED]"
+                break
+        scrubbed = "\n".join(scrub_lines)
+
+        # 8. spaCy NER Pass for GPE / LOC / PERSON in header/contact zone
         if nlp is not None:
-            # We run NER on the first 500 characters where contact location resides
+            # We run NER on the first 600 characters where contact location/name resides
             header_window = scrubbed[:600]
             try:
                 doc = nlp(header_window)
-                loc_tokens = [ent.text for ent in doc.ents if ent.label_ in ("GPE", "LOC")]
-                if loc_tokens:
-                    has_location = True
-                    for loc in loc_tokens:
-                        if len(loc) > 2 and loc not in audit["locations"]:
-                            audit["locations"].append(loc)
-                            # Redact exact occurrences in the header
-                            header_window = re.sub(rf'\b{re.escape(loc)}\b', '[LOCATION_REDACTED]', header_window)
-                    scrubbed = header_window + scrubbed[600:]
+                for ent in doc.ents:
+                    if ent.label_ in ("GPE", "LOC") and len(ent.text) > 2:
+                        has_location = True
+                        if ent.text not in audit["locations"]:
+                            audit["locations"].append(ent.text)
+                            header_window = re.sub(rf'\b{re.escape(ent.text)}\b', '[LOCATION_REDACTED]', header_window)
+                    elif ent.label_ == "PERSON" and len(ent.text) > 2:
+                        if ent.text not in audit["names"]:
+                            audit["names"].append(ent.text)
+                            header_window = re.sub(rf'\b{re.escape(ent.text)}\b', '[NAME_REDACTED]', header_window)
+                scrubbed = header_window + scrubbed[600:]
             except Exception:
                 pass
 

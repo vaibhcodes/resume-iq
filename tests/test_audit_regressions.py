@@ -159,7 +159,7 @@ def test_partial_batch_failure_sets_explicit_fallback_metadata():
 
         def fake_generate(model, contents, config):
             call_count["n"] += 1
-            if call_count["n"] == 2:
+            if "ID: b_4" in contents:
                 raise RuntimeError("429 Quota exceeded")
             ids = [
                 line.split("|")[0].replace("ID:", "").strip()

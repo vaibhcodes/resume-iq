@@ -38,8 +38,10 @@ decisions = v1_data["bullet_decisions"]
 print(f"\n--- VERSION 1 AUDIT RESULTS ---")
 print(f"Version ID: {v1_id}")
 print(f"Composite IQ Score: {v1['composite_score']} / 100")
-print(f"Deterministic Score (70%): {audit['deterministic_score']}")
-print(f"LLM Rubric Score (30%): {audit['llm_rubric_score']}")
+det_pct = int(round(audit.get("deterministic_weight", 0.75) * 100))
+llm_pct = int(round(audit.get("llm_weight", 0.25) * 100))
+print(f"Deterministic Score ({det_pct}%): {audit['deterministic_score']}")
+print(f"LLM Rubric Score ({llm_pct}%): {audit['llm_rubric_score']}")
 
 print("\n6-Pillar Score Breakdown:")
 for p in audit["sub_scores"]:

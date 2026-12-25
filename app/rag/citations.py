@@ -1,14 +1,22 @@
 """
 Source citation formatting and validation for evidence-grounded recommendations.
 """
+from enum import Enum
 import re
-from typing import Dict, List, Set
+from typing import Dict, List, Optional, Set
 
 from pydantic import BaseModel
 
 from app.rag.retrieval import RetrievedEvidence
 
 _CITATION_ID_RE = re.compile(r'\[EV_[A-Za-z0-9_]+\]')
+
+
+class VerificationStatus(str, Enum):
+    SUPPORTED = "SUPPORTED"
+    MISSING_EVIDENCE = "MISSING_EVIDENCE"
+    CANDIDATE_CONFIRMATION_REQUIRED = "CANDIDATE_CONFIRMATION_REQUIRED"
+    UNSUPPORTED_CLAIM = "UNSUPPORTED_CLAIM"
 
 
 class Citation(BaseModel):
@@ -42,11 +50,23 @@ def extract_citation_ids(text: str) -> List[str]:
     return [m.strip("[]") for m in _CITATION_ID_RE.findall(text or "")]
 
 
-def validate_citations(text: str, retrieved: List[RetrievedEvidence]) -> Dict[str, object]:
+def validate_citations(
+    text: str,
+    retrieved: List[RetrievedEvidence],
+    expected_version: Optional[str] = None,
+) -> Dict[str, object]:
     """
-    Verifies every cited evidence ID in `text` exists inside the retrieved evidence set.
+    Verifies every cited evidence ID in `text` exists inside the retrieved evidence set
+    and (when `expected_version` is given) belongs to the current resume version.
     """
-    allowed_ids: Set[str] = {r.chunk.evidence_id for r in retrieved}
+    if expected_version is not None:
+        allowed_ids: Set[str] = {
+            r.chunk.evidence_id for r in retrieved
+            if r.chunk.document_version == expected_version
+        }
+    else:
+        allowed_ids = {r.chunk.evidence_id for r in retrieved}
+
     cited_ids = extract_citation_ids(text)
     valid_ids = [cid for cid in cited_ids if cid in allowed_ids]
     invalid_ids = [cid for cid in cited_ids if cid not in allowed_ids]

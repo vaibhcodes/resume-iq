@@ -75,3 +75,57 @@ def test_graph_assisted_retriever_marks_graph_used_and_injects_context():
     assert "d_r18" in res.retrieved_doc_ids
     assert "GRAPH EVIDENCE CHAINS:" in res.formatted_context
     assert "ResNet-18" in res.formatted_context
+
+
+def test_build_graph_from_chunks_preserves_provenance_without_invented_edges():
+    from app.graph.builder import build_graph_from_chunks
+
+    chunker = EvidenceChunker()
+    doc = SourceDocument(
+        doc_id="d_auto",
+        user_id="u_auto",
+        source_name="auto_report.md",
+        doc_type=DocumentType.PROJECT_DESCRIPTION,
+        pages={1: "CACHING\nOptimized Postgres queries with Redis, reducing latency by 42%."},
+        permission_confirmed=True,
+    )
+    chunks = chunker.chunk_document(doc)
+    kg = build_graph_from_chunks(chunks, user_id="u_auto")
+
+    assert kg.graph.number_of_nodes() >= 5
+    skill_nodes = [
+        d["label"] for _, d in kg.graph.nodes(data=True)
+        if d.get("node_type") == NodeType.TECHNICAL_SKILL.value
+    ]
+    assert "postgresql" in skill_nodes
+    assert "redis" in skill_nodes
+    assert "kubernetes" not in skill_nodes  # Never invent unmentioned skills!
+
+    for _, _, edata in kg.graph.edges(data=True):
+        assert edata.get("user_id") == "u_auto"
+        assert edata.get("source_name") == "auto_report.md"
+        assert edata.get("evidence_id")
+
+
+def test_gated_backfill_blocks_low_score_distractors():
+    kg = ResumeKnowledgeGraph()
+    embedder = EmbeddingProvider()
+    store = LocalVectorStore(dimension=embedder.dimension)
+    chunker = EvidenceChunker()
+    doc = SourceDocument(
+        doc_id="d_blog",
+        user_id="u1",
+        source_name="blog.md",
+        doc_type=DocumentType.PROJECT_DESCRIPTION,
+        pages={1: "Static HTML blog deployed for hobby recipes."},
+        permission_confirmed=True,
+    )
+    chunks = chunker.chunk_document(doc)
+    store.add_chunks("u1", chunks, embedder.embed_texts([c.text for c in chunks]))
+
+    vec_ret = EvidenceRetriever(store, embedder)
+    g_ret = GraphAssistedRetriever(vec_ret, kg, max_hops=3, min_backfill_score=0.50)
+    res = g_ret.retrieve("u1", "quantum cryptography compiler", top_k=3)
+    assert res.graph_used is False
+    assert res.retrieved_doc_ids == []
+    assert res.false_association_candidates_blocked >= 1

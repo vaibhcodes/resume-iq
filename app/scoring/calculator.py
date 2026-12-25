@@ -13,12 +13,17 @@ from app.auditor.llm_reviewer import XYZChecklist
 
 class AuditScoreReport(BaseModel):
     """
-    Complete output of the 6-Pillar Scoring Calculator.
+    Complete output of the canonical 6-Pillar Scoring Calculator.
+    Satisfies exact aggregation:
+      overall_score ≈ deterministic_ratio * deterministic_score + (1 - deterministic_ratio) * llm_component_score
     """
     overall_score: float = Field(..., ge=0.0, le=100.0)
     profile_mode: str
     pillars: List[SubScoreItem] = Field(default_factory=list)
-    deterministic_ratio: float = 0.70
+    deterministic_ratio: float = 0.75
+    deterministic_score: float = Field(default=0.0, ge=0.0, le=100.0)
+    llm_component_score: float = Field(default=0.0, ge=0.0, le=100.0)
+    llm_available: bool = Field(default=False)
 
     @property
     def total_score(self) -> float:
@@ -109,11 +114,17 @@ class ScoringCalculator:
                 p1_earned -= 2.0
                 p1_deductions.append(f"-2.0 pts: Layout warning detected ({w}).")
 
-        # Standard Section Headers (Education, Experience, Skills)
+        # Standard Section Headers (Education, Experience OR Projects, Skills)
         present_sections = set(parsed_resume.sections.keys())
-        if ResumeSectionType.EXPERIENCE not in present_sections:
+        has_work_or_projects = (
+            ResumeSectionType.EXPERIENCE in present_sections
+            or (ResumeSectionType.PROJECTS in present_sections and len(parsed_resume.bullets) > 0)
+        )
+        if not has_work_or_projects:
             p1_earned -= 3.0
-            p1_deductions.append("-3.0 pts: Missing standard 'Experience' section header.")
+            p1_deductions.append("-3.0 pts: Missing standard 'Experience' or substantive 'Projects' section.")
+        elif ResumeSectionType.EXPERIENCE not in present_sections:
+            p1_deductions.append("Note: No 'Experience' section; evaluated fairly using academic/technical 'Projects'.")
         if ResumeSectionType.EDUCATION not in present_sections:
             p1_earned -= 1.5
             p1_deductions.append("-1.5 pts: Missing standard 'Education' section header.")
@@ -328,11 +339,16 @@ class ScoringCalculator:
             p6_earned -= 2.0
             p6_deductions.append(f"-2.0 pts: Total resume word count ({total_words} words) exceeds recommended single/double page density.")
 
-        # Bullet density check
-        total_exp_bullets = len(parsed_resume.bullets)
+        # Bullet density check (deduplicated so repeated bullets never inflate count)
+        unique_bullets = {
+            (b.normalized_text or b.raw_text).strip().lower()
+            for b in parsed_resume.bullets
+            if (b.raw_text or "").strip()
+        }
+        total_exp_bullets = len(unique_bullets)
         if total_exp_bullets < 4:
             p6_earned -= 3.0
-            p6_deductions.append(f"-3.0 pts: Only {total_exp_bullets} experience bullet(s) found (recommended is 4-12 bullets).")
+            p6_deductions.append(f"-3.0 pts: Only {total_exp_bullets} unique experience/project bullet(s) found (recommended is 4-12 bullets).")
 
         # Section diversity: candidate should have at least 3 distinct sections
         if len(present_sections) < 3:
@@ -348,16 +364,26 @@ class ScoringCalculator:
         ))
 
         # =========================================================================
-        # TOTAL OVERALL SCORE & TRUE DETERMINISTIC RATIO
-        # Pillar 2 (25 pts GENERAL / 20 pts JD_MATCH) uses LLM XYZ checklists.
+        # TOTAL OVERALL SCORE & EXACT MATHEMATICAL AGGREGATION
+        # Pillar 2 (25 pts GENERAL / 20 pts JD_MATCH) uses XYZ checklists.
         # Remaining 5 pillars are deterministic (75 pts GENERAL / 80 pts JD_MATCH).
         # =========================================================================
+        det_max = sum(p.max_points for p in pillars if "Pillar 2" not in p.category_name)
+        det_earned = sum(p.earned_points for p in pillars if "Pillar 2" not in p.category_name)
+        llm_max = p2_max
+        llm_earned = p2_earned
+
         overall_score = round(sum(p.earned_points for p in pillars), 1)
-        deterministic_ratio = round((100.0 - p2_max) / 100.0, 2)
+        deterministic_ratio = round(det_max / 100.0, 2)
+        deterministic_score = round((det_earned / det_max) * 100.0, 1) if det_max > 0 else 0.0
+        llm_component_score = round((llm_earned / llm_max) * 100.0, 1) if llm_max > 0 else 0.0
 
         return AuditScoreReport(
             overall_score=min(100.0, max(0.0, overall_score)),
             profile_mode=effective_mode,
             pillars=pillars,
-            deterministic_ratio=deterministic_ratio
+            deterministic_ratio=deterministic_ratio,
+            deterministic_score=deterministic_score,
+            llm_component_score=llm_component_score,
+            llm_available=bool(xyz_checklists),
         )

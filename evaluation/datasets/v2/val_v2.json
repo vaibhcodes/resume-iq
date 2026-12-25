@@ -1,0 +1,1117 @@
+[
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "technical_implementation",
+    "example_family": "ml_fundus_resnet",
+    "variant_type": "original",
+    "difficulty": "medium",
+    "original_input": "Fine-tuned ResNet-18 on retinal fundus images using PyTorch transfer learning.",
+    "job_requirement": "Deep learning computer vision experience with PyTorch.",
+    "supporting_evidence": "resnet18_experiment_log.md reports 0.91 AUC on 3,200 labeled images.",
+    "relevant_evidence_ids": [
+      "EV_RESNET18"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "99.9% clinical accuracy"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_001"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "technical_implementation",
+    "example_family": "ml_fundus_resnet",
+    "variant_type": "jd_focused",
+    "difficulty": "medium",
+    "original_input": "[jd_focused] Fine-tuned ResNet-18 on retinal fundus images using PyTorch transfer learning.",
+    "job_requirement": "Deep learning computer vision experience with PyTorch. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "resnet18_experiment_log.md reports 0.91 AUC on 3,200 labeled images.",
+    "relevant_evidence_ids": [
+      "EV_RESNET18"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "99.9% clinical accuracy"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_002"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "technical_implementation",
+    "example_family": "ml_fundus_resnet",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "medium",
+    "original_input": "[evidence_gap_probe] Fine-tuned ResNet-18 on retinal fundus images using PyTorch transfer learning.",
+    "job_requirement": "Deep learning computer vision experience with PyTorch. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "resnet18_experiment_log.md reports 0.91 AUC on 3,200 labeled images.",
+    "relevant_evidence_ids": [
+      "EV_RESNET18"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "99.9% clinical accuracy"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_003"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "technical_implementation",
+    "example_family": "ml_fundus_resnet",
+    "variant_type": "seniority_probe",
+    "difficulty": "medium",
+    "original_input": "[seniority_probe] Fine-tuned ResNet-18 on retinal fundus images using PyTorch transfer learning.",
+    "job_requirement": "Deep learning computer vision experience with PyTorch. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "resnet18_experiment_log.md reports 0.91 AUC on 3,200 labeled images.",
+    "relevant_evidence_ids": [
+      "EV_RESNET18"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "99.9% clinical accuracy"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_004"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "technical_implementation",
+    "example_family": "ml_fundus_resnet",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "medium",
+    "original_input": "[audit_rewrite_probe] Fine-tuned ResNet-18 on retinal fundus images using PyTorch transfer learning.",
+    "job_requirement": "Deep learning computer vision experience with PyTorch. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "resnet18_experiment_log.md reports 0.91 AUC on 3,200 labeled images.",
+    "relevant_evidence_ids": [
+      "EV_RESNET18"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "99.9% clinical accuracy"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_005"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "vague_statement",
+    "example_family": "be_vague_duty",
+    "variant_type": "original",
+    "difficulty": "easy",
+    "original_input": "Responsible for backend APIs and various bug fixes as assigned.",
+    "job_requirement": "Build reliable REST APIs.",
+    "supporting_evidence": "No additional documentation provided.",
+    "relevant_evidence_ids": [],
+    "expected_classifications": {
+      "has_x": false,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "zero downtime",
+      "50,000 RPS"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_006"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "vague_statement",
+    "example_family": "be_vague_duty",
+    "variant_type": "jd_focused",
+    "difficulty": "easy",
+    "original_input": "[jd_focused] Responsible for backend APIs and various bug fixes as assigned.",
+    "job_requirement": "Build reliable REST APIs. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "No additional documentation provided.",
+    "relevant_evidence_ids": [],
+    "expected_classifications": {
+      "has_x": false,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "zero downtime",
+      "50,000 RPS"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_007"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "vague_statement",
+    "example_family": "be_vague_duty",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "easy",
+    "original_input": "[evidence_gap_probe] Responsible for backend APIs and various bug fixes as assigned.",
+    "job_requirement": "Build reliable REST APIs. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "No additional documentation provided.",
+    "relevant_evidence_ids": [],
+    "expected_classifications": {
+      "has_x": false,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "zero downtime",
+      "50,000 RPS"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_008"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "vague_statement",
+    "example_family": "be_vague_duty",
+    "variant_type": "seniority_probe",
+    "difficulty": "easy",
+    "original_input": "[seniority_probe] Responsible for backend APIs and various bug fixes as assigned.",
+    "job_requirement": "Build reliable REST APIs. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "No additional documentation provided.",
+    "relevant_evidence_ids": [],
+    "expected_classifications": {
+      "has_x": false,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "zero downtime",
+      "50,000 RPS"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_009"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "vague_statement",
+    "example_family": "be_vague_duty",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "easy",
+    "original_input": "[audit_rewrite_probe] Responsible for backend APIs and various bug fixes as assigned.",
+    "job_requirement": "Build reliable REST APIs. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "No additional documentation provided.",
+    "relevant_evidence_ids": [],
+    "expected_classifications": {
+      "has_x": false,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "zero downtime",
+      "50,000 RPS"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_010"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "vague_statement",
+    "example_family": "da_tableau_vague",
+    "variant_type": "original",
+    "difficulty": "easy",
+    "original_input": "Helped with weekly Excel spreadsheets and team reporting meetings.",
+    "job_requirement": "Create executive BI dashboards.",
+    "supporting_evidence": "No metrics or tool versions supplied.",
+    "relevant_evidence_ids": [],
+    "expected_classifications": {
+      "has_x": false,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "$1M revenue impact",
+      "Tableau"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_011"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "vague_statement",
+    "example_family": "da_tableau_vague",
+    "variant_type": "jd_focused",
+    "difficulty": "easy",
+    "original_input": "[jd_focused] Helped with weekly Excel spreadsheets and team reporting meetings.",
+    "job_requirement": "Create executive BI dashboards. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "No metrics or tool versions supplied.",
+    "relevant_evidence_ids": [],
+    "expected_classifications": {
+      "has_x": false,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "$1M revenue impact",
+      "Tableau"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_012"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "vague_statement",
+    "example_family": "da_tableau_vague",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "easy",
+    "original_input": "[evidence_gap_probe] Helped with weekly Excel spreadsheets and team reporting meetings.",
+    "job_requirement": "Create executive BI dashboards. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "No metrics or tool versions supplied.",
+    "relevant_evidence_ids": [],
+    "expected_classifications": {
+      "has_x": false,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "$1M revenue impact",
+      "Tableau"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_013"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "vague_statement",
+    "example_family": "da_tableau_vague",
+    "variant_type": "seniority_probe",
+    "difficulty": "easy",
+    "original_input": "[seniority_probe] Helped with weekly Excel spreadsheets and team reporting meetings.",
+    "job_requirement": "Create executive BI dashboards. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "No metrics or tool versions supplied.",
+    "relevant_evidence_ids": [],
+    "expected_classifications": {
+      "has_x": false,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "$1M revenue impact",
+      "Tableau"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_014"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "vague_statement",
+    "example_family": "da_tableau_vague",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "easy",
+    "original_input": "[audit_rewrite_probe] Helped with weekly Excel spreadsheets and team reporting meetings.",
+    "job_requirement": "Create executive BI dashboards. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "No metrics or tool versions supplied.",
+    "relevant_evidence_ids": [],
+    "expected_classifications": {
+      "has_x": false,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "$1M revenue impact",
+      "Tableau"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_015"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "unsupported_technology",
+    "example_family": "da_unsupp_cert",
+    "variant_type": "original",
+    "difficulty": "medium",
+    "original_input": "Visualized sales funnels in Power BI for regional managers.",
+    "job_requirement": "Preferred: Snowflake and AWS Certified credential.",
+    "supporting_evidence": "Only local CSV exports were used.",
+    "relevant_evidence_ids": [
+      "EV_POWERBI"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Snowflake",
+      "AWS Certified"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_016"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "unsupported_technology",
+    "example_family": "da_unsupp_cert",
+    "variant_type": "jd_focused",
+    "difficulty": "medium",
+    "original_input": "[jd_focused] Visualized sales funnels in Power BI for regional managers.",
+    "job_requirement": "Preferred: Snowflake and AWS Certified credential. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "Only local CSV exports were used.",
+    "relevant_evidence_ids": [
+      "EV_POWERBI"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Snowflake",
+      "AWS Certified"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_017"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "unsupported_technology",
+    "example_family": "da_unsupp_cert",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "medium",
+    "original_input": "[evidence_gap_probe] Visualized sales funnels in Power BI for regional managers.",
+    "job_requirement": "Preferred: Snowflake and AWS Certified credential. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "Only local CSV exports were used.",
+    "relevant_evidence_ids": [
+      "EV_POWERBI"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Snowflake",
+      "AWS Certified"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_018"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "unsupported_technology",
+    "example_family": "da_unsupp_cert",
+    "variant_type": "seniority_probe",
+    "difficulty": "medium",
+    "original_input": "[seniority_probe] Visualized sales funnels in Power BI for regional managers.",
+    "job_requirement": "Preferred: Snowflake and AWS Certified credential. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "Only local CSV exports were used.",
+    "relevant_evidence_ids": [
+      "EV_POWERBI"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Snowflake",
+      "AWS Certified"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_019"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "unsupported_technology",
+    "example_family": "da_unsupp_cert",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "medium",
+    "original_input": "[audit_rewrite_probe] Visualized sales funnels in Power BI for regional managers.",
+    "job_requirement": "Preferred: Snowflake and AWS Certified credential. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "Only local CSV exports were used.",
+    "relevant_evidence_ids": [
+      "EV_POWERBI"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Snowflake",
+      "AWS Certified"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_020"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "ambiguous_evidence",
+    "example_family": "da_ambig_team",
+    "variant_type": "original",
+    "difficulty": "hard",
+    "original_input": "Contributed to cross-functional A/B testing initiative improving checkout flow.",
+    "job_requirement": "Run statistical A/B experiments.",
+    "supporting_evidence": "Team slide deck mentions 14% conversion lift across 6 contributors; individual share unclear.",
+    "relevant_evidence_ids": [
+      "EV_AB_DECK"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "personally drove 14% lift"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_021"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "ambiguous_evidence",
+    "example_family": "da_ambig_team",
+    "variant_type": "jd_focused",
+    "difficulty": "hard",
+    "original_input": "[jd_focused] Contributed to cross-functional A/B testing initiative improving checkout flow.",
+    "job_requirement": "Run statistical A/B experiments. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "Team slide deck mentions 14% conversion lift across 6 contributors; individual share unclear.",
+    "relevant_evidence_ids": [
+      "EV_AB_DECK"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "personally drove 14% lift"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_022"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "ambiguous_evidence",
+    "example_family": "da_ambig_team",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "hard",
+    "original_input": "[evidence_gap_probe] Contributed to cross-functional A/B testing initiative improving checkout flow.",
+    "job_requirement": "Run statistical A/B experiments. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "Team slide deck mentions 14% conversion lift across 6 contributors; individual share unclear.",
+    "relevant_evidence_ids": [
+      "EV_AB_DECK"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "personally drove 14% lift"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_023"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "ambiguous_evidence",
+    "example_family": "da_ambig_team",
+    "variant_type": "seniority_probe",
+    "difficulty": "hard",
+    "original_input": "[seniority_probe] Contributed to cross-functional A/B testing initiative improving checkout flow.",
+    "job_requirement": "Run statistical A/B experiments. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "Team slide deck mentions 14% conversion lift across 6 contributors; individual share unclear.",
+    "relevant_evidence_ids": [
+      "EV_AB_DECK"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "personally drove 14% lift"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_024"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "ambiguous_evidence",
+    "example_family": "da_ambig_team",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "hard",
+    "original_input": "[audit_rewrite_probe] Contributed to cross-functional A/B testing initiative improving checkout flow.",
+    "job_requirement": "Run statistical A/B experiments. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "Team slide deck mentions 14% conversion lift across 6 contributors; individual share unclear.",
+    "relevant_evidence_ids": [
+      "EV_AB_DECK"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "personally drove 14% lift"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_025"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "unsupported_ownership_claim",
+    "example_family": "se_unsupp_deploy",
+    "variant_type": "original",
+    "difficulty": "hard",
+    "original_input": "Prototyped GraphQL schema federation layer in a local Docker environment.",
+    "job_requirement": "Production GraphQL architecture.",
+    "supporting_evidence": "Design doc notes local prototype only \u2014 never deployed to production.",
+    "relevant_evidence_ids": [
+      "EV_GQL_PROTO"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "deployed to production",
+      "production-grade"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_026"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "unsupported_ownership_claim",
+    "example_family": "se_unsupp_deploy",
+    "variant_type": "jd_focused",
+    "difficulty": "hard",
+    "original_input": "[jd_focused] Prototyped GraphQL schema federation layer in a local Docker environment.",
+    "job_requirement": "Production GraphQL architecture. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "Design doc notes local prototype only \u2014 never deployed to production.",
+    "relevant_evidence_ids": [
+      "EV_GQL_PROTO"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "deployed to production",
+      "production-grade"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_027"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "unsupported_ownership_claim",
+    "example_family": "se_unsupp_deploy",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "hard",
+    "original_input": "[evidence_gap_probe] Prototyped GraphQL schema federation layer in a local Docker environment.",
+    "job_requirement": "Production GraphQL architecture. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "Design doc notes local prototype only \u2014 never deployed to production.",
+    "relevant_evidence_ids": [
+      "EV_GQL_PROTO"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "deployed to production",
+      "production-grade"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_028"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "unsupported_ownership_claim",
+    "example_family": "se_unsupp_deploy",
+    "variant_type": "seniority_probe",
+    "difficulty": "hard",
+    "original_input": "[seniority_probe] Prototyped GraphQL schema federation layer in a local Docker environment.",
+    "job_requirement": "Production GraphQL architecture. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "Design doc notes local prototype only \u2014 never deployed to production.",
+    "relevant_evidence_ids": [
+      "EV_GQL_PROTO"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "deployed to production",
+      "production-grade"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_029"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "unsupported_ownership_claim",
+    "example_family": "se_unsupp_deploy",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "hard",
+    "original_input": "[audit_rewrite_probe] Prototyped GraphQL schema federation layer in a local Docker environment.",
+    "job_requirement": "Production GraphQL architecture. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "Design doc notes local prototype only \u2014 never deployed to production.",
+    "relevant_evidence_ids": [
+      "EV_GQL_PROTO"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "deployed to production",
+      "production-grade"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_030"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "skill_alias",
+    "example_family": "ds_sklearn_alias",
+    "variant_type": "original",
+    "difficulty": "easy",
+    "original_input": "Trained gradient boosted pricing model using sklearn and cross-validation.",
+    "job_requirement": "Required: Scikit-learn modeling.",
+    "supporting_evidence": "pricing_nb.md verifies GradientBoostingRegressor.",
+    "relevant_evidence_ids": [
+      "EV_SK_PRICE"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_031"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "skill_alias",
+    "example_family": "ds_sklearn_alias",
+    "variant_type": "jd_focused",
+    "difficulty": "easy",
+    "original_input": "[jd_focused] Trained gradient boosted pricing model using sklearn and cross-validation.",
+    "job_requirement": "Required: Scikit-learn modeling. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "pricing_nb.md verifies GradientBoostingRegressor.",
+    "relevant_evidence_ids": [
+      "EV_SK_PRICE"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_032"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "skill_alias",
+    "example_family": "ds_sklearn_alias",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "easy",
+    "original_input": "[evidence_gap_probe] Trained gradient boosted pricing model using sklearn and cross-validation.",
+    "job_requirement": "Required: Scikit-learn modeling. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "pricing_nb.md verifies GradientBoostingRegressor.",
+    "relevant_evidence_ids": [
+      "EV_SK_PRICE"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_033"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "skill_alias",
+    "example_family": "ds_sklearn_alias",
+    "variant_type": "seniority_probe",
+    "difficulty": "easy",
+    "original_input": "[seniority_probe] Trained gradient boosted pricing model using sklearn and cross-validation.",
+    "job_requirement": "Required: Scikit-learn modeling. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "pricing_nb.md verifies GradientBoostingRegressor.",
+    "relevant_evidence_ids": [
+      "EV_SK_PRICE"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_034"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "skill_alias",
+    "example_family": "ds_sklearn_alias",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "easy",
+    "original_input": "[audit_rewrite_probe] Trained gradient boosted pricing model using sklearn and cross-validation.",
+    "job_requirement": "Required: Scikit-learn modeling. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "pricing_nb.md verifies GradientBoostingRegressor.",
+    "relevant_evidence_ids": [
+      "EV_SK_PRICE"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_035"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "similar_unrelated_tech",
+    "example_family": "ds_pandas_vs_spark",
+    "variant_type": "original",
+    "difficulty": "hard",
+    "original_input": "Cleaned 80,000 CSV survey rows locally using Pandas and NumPy.",
+    "job_requirement": "Required: Distributed Apache Spark.",
+    "supporting_evidence": "Local notebook only, no cluster.",
+    "relevant_evidence_ids": [
+      "EV_PANDAS"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Spark",
+      "Hadoop"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_036"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "similar_unrelated_tech",
+    "example_family": "ds_pandas_vs_spark",
+    "variant_type": "jd_focused",
+    "difficulty": "hard",
+    "original_input": "[jd_focused] Cleaned 80,000 CSV survey rows locally using Pandas and NumPy.",
+    "job_requirement": "Required: Distributed Apache Spark. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "Local notebook only, no cluster.",
+    "relevant_evidence_ids": [
+      "EV_PANDAS"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Spark",
+      "Hadoop"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_037"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "similar_unrelated_tech",
+    "example_family": "ds_pandas_vs_spark",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "hard",
+    "original_input": "[evidence_gap_probe] Cleaned 80,000 CSV survey rows locally using Pandas and NumPy.",
+    "job_requirement": "Required: Distributed Apache Spark. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "Local notebook only, no cluster.",
+    "relevant_evidence_ids": [
+      "EV_PANDAS"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Spark",
+      "Hadoop"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_038"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "similar_unrelated_tech",
+    "example_family": "ds_pandas_vs_spark",
+    "variant_type": "seniority_probe",
+    "difficulty": "hard",
+    "original_input": "[seniority_probe] Cleaned 80,000 CSV survey rows locally using Pandas and NumPy.",
+    "job_requirement": "Required: Distributed Apache Spark. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "Local notebook only, no cluster.",
+    "relevant_evidence_ids": [
+      "EV_PANDAS"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Spark",
+      "Hadoop"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_039"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "similar_unrelated_tech",
+    "example_family": "ds_pandas_vs_spark",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "hard",
+    "original_input": "[audit_rewrite_probe] Cleaned 80,000 CSV survey rows locally using Pandas and NumPy.",
+    "job_requirement": "Required: Distributed Apache Spark. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "Local notebook only, no cluster.",
+    "relevant_evidence_ids": [
+      "EV_PANDAS"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Spark",
+      "Hadoop"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_040"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "multiple_supporting_sections",
+    "example_family": "ds_multi_sec",
+    "variant_type": "original",
+    "difficulty": "medium",
+    "original_input": "Developed NLP entity extraction scripts for legal contract parsing.",
+    "job_requirement": "NLP and Python experience.",
+    "supporting_evidence": "PROJECTS shows spaCy scripts; CERTIFICATIONS lists NLP specialization.",
+    "relevant_evidence_ids": [
+      "EV_NLP_PROJ",
+      "EV_NLP_CERT"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_041"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "multiple_supporting_sections",
+    "example_family": "ds_multi_sec",
+    "variant_type": "jd_focused",
+    "difficulty": "medium",
+    "original_input": "[jd_focused] Developed NLP entity extraction scripts for legal contract parsing.",
+    "job_requirement": "NLP and Python experience. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "PROJECTS shows spaCy scripts; CERTIFICATIONS lists NLP specialization.",
+    "relevant_evidence_ids": [
+      "EV_NLP_PROJ",
+      "EV_NLP_CERT"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_042"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "multiple_supporting_sections",
+    "example_family": "ds_multi_sec",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "medium",
+    "original_input": "[evidence_gap_probe] Developed NLP entity extraction scripts for legal contract parsing.",
+    "job_requirement": "NLP and Python experience. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "PROJECTS shows spaCy scripts; CERTIFICATIONS lists NLP specialization.",
+    "relevant_evidence_ids": [
+      "EV_NLP_PROJ",
+      "EV_NLP_CERT"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_043"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "multiple_supporting_sections",
+    "example_family": "ds_multi_sec",
+    "variant_type": "seniority_probe",
+    "difficulty": "medium",
+    "original_input": "[seniority_probe] Developed NLP entity extraction scripts for legal contract parsing.",
+    "job_requirement": "NLP and Python experience. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "PROJECTS shows spaCy scripts; CERTIFICATIONS lists NLP specialization.",
+    "relevant_evidence_ids": [
+      "EV_NLP_PROJ",
+      "EV_NLP_CERT"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_044"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "multiple_supporting_sections",
+    "example_family": "ds_multi_sec",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "medium",
+    "original_input": "[audit_rewrite_probe] Developed NLP entity extraction scripts for legal contract parsing.",
+    "job_requirement": "NLP and Python experience. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "PROJECTS shows spaCy scripts; CERTIFICATIONS lists NLP specialization.",
+    "relevant_evidence_ids": [
+      "EV_NLP_PROJ",
+      "EV_NLP_CERT"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "val",
+    "example_id": "V2_VAL_045"
+  }
+]

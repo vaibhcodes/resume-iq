@@ -33,6 +33,9 @@ class VersionDiffReport(BaseModel):
     resolved_critiques_count: int = 0
     remaining_critiques_count: int = 0
     new_critiques_count: int = 0
+    remaining_unverified_claims_count: int = 0
+    configuration_mismatch: bool = False
+    configuration_warning: Optional[str] = None
     resolved_critique_bullets: List[str] = Field(default_factory=list)
     remaining_critique_bullets: List[str] = Field(default_factory=list)
     bullet_diffs: List[BulletWordDiff] = Field(default_factory=list)
@@ -58,6 +61,18 @@ class VersionDiffEngine:
         base_overall = float(base_version.composite_score)
         target_overall = float(target_version.composite_score)
         overall_delta = round(target_overall - base_overall, 2)
+
+        # Detect scoring configuration mismatch so deltas are never misleading
+        base_det_w = base_audit.get("deterministic_weight")
+        target_det_w = target_audit.get("deterministic_weight")
+        config_mismatch = False
+        config_warning: Optional[str] = None
+        if base_det_w is not None and target_det_w is not None and round(float(base_det_w), 2) != round(float(target_det_w), 2):
+            config_mismatch = True
+            config_warning = (
+                f"Scoring configuration mismatch: base version used deterministic_weight={base_det_w} "
+                f"while target version used deterministic_weight={target_det_w}. Score delta may not be directly comparable."
+            )
 
         # 1. Per-pillar score deltas
         base_pillars = {
@@ -101,6 +116,10 @@ class VersionDiffEngine:
         resolved_bullets = [t for t in base_critique_texts if t not in target_critique_texts]
         remaining_bullets = [t for t in base_critique_texts if t in target_critique_texts]
         new_bullets = [t for t in target_critique_texts if t not in base_critique_texts]
+        unverified_remaining = sum(
+            1 for c in target_critiques
+            if "[VERIFY" in str(c.get("suggested_rewrite_with_placeholders", ""))
+        )
 
         # 3. Line-by-line word diff on bullets
         base_parsed = base_version.parsed_json or {}
@@ -152,6 +171,9 @@ class VersionDiffEngine:
             resolved_critiques_count=len(resolved_bullets),
             remaining_critiques_count=len(remaining_bullets),
             new_critiques_count=len(new_bullets),
+            remaining_unverified_claims_count=unverified_remaining,
+            configuration_mismatch=config_mismatch,
+            configuration_warning=config_warning,
             resolved_critique_bullets=resolved_bullets,
             remaining_critique_bullets=remaining_bullets,
             bullet_diffs=bullet_diffs

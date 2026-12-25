@@ -10,7 +10,9 @@ from typing import Dict, List, Optional
 
 from pydantic import BaseModel, Field
 
+from app.ingestion.normalizer import extract_canonical_skills, normalize_text
 from app.ingestion.pii_scrubber import PIIScrubber
+from app.schemas.resume import ParsedResume
 
 
 class DocumentType(str, Enum):
@@ -50,6 +52,11 @@ class EvidenceChunk(BaseModel):
     text: str = Field(..., min_length=1, description="Locally PII-redacted normalized text")
     pii_redacted_count: int = 0
     token_count: int = 0
+    document_version: str = Field(default="v1", description="Source document/resume version identifier")
+    bullet_id: Optional[str] = Field(default=None, description="Originating BulletItem id when chunk comes from a resume bullet")
+    original_text: Optional[str] = Field(default=None, description="Pre-normalization PII-redacted text")
+    normalized_text: Optional[str] = Field(default=None, description="Normalized canonical text")
+    associated_skills: List[str] = Field(default_factory=list, description="Canonical skills detected in this chunk")
 
 
 _HEADER_RE = re.compile(r'^(?:#{1,4}\s*)?([A-Z][A-Za-z0-9 &/\-]{2,48}):?\s*$')
@@ -130,6 +137,10 @@ class EvidenceChunker:
                         text=chunk_text,
                         pii_redacted_count=pii_count,
                         token_count=len(chunk_text.split()),
+                        document_version="v1",
+                        original_text=chunk_text,
+                        normalized_text=normalize_text(chunk_text, collapse_lines=True),
+                        associated_skills=extract_canonical_skills(chunk_text),
                     )
                 )
                 if self.overlap_words > 0:
@@ -168,3 +179,49 @@ class EvidenceChunker:
             buffer_words = 0
 
         return chunks
+
+
+def build_resume_evidence_chunks(
+    parsed_resume: ParsedResume,
+    user_id: str = "ephemeral_user",
+    source_name: Optional[str] = None,
+) -> List[EvidenceChunk]:
+    """
+    Converts structured bullets from a PII-scrubbed ParsedResume into lightweight
+    in-memory EvidenceChunk objects preserving version_id, bullet_id, section,
+    original_text, normalized_text, and associated canonical skills.
+    """
+    chunks: List[EvidenceChunk] = []
+    seen_texts = set()
+    doc_name = source_name or parsed_resume.filename or "uploaded_resume"
+
+    for idx, b in enumerate(parsed_resume.bullets, start=1):
+        norm = b.normalized_text or normalize_text(b.raw_text, collapse_lines=True)
+        dedup_key = norm.lower()
+        if not dedup_key or dedup_key in seen_texts:
+            continue
+        seen_texts.add(dedup_key)
+        digest = hashlib.sha1(
+            f"{user_id}:{parsed_resume.version_id}:{b.id}:{norm[:80]}".encode("utf-8")
+        ).hexdigest()[:8]
+        skills = list(b.extracted_skills) if b.extracted_skills else extract_canonical_skills(norm)
+        chunks.append(
+            EvidenceChunk(
+                evidence_id=f"EV_{parsed_resume.version_id}_{b.id}_{digest}",
+                user_id=user_id,
+                doc_id=parsed_resume.version_id,
+                source_name=doc_name,
+                doc_type=DocumentType.RESUME,
+                page_number=1,
+                section=b.section.value,
+                text=b.raw_text,
+                pii_redacted_count=0,
+                token_count=len(norm.split()),
+                document_version=parsed_resume.version_id,
+                bullet_id=b.id,
+                original_text=b.raw_text,
+                normalized_text=norm,
+                associated_skills=skills,
+            )
+        )
+    return chunks

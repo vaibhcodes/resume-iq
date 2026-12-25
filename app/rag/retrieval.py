@@ -12,6 +12,7 @@ from typing import Dict, List, Tuple
 
 from pydantic import BaseModel, Field
 
+from app.ingestion.normalizer import extract_canonical_skills
 from app.rag.chunking import EvidenceChunk
 from app.rag.embeddings import EmbeddingProvider
 from app.rag.vector_store import LocalVectorStore
@@ -25,9 +26,11 @@ _TOKEN_RE = re.compile(r'[A-Za-z0-9+#._%-]+')
 
 
 class RetrievalMode(str, Enum):
+    EXACT_ALIAS = "exact_alias"
     KEYWORD = "keyword"
     DENSE = "dense"
     HYBRID = "hybrid"
+    RRF = "rrf"
 
 
 class RetrievedEvidence(BaseModel):
@@ -35,6 +38,7 @@ class RetrievedEvidence(BaseModel):
     score: float
     rank: int = Field(..., ge=1)
     retrieval_mode: RetrievalMode
+    exact_alias_score: float = 0.0
     keyword_score: float = 0.0
     dense_score: float = 0.0
 
@@ -86,17 +90,41 @@ class EvidenceRetriever:
         self.embedder = embedder
         self.hybrid_alpha = max(0.0, min(1.0, hybrid_alpha))
 
+    def _exact_alias_scores(self, query: str, chunks: List[EvidenceChunk]) -> Dict[str, float]:
+        q_skills = set(extract_canonical_skills(query))
+        if not q_skills:
+            return {c.evidence_id: 0.0 for c in chunks}
+        scores: Dict[str, float] = {}
+        for c in chunks:
+            c_skills = set(c.associated_skills) if c.associated_skills else set(extract_canonical_skills(c.text))
+            overlap = len(q_skills & c_skills)
+            scores[c.evidence_id] = round(overlap / len(q_skills), 4) if overlap > 0 else 0.0
+        return scores
+
+    @staticmethod
+    def _reciprocal_rank_fusion(
+        rankings: List[List[str]],
+        k: int = 60,
+    ) -> Dict[str, float]:
+        fused: Dict[str, float] = {}
+        for ranking in rankings:
+            for rank_idx, cid in enumerate(ranking, start=1):
+                fused[cid] = fused.get(cid, 0.0) + (1.0 / (k + rank_idx))
+        return fused
+
     def retrieve(
         self,
         user_id: str,
         query: str,
         top_k: int = 3,
         mode: RetrievalMode = RetrievalMode.HYBRID,
+        max_context_words: Optional[int] = None,
     ) -> List[RetrievedEvidence]:
         chunks = self.vector_store.get_user_chunks(user_id)
         if not chunks or not query.strip() or top_k <= 0:
             return []
 
+        exact_raw = self._exact_alias_scores(query, chunks)
         kw_raw = _bm25_scores(query, chunks)
         # Scale BM25 scores against query-length expectation rather than forcing
         # the top accidental match to 1.0 (which defeats abstention on out-of-scope queries).
@@ -105,34 +133,62 @@ class EvidenceRetriever:
         kw_norm = {cid: min(1.0, val / kw_scale) for cid, val in kw_raw.items()}
 
         dense_raw: Dict[str, float] = {c.evidence_id: 0.0 for c in chunks}
-        if mode in (RetrievalMode.DENSE, RetrievalMode.HYBRID):
+        if mode in (RetrievalMode.DENSE, RetrievalMode.HYBRID, RetrievalMode.RRF):
             q_vec = self.embedder.embed_query(query)
             dense_hits = self.vector_store.search(user_id, q_vec, top_k=len(chunks))
             for chunk, score in dense_hits:
                 dense_raw[chunk.evidence_id] = max(0.0, float(score))
 
-        scored: List[Tuple[EvidenceChunk, float, float, float]] = []
+        rrf_scores: Dict[str, float] = {}
+        if mode == RetrievalMode.RRF:
+            exact_rank = [c.evidence_id for c in sorted(chunks, key=lambda x: -exact_raw.get(x.evidence_id, 0.0)) if exact_raw.get(c.evidence_id, 0.0) > 0]
+            kw_rank = [c.evidence_id for c in sorted(chunks, key=lambda x: -kw_norm.get(x.evidence_id, 0.0)) if kw_norm.get(c.evidence_id, 0.0) > 0]
+            dense_rank = [c.evidence_id for c in sorted(chunks, key=lambda x: -dense_raw.get(x.evidence_id, 0.0))]
+            rrf_scores = self._reciprocal_rank_fusion([exact_rank, kw_rank, dense_rank])
+
+        scored: List[Tuple[EvidenceChunk, float, float, float, float]] = []
         for c in chunks:
+            es = exact_raw.get(c.evidence_id, 0.0)
             ks = kw_norm.get(c.evidence_id, 0.0)
             ds = dense_raw.get(c.evidence_id, 0.0)
-            if mode == RetrievalMode.KEYWORD:
+            if mode == RetrievalMode.EXACT_ALIAS:
+                final = es
+            elif mode == RetrievalMode.KEYWORD:
                 final = ks
             elif mode == RetrievalMode.DENSE:
                 final = ds
+            elif mode == RetrievalMode.RRF:
+                final = rrf_scores.get(c.evidence_id, 0.0)
             else:
                 final = self.hybrid_alpha * ds + (1.0 - self.hybrid_alpha) * ks
-            scored.append((c, final, ks, ds))
+            scored.append((c, final, es, ks, ds))
 
         scored.sort(key=lambda item: (-item[1], item[0].evidence_id))
-        top = scored[:top_k]
-        return [
-            RetrievedEvidence(
-                chunk=chunk,
-                score=round(final, 4),
-                rank=idx,
-                retrieval_mode=mode,
-                keyword_score=round(ks, 4),
-                dense_score=round(ds, 4),
+
+        # Deduplicate identical text chunks & enforce optional context word budget
+        selected: List[RetrievedEvidence] = []
+        seen_texts = set()
+        used_words = 0
+        for chunk, final, es, ks, ds in scored:
+            if len(selected) >= top_k:
+                break
+            norm_key = (chunk.normalized_text or chunk.text).strip().lower()
+            if norm_key in seen_texts:
+                continue
+            wcount = len(chunk.text.split())
+            if max_context_words is not None and used_words > 0 and (used_words + wcount) > max_context_words:
+                continue
+            seen_texts.add(norm_key)
+            used_words += wcount
+            selected.append(
+                RetrievedEvidence(
+                    chunk=chunk,
+                    score=round(final, 4),
+                    rank=len(selected) + 1,
+                    retrieval_mode=mode,
+                    exact_alias_score=round(es, 4),
+                    keyword_score=round(ks, 4),
+                    dense_score=round(ds, 4),
+                )
             )
-            for idx, (chunk, final, ks, ds) in enumerate(top, start=1)
-        ]
+        return selected

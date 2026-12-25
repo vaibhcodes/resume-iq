@@ -52,6 +52,22 @@ class BulletItem(BaseModel):
         ge=0,
         description="Total word count of the bullet text"
     )
+    normalized_text: Optional[str] = Field(
+        default=None,
+        description="Unicode- and whitespace-normalized version of raw_text"
+    )
+    extracted_skills: List[str] = Field(
+        default_factory=list,
+        description="Canonical technical skills detected inside this bullet"
+    )
+    numerical_info: List[str] = Field(
+        default_factory=list,
+        description="Metrics, percentages, currencies, durations, or counts extracted from this bullet"
+    )
+    extraction_warnings: List[str] = Field(
+        default_factory=list,
+        description="Any extraction or normalization warnings for this bullet"
+    )
 
     @property
     def bullet_id(self) -> str:
@@ -105,4 +121,12 @@ class ParsedResume(BaseModel):
     extracted_skills: List[str] = Field(
         default_factory=list,
         description="Normalized technical competencies and tools recognized in the resume"
+    )
+    education_entries: List[str] = Field(
+        default_factory=list,
+        description="Extracted education lines from the Education section"
+    )
+    certifications: List[str] = Field(
+        default_factory=list,
+        description="Extracted certification entries"
     )

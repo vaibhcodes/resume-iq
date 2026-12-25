@@ -36,6 +36,16 @@ flowchart LR
 2. **User-Level Document Isolation:** `LocalVectorStore` stores vectors and chunks strictly partitioned by `user_id` and raises `ValueError` on any cross-user ownership mismatch.
 3. **Local PII Redaction:** Every page is scrubbed locally via `PIIScrubber.scrub()` before chunking, embedding, indexing, or external LLM calls.
 
+## Live Application Execution Path (`app/main.py` — Phase 05)
+
+RAG is **directly connected to the live `/api/v1/audit/*` execution path** inside `run_comprehensive_audit()`:
+1. `PIIScrubber.scrub()` and `ResumeSegmenter.build_parsed_resume()` produce a redacted `ParsedResume` with a unique `version_id`.
+2. `build_resume_evidence_chunks(parsed_resume, user_id=...)` converts bullets into lightweight in-memory `EvidenceChunk` objects carrying `document_version`, `bullet_id`, `original_text`, `normalized_text`, and `associated_skills`.
+3. `EvidenceRetriever.retrieve(..., mode=RetrievalMode.HYBRID, top_k=2, max_context_words=200)` retrieves deduplicated, budget-bounded evidence per bullet (all 5 modes supported: `exact_alias`, `keyword`, `dense`, `hybrid`, and `rrf`).
+4. `LLMReviewer.evaluate_bullets_with_evidence(...)` receives `evidence_by_bullet_id` and returns checklists + explicit `ExecutionMetadata`.
+5. `validate_citations(..., expected_version=parsed_resume.version_id)` verifies every cited `[EV_...]` ID exists in the retrieved set and belongs to the current resume version, classifying each item as `SUPPORTED`, `MISSING_EVIDENCE`, `CANDIDATE_CONFIRMATION_REQUIRED`, or `UNSUPPORTED_CLAIM`.
+6. `ComprehensiveAuditResponse.evidence_grounding` returns structured evidence payloads ready for UI display.
+
 ## API & UI Integration
 
 - **LLM Reviewer:** `LLMReviewer.evaluate_bullets_with_evidence()` integrates retrieved evidence chunks, enforces abstention when evidence is missing, attaches `[EV_...]` citations, and sanitizes outputs via `AntiHallucinationGuard`.

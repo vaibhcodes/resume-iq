@@ -16,16 +16,29 @@ class ExecutionMode(str, Enum):
     """
     Explicit execution mode for LLM rubric evaluation.
     """
+    DETERMINISTIC = "DETERMINISTIC"
     LIVE_LLM = "LIVE_LLM"
+    HYBRID = "HYBRID"
+    FALLBACK = "FALLBACK"
+    FAILED = "FAILED"
     PARTIAL_FALLBACK = "PARTIAL_FALLBACK"
     OFFLINE_FALLBACK = "OFFLINE_FALLBACK"
     OFFLINE_NO_CLIENT = "OFFLINE_NO_CLIENT"
 
 
+class ClaimVerificationStatus(str, Enum):
+    """Structured claim-to-evidence verification status."""
+    SUPPORTED = "SUPPORTED"
+    REQUIRES_CONFIRMATION = "REQUIRES_CONFIRMATION"
+    UNSUPPORTED = "UNSUPPORTED"
+    INSUFFICIENT_EVIDENCE = "INSUFFICIENT_EVIDENCE"
+
+
 class ExecutionMetadata(BaseModel):
     """
     Explicit execution metadata replacing silent offline fallbacks.
-    Tracks provider, requested model, actual mode, fallback status, and batch coverage.
+    Tracks provider, requested model, actual mode, fallback status,
+    token usage, retries, error classification, injection signals, and batch coverage.
     """
     provider: str = Field(
         ...,
@@ -37,7 +50,7 @@ class ExecutionMetadata(BaseModel):
     )
     actual_execution_mode: ExecutionMode = Field(
         ...,
-        description="Actual mode executed: LIVE_LLM, PARTIAL_FALLBACK, OFFLINE_FALLBACK, or OFFLINE_NO_CLIENT"
+        description="Actual mode executed"
     )
     fallback_used: bool = Field(
         default=False,
@@ -47,6 +60,16 @@ class ExecutionMetadata(BaseModel):
         default=None,
         description="Human-readable reason why live LLM execution was skipped or fell back"
     )
+    error_category: Optional[str] = Field(
+        default=None,
+        description="Classified failure category: NO_CLIENT | TIMEOUT | RATE_LIMIT | CONNECTION | VALIDATION | API_ERROR"
+    )
+    retries_used: int = Field(default=0, ge=0)
+    timeout_seconds: Optional[float] = Field(default=None)
+    prompt_tokens: int = Field(default=0, ge=0)
+    completion_tokens: int = Field(default=0, ge=0)
+    total_tokens: int = Field(default=0, ge=0)
+    injection_signals_detected: int = Field(default=0, ge=0)
     batch_size: int = Field(
         default=10,
         ge=1,

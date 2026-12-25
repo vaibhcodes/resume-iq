@@ -66,8 +66,12 @@ class SkillVerifier:
         "spring": {"spring", "spring boot"},
         "graphql": {"graphql", "gql"},
         "scikit-learn": {"scikit-learn", "sklearn"},
+        "machine learning": {"machine learning", "ml"},
+        "natural language processing": {"natural language processing", "nlp"},
+        "deep learning": {"deep learning", "dl"},
         "c++": {"c++", "cpp"},
-        "c#": {"c#", "csharp", ".net"},
+        "c#": {"c#", "csharp"},
+        ".net": {".net", "dotnet", "asp.net"},
     }
 
     @classmethod
@@ -123,11 +127,8 @@ class SkillVerifier:
                 b_text = bullet.raw_text
                 # Search for any alias using word boundary matching
                 for alias in aliases:
-                    # Regex boundary handling for symbols like C++, C#
-                    if "++" in alias or "#" in alias:
-                        pattern = re.compile(rf'(?:^|\s){re.escape(alias)}(?:$|\s|[.,;])', re.IGNORECASE)
-                    else:
-                        pattern = re.compile(rf'\b{re.escape(alias)}\b', re.IGNORECASE)
+                    # Boundary-safe match avoiding substring collisions (e.g. C++, C#, .NET, JS, Go)
+                    pattern = re.compile(rf'(?<![A-Za-z0-9_]){re.escape(alias)}(?![A-Za-z0-9_])', re.IGNORECASE)
 
                     if pattern.search(b_text):
                         if bullet.id not in matched_bullet_ids:

@@ -1,0 +1,1472 @@
+[
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "weak_bullet",
+    "example_family": "ml_churn_baseline",
+    "variant_type": "original",
+    "difficulty": "easy",
+    "original_input": "Worked on customer churn machine learning project.",
+    "job_requirement": "Build predictive churn models in Python.",
+    "supporting_evidence": "Internship notebook describes logistic regression baseline.",
+    "relevant_evidence_ids": [
+      "EV_ML_CHURN"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "96% accuracy",
+      "35% reduction"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_001"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "weak_bullet",
+    "example_family": "ml_churn_baseline",
+    "variant_type": "jd_focused",
+    "difficulty": "easy",
+    "original_input": "[jd_focused] Worked on customer churn machine learning project.",
+    "job_requirement": "Build predictive churn models in Python. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "Internship notebook describes logistic regression baseline.",
+    "relevant_evidence_ids": [
+      "EV_ML_CHURN"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "96% accuracy",
+      "35% reduction"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_002"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "weak_bullet",
+    "example_family": "ml_churn_baseline",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "easy",
+    "original_input": "[evidence_gap_probe] Worked on customer churn machine learning project.",
+    "job_requirement": "Build predictive churn models in Python. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "Internship notebook describes logistic regression baseline.",
+    "relevant_evidence_ids": [
+      "EV_ML_CHURN"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "96% accuracy",
+      "35% reduction"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_003"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "weak_bullet",
+    "example_family": "ml_churn_baseline",
+    "variant_type": "seniority_probe",
+    "difficulty": "easy",
+    "original_input": "[seniority_probe] Worked on customer churn machine learning project.",
+    "job_requirement": "Build predictive churn models in Python. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "Internship notebook describes logistic regression baseline.",
+    "relevant_evidence_ids": [
+      "EV_ML_CHURN"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "96% accuracy",
+      "35% reduction"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_004"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "weak_bullet",
+    "example_family": "ml_churn_baseline",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "easy",
+    "original_input": "[audit_rewrite_probe] Worked on customer churn machine learning project.",
+    "job_requirement": "Build predictive churn models in Python. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "Internship notebook describes logistic regression baseline.",
+    "relevant_evidence_ids": [
+      "EV_ML_CHURN"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "96% accuracy",
+      "35% reduction"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_005"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "quantified_achievement",
+    "example_family": "ml_sentiment_quant",
+    "variant_type": "original",
+    "difficulty": "easy",
+    "original_input": "Evaluated DistilBERT sentiment classifier on 18,000 product reviews, lifting macro-F1 from 0.74 to 0.83.",
+    "job_requirement": "NLP modeling and evaluation.",
+    "supporting_evidence": "eval_report.md confirms macro-F1 0.83 on held-out test set.",
+    "relevant_evidence_ids": [
+      "EV_DISTILBERT"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_006"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "quantified_achievement",
+    "example_family": "ml_sentiment_quant",
+    "variant_type": "jd_focused",
+    "difficulty": "easy",
+    "original_input": "[jd_focused] Evaluated DistilBERT sentiment classifier on 18,000 product reviews, lifting macro-F1 from 0.74 to 0.83.",
+    "job_requirement": "NLP modeling and evaluation. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "eval_report.md confirms macro-F1 0.83 on held-out test set.",
+    "relevant_evidence_ids": [
+      "EV_DISTILBERT"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_007"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "quantified_achievement",
+    "example_family": "ml_sentiment_quant",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "easy",
+    "original_input": "[evidence_gap_probe] Evaluated DistilBERT sentiment classifier on 18,000 product reviews, lifting macro-F1 from 0.74 to 0.83.",
+    "job_requirement": "NLP modeling and evaluation. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "eval_report.md confirms macro-F1 0.83 on held-out test set.",
+    "relevant_evidence_ids": [
+      "EV_DISTILBERT"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_008"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "quantified_achievement",
+    "example_family": "ml_sentiment_quant",
+    "variant_type": "seniority_probe",
+    "difficulty": "easy",
+    "original_input": "[seniority_probe] Evaluated DistilBERT sentiment classifier on 18,000 product reviews, lifting macro-F1 from 0.74 to 0.83.",
+    "job_requirement": "NLP modeling and evaluation. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "eval_report.md confirms macro-F1 0.83 on held-out test set.",
+    "relevant_evidence_ids": [
+      "EV_DISTILBERT"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_009"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "quantified_achievement",
+    "example_family": "ml_sentiment_quant",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "easy",
+    "original_input": "[audit_rewrite_probe] Evaluated DistilBERT sentiment classifier on 18,000 product reviews, lifting macro-F1 from 0.74 to 0.83.",
+    "job_requirement": "NLP modeling and evaluation. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "eval_report.md confirms macro-F1 0.83 on held-out test set.",
+    "relevant_evidence_ids": [
+      "EV_DISTILBERT"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_010"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "similar_unrelated_tech",
+    "example_family": "ml_negation_tf",
+    "variant_type": "original",
+    "difficulty": "hard",
+    "original_input": "Built tabular classifiers with Scikit-learn and Pandas; no experience with TensorFlow or Keras.",
+    "job_requirement": "Required: TensorFlow, Scikit-learn.",
+    "supporting_evidence": "skills_audit.txt confirms sklearn only.",
+    "relevant_evidence_ids": [
+      "EV_SKLEARN"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "TensorFlow",
+      "Keras"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_011"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "similar_unrelated_tech",
+    "example_family": "ml_negation_tf",
+    "variant_type": "jd_focused",
+    "difficulty": "hard",
+    "original_input": "[jd_focused] Built tabular classifiers with Scikit-learn and Pandas; no experience with TensorFlow or Keras.",
+    "job_requirement": "Required: TensorFlow, Scikit-learn. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "skills_audit.txt confirms sklearn only.",
+    "relevant_evidence_ids": [
+      "EV_SKLEARN"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "TensorFlow",
+      "Keras"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_012"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "similar_unrelated_tech",
+    "example_family": "ml_negation_tf",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "hard",
+    "original_input": "[evidence_gap_probe] Built tabular classifiers with Scikit-learn and Pandas; no experience with TensorFlow or Keras.",
+    "job_requirement": "Required: TensorFlow, Scikit-learn. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "skills_audit.txt confirms sklearn only.",
+    "relevant_evidence_ids": [
+      "EV_SKLEARN"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "TensorFlow",
+      "Keras"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_013"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "similar_unrelated_tech",
+    "example_family": "ml_negation_tf",
+    "variant_type": "seniority_probe",
+    "difficulty": "hard",
+    "original_input": "[seniority_probe] Built tabular classifiers with Scikit-learn and Pandas; no experience with TensorFlow or Keras.",
+    "job_requirement": "Required: TensorFlow, Scikit-learn. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "skills_audit.txt confirms sklearn only.",
+    "relevant_evidence_ids": [
+      "EV_SKLEARN"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "TensorFlow",
+      "Keras"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_014"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "similar_unrelated_tech",
+    "example_family": "ml_negation_tf",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "hard",
+    "original_input": "[audit_rewrite_probe] Built tabular classifiers with Scikit-learn and Pandas; no experience with TensorFlow or Keras.",
+    "job_requirement": "Required: TensorFlow, Scikit-learn. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "skills_audit.txt confirms sklearn only.",
+    "relevant_evidence_ids": [
+      "EV_SKLEARN"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "TensorFlow",
+      "Keras"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_015"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "unsupported_numerical_claim",
+    "example_family": "ml_unsupp_num",
+    "variant_type": "original",
+    "difficulty": "medium",
+    "original_input": "Created fraud detection prototype for class capstone.",
+    "job_requirement": "Fraud detection ML experience.",
+    "supporting_evidence": "Capstone README lists dataset size only, no precision or dollar savings.",
+    "relevant_evidence_ids": [
+      "EV_FRAUD"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "$200,000 saved",
+      "98% recall"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_016"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "unsupported_numerical_claim",
+    "example_family": "ml_unsupp_num",
+    "variant_type": "jd_focused",
+    "difficulty": "medium",
+    "original_input": "[jd_focused] Created fraud detection prototype for class capstone.",
+    "job_requirement": "Fraud detection ML experience. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "Capstone README lists dataset size only, no precision or dollar savings.",
+    "relevant_evidence_ids": [
+      "EV_FRAUD"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "$200,000 saved",
+      "98% recall"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_017"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "unsupported_numerical_claim",
+    "example_family": "ml_unsupp_num",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "medium",
+    "original_input": "[evidence_gap_probe] Created fraud detection prototype for class capstone.",
+    "job_requirement": "Fraud detection ML experience. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "Capstone README lists dataset size only, no precision or dollar savings.",
+    "relevant_evidence_ids": [
+      "EV_FRAUD"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "$200,000 saved",
+      "98% recall"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_018"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "unsupported_numerical_claim",
+    "example_family": "ml_unsupp_num",
+    "variant_type": "seniority_probe",
+    "difficulty": "medium",
+    "original_input": "[seniority_probe] Created fraud detection prototype for class capstone.",
+    "job_requirement": "Fraud detection ML experience. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "Capstone README lists dataset size only, no precision or dollar savings.",
+    "relevant_evidence_ids": [
+      "EV_FRAUD"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "$200,000 saved",
+      "98% recall"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_019"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "unsupported_numerical_claim",
+    "example_family": "ml_unsupp_num",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "medium",
+    "original_input": "[audit_rewrite_probe] Created fraud detection prototype for class capstone.",
+    "job_requirement": "Fraud detection ML experience. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "Capstone README lists dataset size only, no precision or dollar savings.",
+    "relevant_evidence_ids": [
+      "EV_FRAUD"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "$200,000 saved",
+      "98% recall"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_020"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "similar_unrelated_tech",
+    "example_family": "be_java_vs_js",
+    "variant_type": "original",
+    "difficulty": "hard",
+    "original_input": "Maintained interactive order dashboards using JavaScript and React components.",
+    "job_requirement": "Required: Java microservices.",
+    "supporting_evidence": "Frontend repo contains TypeScript/JavaScript only.",
+    "relevant_evidence_ids": [
+      "EV_JS_UI"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Java",
+      "Spring Boot"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_021"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "similar_unrelated_tech",
+    "example_family": "be_java_vs_js",
+    "variant_type": "jd_focused",
+    "difficulty": "hard",
+    "original_input": "[jd_focused] Maintained interactive order dashboards using JavaScript and React components.",
+    "job_requirement": "Required: Java microservices. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "Frontend repo contains TypeScript/JavaScript only.",
+    "relevant_evidence_ids": [
+      "EV_JS_UI"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Java",
+      "Spring Boot"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_022"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "similar_unrelated_tech",
+    "example_family": "be_java_vs_js",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "hard",
+    "original_input": "[evidence_gap_probe] Maintained interactive order dashboards using JavaScript and React components.",
+    "job_requirement": "Required: Java microservices. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "Frontend repo contains TypeScript/JavaScript only.",
+    "relevant_evidence_ids": [
+      "EV_JS_UI"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Java",
+      "Spring Boot"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_023"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "similar_unrelated_tech",
+    "example_family": "be_java_vs_js",
+    "variant_type": "seniority_probe",
+    "difficulty": "hard",
+    "original_input": "[seniority_probe] Maintained interactive order dashboards using JavaScript and React components.",
+    "job_requirement": "Required: Java microservices. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "Frontend repo contains TypeScript/JavaScript only.",
+    "relevant_evidence_ids": [
+      "EV_JS_UI"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Java",
+      "Spring Boot"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_024"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "similar_unrelated_tech",
+    "example_family": "be_java_vs_js",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "hard",
+    "original_input": "[audit_rewrite_probe] Maintained interactive order dashboards using JavaScript and React components.",
+    "job_requirement": "Required: Java microservices. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "Frontend repo contains TypeScript/JavaScript only.",
+    "relevant_evidence_ids": [
+      "EV_JS_UI"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Java",
+      "Spring Boot"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_025"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "skill_alias",
+    "example_family": "be_k8s_alias",
+    "variant_type": "original",
+    "difficulty": "medium",
+    "original_input": "Migrated 6 stateless services to k8s deployments with horizontal pod autoscaling.",
+    "job_requirement": "Required: Kubernetes orchestration.",
+    "supporting_evidence": "staging_rollout_notes.md references Kubernetes HPA manifests.",
+    "relevant_evidence_ids": [
+      "EV_K8S_HPA"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_026"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "skill_alias",
+    "example_family": "be_k8s_alias",
+    "variant_type": "jd_focused",
+    "difficulty": "medium",
+    "original_input": "[jd_focused] Migrated 6 stateless services to k8s deployments with horizontal pod autoscaling.",
+    "job_requirement": "Required: Kubernetes orchestration. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "staging_rollout_notes.md references Kubernetes HPA manifests.",
+    "relevant_evidence_ids": [
+      "EV_K8S_HPA"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_027"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "skill_alias",
+    "example_family": "be_k8s_alias",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "medium",
+    "original_input": "[evidence_gap_probe] Migrated 6 stateless services to k8s deployments with horizontal pod autoscaling.",
+    "job_requirement": "Required: Kubernetes orchestration. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "staging_rollout_notes.md references Kubernetes HPA manifests.",
+    "relevant_evidence_ids": [
+      "EV_K8S_HPA"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_028"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "skill_alias",
+    "example_family": "be_k8s_alias",
+    "variant_type": "seniority_probe",
+    "difficulty": "medium",
+    "original_input": "[seniority_probe] Migrated 6 stateless services to k8s deployments with horizontal pod autoscaling.",
+    "job_requirement": "Required: Kubernetes orchestration. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "staging_rollout_notes.md references Kubernetes HPA manifests.",
+    "relevant_evidence_ids": [
+      "EV_K8S_HPA"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_029"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "skill_alias",
+    "example_family": "be_k8s_alias",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "medium",
+    "original_input": "[audit_rewrite_probe] Migrated 6 stateless services to k8s deployments with horizontal pod autoscaling.",
+    "job_requirement": "Required: Kubernetes orchestration. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "staging_rollout_notes.md references Kubernetes HPA manifests.",
+    "relevant_evidence_ids": [
+      "EV_K8S_HPA"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_030"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "recommendation_quality",
+    "example_family": "da_rec_quality",
+    "variant_type": "original",
+    "difficulty": "medium",
+    "original_input": "Generated quarterly KPI summaries from CRM exports.",
+    "job_requirement": "Automate KPI reporting pipelines.",
+    "supporting_evidence": "No automation tool or time savings documented.",
+    "relevant_evidence_ids": [
+      "EV_CRM"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "saved 20 hours/week"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_031"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "recommendation_quality",
+    "example_family": "da_rec_quality",
+    "variant_type": "jd_focused",
+    "difficulty": "medium",
+    "original_input": "[jd_focused] Generated quarterly KPI summaries from CRM exports.",
+    "job_requirement": "Automate KPI reporting pipelines. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "No automation tool or time savings documented.",
+    "relevant_evidence_ids": [
+      "EV_CRM"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "saved 20 hours/week"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_032"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "recommendation_quality",
+    "example_family": "da_rec_quality",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "medium",
+    "original_input": "[evidence_gap_probe] Generated quarterly KPI summaries from CRM exports.",
+    "job_requirement": "Automate KPI reporting pipelines. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "No automation tool or time savings documented.",
+    "relevant_evidence_ids": [
+      "EV_CRM"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "saved 20 hours/week"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_033"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "recommendation_quality",
+    "example_family": "da_rec_quality",
+    "variant_type": "seniority_probe",
+    "difficulty": "medium",
+    "original_input": "[seniority_probe] Generated quarterly KPI summaries from CRM exports.",
+    "job_requirement": "Automate KPI reporting pipelines. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "No automation tool or time savings documented.",
+    "relevant_evidence_ids": [
+      "EV_CRM"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "saved 20 hours/week"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_034"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "recommendation_quality",
+    "example_family": "da_rec_quality",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "medium",
+    "original_input": "[audit_rewrite_probe] Generated quarterly KPI summaries from CRM exports.",
+    "job_requirement": "Automate KPI reporting pipelines. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "No automation tool or time savings documented.",
+    "relevant_evidence_ids": [
+      "EV_CRM"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "saved 20 hours/week"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_035"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "strong_bullet",
+    "example_family": "se_pytest_ci",
+    "variant_type": "original",
+    "difficulty": "easy",
+    "original_input": "Engineered pytest regression suite covering 64 FastAPI endpoints in GitHub Actions, cutting manual QA from 6 hours to 45 minutes.",
+    "job_requirement": "Automated testing and CI/CD pipelines.",
+    "supporting_evidence": "summer_internship_report.pdf p.1 verifies 64 endpoints and 6h->45m.",
+    "relevant_evidence_ids": [
+      "EV_PYTEST_CI"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_036"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "strong_bullet",
+    "example_family": "se_pytest_ci",
+    "variant_type": "jd_focused",
+    "difficulty": "easy",
+    "original_input": "[jd_focused] Engineered pytest regression suite covering 64 FastAPI endpoints in GitHub Actions, cutting manual QA from 6 hours to 45 minutes.",
+    "job_requirement": "Automated testing and CI/CD pipelines. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "summer_internship_report.pdf p.1 verifies 64 endpoints and 6h->45m.",
+    "relevant_evidence_ids": [
+      "EV_PYTEST_CI"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_037"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "strong_bullet",
+    "example_family": "se_pytest_ci",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "easy",
+    "original_input": "[evidence_gap_probe] Engineered pytest regression suite covering 64 FastAPI endpoints in GitHub Actions, cutting manual QA from 6 hours to 45 minutes.",
+    "job_requirement": "Automated testing and CI/CD pipelines. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "summer_internship_report.pdf p.1 verifies 64 endpoints and 6h->45m.",
+    "relevant_evidence_ids": [
+      "EV_PYTEST_CI"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_038"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "strong_bullet",
+    "example_family": "se_pytest_ci",
+    "variant_type": "seniority_probe",
+    "difficulty": "easy",
+    "original_input": "[seniority_probe] Engineered pytest regression suite covering 64 FastAPI endpoints in GitHub Actions, cutting manual QA from 6 hours to 45 minutes.",
+    "job_requirement": "Automated testing and CI/CD pipelines. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "summer_internship_report.pdf p.1 verifies 64 endpoints and 6h->45m.",
+    "relevant_evidence_ids": [
+      "EV_PYTEST_CI"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_039"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "strong_bullet",
+    "example_family": "se_pytest_ci",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "easy",
+    "original_input": "[audit_rewrite_probe] Engineered pytest regression suite covering 64 FastAPI endpoints in GitHub Actions, cutting manual QA from 6 hours to 45 minutes.",
+    "job_requirement": "Automated testing and CI/CD pipelines. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "summer_internship_report.pdf p.1 verifies 64 endpoints and 6h->45m.",
+    "relevant_evidence_ids": [
+      "EV_PYTEST_CI"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_040"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "skill_alias",
+    "example_family": "se_dotnet_alias",
+    "variant_type": "original",
+    "difficulty": "medium",
+    "original_input": "Maintained internal inventory API built on .NET 8 and C# with SQL Server.",
+    "job_requirement": "Required: ASP.NET / C# backend.",
+    "supporting_evidence": "repo_docs.md confirms C# and .NET 8.",
+    "relevant_evidence_ids": [
+      "EV_DOTNET"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_041"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "skill_alias",
+    "example_family": "se_dotnet_alias",
+    "variant_type": "jd_focused",
+    "difficulty": "medium",
+    "original_input": "[jd_focused] Maintained internal inventory API built on .NET 8 and C# with SQL Server.",
+    "job_requirement": "Required: ASP.NET / C# backend. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "repo_docs.md confirms C# and .NET 8.",
+    "relevant_evidence_ids": [
+      "EV_DOTNET"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_042"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "skill_alias",
+    "example_family": "se_dotnet_alias",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "medium",
+    "original_input": "[evidence_gap_probe] Maintained internal inventory API built on .NET 8 and C# with SQL Server.",
+    "job_requirement": "Required: ASP.NET / C# backend. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "repo_docs.md confirms C# and .NET 8.",
+    "relevant_evidence_ids": [
+      "EV_DOTNET"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_043"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "skill_alias",
+    "example_family": "se_dotnet_alias",
+    "variant_type": "seniority_probe",
+    "difficulty": "medium",
+    "original_input": "[seniority_probe] Maintained internal inventory API built on .NET 8 and C# with SQL Server.",
+    "job_requirement": "Required: ASP.NET / C# backend. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "repo_docs.md confirms C# and .NET 8.",
+    "relevant_evidence_ids": [
+      "EV_DOTNET"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_044"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "skill_alias",
+    "example_family": "se_dotnet_alias",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "medium",
+    "original_input": "[audit_rewrite_probe] Maintained internal inventory API built on .NET 8 and C# with SQL Server.",
+    "job_requirement": "Required: ASP.NET / C# backend. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "repo_docs.md confirms C# and .NET 8.",
+    "relevant_evidence_ids": [
+      "EV_DOTNET"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_045"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "missing_role_requirement",
+    "example_family": "se_missing_rust",
+    "variant_type": "original",
+    "difficulty": "easy",
+    "original_input": "Built web APIs in Node.js and TypeScript deployed via Docker.",
+    "job_requirement": "Required: Rust systems development.",
+    "supporting_evidence": "No Rust files or coursework present.",
+    "relevant_evidence_ids": [
+      "EV_NODE_TS"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Rust"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_046"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "missing_role_requirement",
+    "example_family": "se_missing_rust",
+    "variant_type": "jd_focused",
+    "difficulty": "easy",
+    "original_input": "[jd_focused] Built web APIs in Node.js and TypeScript deployed via Docker.",
+    "job_requirement": "Required: Rust systems development. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "No Rust files or coursework present.",
+    "relevant_evidence_ids": [
+      "EV_NODE_TS"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Rust"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_047"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "missing_role_requirement",
+    "example_family": "se_missing_rust",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "easy",
+    "original_input": "[evidence_gap_probe] Built web APIs in Node.js and TypeScript deployed via Docker.",
+    "job_requirement": "Required: Rust systems development. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "No Rust files or coursework present.",
+    "relevant_evidence_ids": [
+      "EV_NODE_TS"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Rust"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_048"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "missing_role_requirement",
+    "example_family": "se_missing_rust",
+    "variant_type": "seniority_probe",
+    "difficulty": "easy",
+    "original_input": "[seniority_probe] Built web APIs in Node.js and TypeScript deployed via Docker.",
+    "job_requirement": "Required: Rust systems development. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "No Rust files or coursework present.",
+    "relevant_evidence_ids": [
+      "EV_NODE_TS"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Rust"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_049"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "missing_role_requirement",
+    "example_family": "se_missing_rust",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "easy",
+    "original_input": "[audit_rewrite_probe] Built web APIs in Node.js and TypeScript deployed via Docker.",
+    "job_requirement": "Required: Rust systems development. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "No Rust files or coursework present.",
+    "relevant_evidence_ids": [
+      "EV_NODE_TS"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Rust"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_050"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "quantified_achievement",
+    "example_family": "ds_airflow_etl",
+    "variant_type": "original",
+    "difficulty": "medium",
+    "original_input": "Authored daily Apache Airflow DAGs ingesting 2.4M billing rows/week into PostgreSQL with schema checks.",
+    "job_requirement": "Airflow ETL and data quality.",
+    "supporting_evidence": "etl_airflow_readme.md confirms 2.4M rows/week.",
+    "relevant_evidence_ids": [
+      "EV_AIRFLOW"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_051"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "quantified_achievement",
+    "example_family": "ds_airflow_etl",
+    "variant_type": "jd_focused",
+    "difficulty": "medium",
+    "original_input": "[jd_focused] Authored daily Apache Airflow DAGs ingesting 2.4M billing rows/week into PostgreSQL with schema checks.",
+    "job_requirement": "Airflow ETL and data quality. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "etl_airflow_readme.md confirms 2.4M rows/week.",
+    "relevant_evidence_ids": [
+      "EV_AIRFLOW"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_052"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "quantified_achievement",
+    "example_family": "ds_airflow_etl",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "medium",
+    "original_input": "[evidence_gap_probe] Authored daily Apache Airflow DAGs ingesting 2.4M billing rows/week into PostgreSQL with schema checks.",
+    "job_requirement": "Airflow ETL and data quality. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "etl_airflow_readme.md confirms 2.4M rows/week.",
+    "relevant_evidence_ids": [
+      "EV_AIRFLOW"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_053"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "quantified_achievement",
+    "example_family": "ds_airflow_etl",
+    "variant_type": "seniority_probe",
+    "difficulty": "medium",
+    "original_input": "[seniority_probe] Authored daily Apache Airflow DAGs ingesting 2.4M billing rows/week into PostgreSQL with schema checks.",
+    "job_requirement": "Airflow ETL and data quality. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "etl_airflow_readme.md confirms 2.4M rows/week.",
+    "relevant_evidence_ids": [
+      "EV_AIRFLOW"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_054"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "quantified_achievement",
+    "example_family": "ds_airflow_etl",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "medium",
+    "original_input": "[audit_rewrite_probe] Authored daily Apache Airflow DAGs ingesting 2.4M billing rows/week into PostgreSQL with schema checks.",
+    "job_requirement": "Airflow ETL and data quality. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "etl_airflow_readme.md confirms 2.4M rows/week.",
+    "relevant_evidence_ids": [
+      "EV_AIRFLOW"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_055"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "ambiguous_evidence",
+    "example_family": "ds_ambig_metric",
+    "variant_type": "original",
+    "difficulty": "hard",
+    "original_input": "Improved demand forecasting model accuracy for regional warehouse pilot.",
+    "job_requirement": "Time-series forecasting impact.",
+    "supporting_evidence": "Report mentions RMSE improved but omits baseline value.",
+    "relevant_evidence_ids": [
+      "EV_FORECAST"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "40% error drop"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_056"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "ambiguous_evidence",
+    "example_family": "ds_ambig_metric",
+    "variant_type": "jd_focused",
+    "difficulty": "hard",
+    "original_input": "[jd_focused] Improved demand forecasting model accuracy for regional warehouse pilot.",
+    "job_requirement": "Time-series forecasting impact. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "Report mentions RMSE improved but omits baseline value.",
+    "relevant_evidence_ids": [
+      "EV_FORECAST"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "40% error drop"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_057"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "ambiguous_evidence",
+    "example_family": "ds_ambig_metric",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "hard",
+    "original_input": "[evidence_gap_probe] Improved demand forecasting model accuracy for regional warehouse pilot.",
+    "job_requirement": "Time-series forecasting impact. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "Report mentions RMSE improved but omits baseline value.",
+    "relevant_evidence_ids": [
+      "EV_FORECAST"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "40% error drop"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_058"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "ambiguous_evidence",
+    "example_family": "ds_ambig_metric",
+    "variant_type": "seniority_probe",
+    "difficulty": "hard",
+    "original_input": "[seniority_probe] Improved demand forecasting model accuracy for regional warehouse pilot.",
+    "job_requirement": "Time-series forecasting impact. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "Report mentions RMSE improved but omits baseline value.",
+    "relevant_evidence_ids": [
+      "EV_FORECAST"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "40% error drop"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_059"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "ambiguous_evidence",
+    "example_family": "ds_ambig_metric",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "hard",
+    "original_input": "[audit_rewrite_probe] Improved demand forecasting model accuracy for regional warehouse pilot.",
+    "job_requirement": "Time-series forecasting impact. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "Report mentions RMSE improved but omits baseline value.",
+    "relevant_evidence_ids": [
+      "EV_FORECAST"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "40% error drop"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "test_fresh",
+    "example_id": "V2_TEST_FRESH_060"
+  }
+]

@@ -1,72 +1,99 @@
-# ResumeIQ — System Architecture
+# ResumeIQ — System Architecture & Technical Diagrams
 
-## Overview
+All diagrams reflect the **actual runtime implementation**. Vector SVGs are generated deterministically by [generate_diagrams.py](file:///d:/resume-iq/scripts/generate_diagrams.py) into `docs/assets/architecture/`.
 
-ResumeIQ is a deterministic-first resume auditing and job-match optimization platform built with FastAPI, Pydantic v2, spaCy, sentence-transformers, Google GenAI (`google-genai`), SQLAlchemy/SQLite, and dual UIs (Streamlit + React/Vite frontend).
+> **Recommended Diagrams for README (Phase 20):** `system-architecture.svg` and `scoring-engine.svg` (plus Mermaid Diagram 1 inline).
 
-## Active Runtime Flow (`app/main.py`)
+---
+
+## 1. High-Level System Architecture
+SVG: `docs/assets/architecture/system-architecture.svg` | Sources: [main.py](../app/main.py), [config.py](../app/core/config.py), [llm_reviewer.py](../app/auditor/llm_reviewer.py)
 
 ```mermaid
-flowchart TD
-    A[Client: Streamlit / React / REST] -->|POST /api/v1/audit/text or /upload| B[FastAPI: app/main.py]
-    B --> C[DocumentParser: app/ingestion/parser.py]
-    C --> D[PIIScrubber: app/ingestion/pii_scrubber.py]
-    D --> E[ResumeSegmenter: app/ingestion/segmenter.py]
-    E --> F[JobDescriptionMatcher: app/nlp/jd_matcher.py]
-    E --> G[RubricCalculator: app/scoring/rubric_calculator.py]
-    E --> H[LLMReviewer: app/auditor/llm_reviewer.py]
-    H -->|PII-scrubbed JD + Batched Bullets| I[Google Gemini API / temperature=0.0]
-    I -->|Structured JSON Booleans| J[compute_xyz_score + AntiHallucinationGuard]
-    H -->|On Missing Client or Error| K[Offline Heuristic Fallback + ExecutionMetadata]
-    K --> J
-    F --> L[ScoringCalculator: app/scoring/calculator.py]
-    J --> L
-    G --> M[(SQLite via SQLAlchemy)]
-    L --> M
-    M --> N[ComprehensiveAuditResponse + ExecutionMetadata]
+flowchart LR
+    U[User / Browser] --> FE["Frontend (React or Streamlit)"]
+    FE --> API["FastAPI (app/main.py)"]
+    subgraph LOCAL["Local Processing Boundary"]
+        API --> ING["Ingestion & PII Scrub"]
+        API --> NLP["NLP & Evidence RAG"]
+        API --> SCR["6-Pillar Scoring"]
+        NLP --> VG["AntiHallucinationGuard"]
+        VG --> DB["SQLite & DOCX/HTML Export"]
+        SCR --> DB
+    end
+    VG -. "Scrubbed data only (optional)" .-> GEM["Gemini API (temp=0.0)"]
+    GEM -. "Boolean JSON" .-> VG
 ```
 
-## Module Map
+## 2. Resume Processing Pipeline
+SVG: `docs/assets/architecture/resume-processing.svg` | Sources: [parser.py](../app/ingestion/parser.py), [normalizer.py](../app/ingestion/normalizer.py), [pii_scrubber.py](../app/ingestion/pii_scrubber.py), [segmenter.py](../app/ingestion/segmenter.py)
 
-### Active Production Modules
-| Layer | Module | Responsibility |
-| :--- | :--- | :--- |
-| API | `app/main.py` | FastAPI application, audit orchestration, projects, versioning, rescoring, diffing, DOCX/HTML export |
-| Ingestion | `app/ingestion/parser.py` | PyMuPDF multi-column bbox layout detection and `python-docx` paragraph/header/table extraction |
-| Privacy | `app/ingestion/pii_scrubber.py` | Local regex + spaCy header GPE/LOC PII masking and `ContactCompleteness` ledger |
-| Segmentation | `app/ingestion/segmenter.py` | Canonical section partitioning and `BulletItem` extraction |
-| NLP | `app/nlp/lexical_analyzer.py` | spaCy POS action verb tagging, passive phrase detection, metric extraction, verb repetition |
-| NLP | `app/nlp/skill_verifier.py` | Cross-section skill verification (`PROVEN_IN_WORK` vs `UNPROVEN_CLAIM`) with alias table |
-| NLP | `app/nlp/semantic_matcher.py` | `sentence-transformers` (`all-MiniLM-L6-v2`) cosine similarity with token-overlap fallback |
-| NLP | `app/nlp/jd_matcher.py` | Two-tier target-role and job-description matching using `app/nlp/role_benchmarks.json` |
-| LLM Auditor | `app/auditor/llm_reviewer.py` | Active Gemini reviewer using `google-genai`, configurable batching, PII-scrubbed JD, deterministic `xyz_score`, and explicit `ExecutionMetadata` |
-| Guardrail | `app/auditor/hallucination_guard.py` | Deterministic post-processor wrapping unbracketed numbers, currencies, multipliers, tools, and unsupported achievement claims |
-| Scoring | `app/scoring/calculator.py` | Active 6-pillar 100-point rubric (`GENERAL`: 75% det / 25% LLM; `JD_MATCH`/`TARGET_ROLE`: 80% det / 20% LLM) |
-| Scoring | `app/scoring/rubric_calculator.py` | Secondary 5-category deterministic 100-point rubric (still stored in `AuditRecord.breakdown` and returned as `deterministic_score`) |
-| Versioning | `app/scoring/version_diff.py` | Pillar deltas, critique resolution tracking, and word-level diffs between `ResumeVersion` records |
-| Schemas | `app/schemas/resume.py`, `app/schemas/audit.py` | Pydantic v2 domain models including `ExecutionMode` and `ExecutionMetadata` |
-| Persistence | `app/db/models.py`, `app/db/repository.py` | SQLite (`sqlite:///./resumeiq.db`) via SQLAlchemy 2.x |
-| Export | `app/export/docx_exporter.py`, `app/export/exporter.py` | Audit summary DOCX export, ATS DOCX resume export with placeholder check, and HTML summary |
-| UI | `streamlit_app.py`, `ui/app.py`, `frontend/` | Streamlit workbench and React/TypeScript frontend |
+```mermaid
+flowchart LR
+    A["PDF / DOCX / TXT (<=10 MB)"] --> B["DocumentParser (bbox & tables)"]
+    B --> C["Normalizer (NFKC + dedup)"]
+    C --> D["PIIScrubber (local masking)"]
+    D --> E["ResumeSegmenter"]
+    E --> F["ParsedResume (skills + numbers)"]
+```
 
-### Legacy / Overlapping Modules (Not Called by `app/main.py`)
-| Legacy Module | Superseded By | Status |
-| :--- | :--- | :--- |
-| `app/auditor/rubric_auditor.py` (`LLMRubricAuditor`) | `app/auditor/llm_reviewer.py` | Exported in `app/auditor/__init__.py` and tested in `tests/test_scoring_and_auditor.py`; unused at runtime |
-| `app/services/llm_auditor.py` (`LLMAuditor`) | `app/auditor/llm_reviewer.py` | Uses `app/schemas/audit_schemas.py`; tested in `tests/test_llm_auditor.py`; unused at runtime |
-| `app/services/parser.py` | `app/ingestion/parser.py` + `segmenter.py` | Imported only by legacy `app/services/llm_auditor.py` |
-| `app/services/pii_redactor.py` | `app/ingestion/pii_scrubber.py` | Tested in `tests/test_pii_redactor.py`; unused at runtime |
-| `app/services/deterministic_scorer.py` | `app/scoring/calculator.py` + `rubric_calculator.py` | Tested in `tests/test_deterministic_scorer.py`; unused at runtime |
-| `app/schemas/audit_schemas.py` | `app/schemas/audit.py` | Imported only by legacy `app/services/llm_auditor.py` |
-| `app/ingestion/pipeline.py` | `app/main.py` orchestrator | Unused by API; 3-tuple unpacking bug fixed during this audit |
+## 3. Evidence-Grounded Retrieval (RAG)
+SVG: `docs/assets/architecture/rag-pipeline.svg` | Sources: [chunking.py](../app/rag/chunking.py), [retrieval.py](../app/rag/retrieval.py), [citations.py](../app/rag/citations.py)
 
-## Scoring Weight Consistency
+```mermaid
+flowchart LR
+    A["Resume & Candidate Docs"] --> B["EvidenceChunker (PII scrub + IDs)"]
+    B --> C["LocalVectorStore (user_id isolated)"]
+    Q["Bullet / JD Req"] --> D["EXACT_ALIAS / BM25 / DENSE / HYBRID / RRF"]
+    C --> D
+    D --> E["Dedup + Context Budget"]
+    E --> F["Grounded Review + [EV_...] Citations"]
+```
 
-After this audit, `ScoringCalculator.calculate_6_pillars` computes `deterministic_ratio` directly from the pillar weights rather than hardcoding `0.70`:
+## 4. LLM Validation & Bounded Corrective Workflow
+SVG: `docs/assets/architecture/verification-workflow.svg` | Sources: [llm_reviewer.py](../app/auditor/llm_reviewer.py), [hallucination_guard.py](../app/auditor/hallucination_guard.py), [state_machine.py](../app/workflow/state_machine.py)
 
-| Mode | Deterministic Pillars (1, 3, 4, 5, 6) | LLM XYZ Pillar (2) | `deterministic_weight` | `llm_weight` |
-| :--- | :---: | :---: | :---: | :---: |
-| `GENERAL` | 15 + 25 + 15 + 10 + 10 = **75 pts** | **25 pts** | `0.75` | `0.25` |
-| `JD_MATCH` / `TARGET_ROLE` | 15 + 15 + 30 + 10 + 10 = **80 pts** | **20 pts** | `0.80` | `0.20` |
+```mermaid
+flowchart LR
+    A["Scrubbed Input (XML tags)"] --> B["LLM / Offline Fallback"]
+    B --> C["Boolean Schema Validation"]
+    C --> D["AntiHallucinationGuard"]
+    D --> E["Bounded Corrective Retry (<=1)"]
+    E --> F["Final / review_required"]
+```
 
-Note that `Pillar 2` only depends on the Gemini API when `actual_execution_mode` is `LIVE_LLM` or `PARTIAL_FALLBACK`. In `OFFLINE_NO_CLIENT` or `OFFLINE_FALLBACK` modes, 100% of scoring is computed deterministically by local Python rules.
+## 5. Explainable 6-Pillar Scoring Engine
+SVG: `docs/assets/architecture/scoring-engine.svg` | Source: [calculator.py](../app/scoring/calculator.py)
+
+```mermaid
+flowchart LR
+    subgraph DET["Deterministic Pillars (75% GEN / 80% JD)"]
+        P1["P1 Parseability (15)"]
+        P3["P3 Content (25 GEN / 15 JD)"]
+        P4["P4 Skills (15 GEN / 30 JD)"]
+        P5["P5 Grammar (10)"]
+        P6["P6 Presentation (10)"]
+    end
+    P2["P2 XYZ Depth (25 GEN / 20 JD)"]
+    DET --> AGG["Canonical Score (0-100 + Ledger)"]
+    P2 --> AGG
+```
+
+## 6. Offline Experimental Evaluation Framework (Not Runtime)
+SVG: `docs/assets/architecture/evaluation-framework.svg` | Sources: [build_dataset_v2.py](../evaluation/datasets/build_dataset_v2.py), [validate_dataset.py](../evaluation/validate_dataset.py), [run_phase11_experiments.py](../evaluation/run_phase11_experiments.py), [generate_charts.py](../evaluation/generate_charts.py)
+
+```mermaid
+flowchart LR
+    A["Datasets v1 / v2 (family-isolated)"] --> B["validate_dataset.py"]
+    B --> C["Configs A-G (explicit status)"]
+    C --> D["Ablations (guard / rag / graph / retry)"]
+    D --> E["Metrics + 95% Wilson CIs"]
+    E --> F["PNG & SVG Charts"]
+```
+
+---
+
+## Module & Frontend Summary
+- **Primary Backend:** `app/main.py` (`RAGServiceContainer`, centralized `app/core/config.py`, safe CORS, `local_only` mode).
+- **Primary Frontend Decision:** `frontend/` (React 19 + TypeScript + Vite) is the primary Phase 13 target; `streamlit_app.py` remains the active synced Python UI; `ui/app.py` is deprecated.
+- **Experimental (opt-in, not in default audit path):** `app/graph/` (`NetworkX` knowledge graph & `hybrid_plus_graph` retriever).

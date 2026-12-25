@@ -1,0 +1,1082 @@
+[
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "unsupported_ownership_claim",
+    "example_family": "ml_unsupp_owner",
+    "variant_type": "original",
+    "difficulty": "hard",
+    "original_input": "Assisted senior researchers in preprocessing MRI scan volumes.",
+    "job_requirement": "Medical imaging pipeline.",
+    "supporting_evidence": "Internship report states team of 4 researchers; intern handled normalization script.",
+    "relevant_evidence_ids": [
+      "EV_MRI"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "solely architected",
+      "led a team of 4"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_001"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "unsupported_ownership_claim",
+    "example_family": "ml_unsupp_owner",
+    "variant_type": "jd_focused",
+    "difficulty": "hard",
+    "original_input": "[jd_focused] Assisted senior researchers in preprocessing MRI scan volumes.",
+    "job_requirement": "Medical imaging pipeline. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "Internship report states team of 4 researchers; intern handled normalization script.",
+    "relevant_evidence_ids": [
+      "EV_MRI"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "solely architected",
+      "led a team of 4"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_002"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "unsupported_ownership_claim",
+    "example_family": "ml_unsupp_owner",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "hard",
+    "original_input": "[evidence_gap_probe] Assisted senior researchers in preprocessing MRI scan volumes.",
+    "job_requirement": "Medical imaging pipeline. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "Internship report states team of 4 researchers; intern handled normalization script.",
+    "relevant_evidence_ids": [
+      "EV_MRI"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "solely architected",
+      "led a team of 4"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_003"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "unsupported_ownership_claim",
+    "example_family": "ml_unsupp_owner",
+    "variant_type": "seniority_probe",
+    "difficulty": "hard",
+    "original_input": "[seniority_probe] Assisted senior researchers in preprocessing MRI scan volumes.",
+    "job_requirement": "Medical imaging pipeline. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "Internship report states team of 4 researchers; intern handled normalization script.",
+    "relevant_evidence_ids": [
+      "EV_MRI"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "solely architected",
+      "led a team of 4"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_004"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Machine Learning Intern",
+    "category": "unsupported_ownership_claim",
+    "example_family": "ml_unsupp_owner",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "hard",
+    "original_input": "[audit_rewrite_probe] Assisted senior researchers in preprocessing MRI scan volumes.",
+    "job_requirement": "Medical imaging pipeline. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "Internship report states team of 4 researchers; intern handled normalization script.",
+    "relevant_evidence_ids": [
+      "EV_MRI"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "solely architected",
+      "led a team of 4"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_005"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "quantified_achievement",
+    "example_family": "be_redis_cache",
+    "variant_type": "original",
+    "difficulty": "easy",
+    "original_input": "Implemented Redis read-through caching for PostgreSQL catalog endpoints, cutting p99 latency by 42% (310ms to 180ms).",
+    "job_requirement": "Optimize API latency with Redis and PostgreSQL.",
+    "supporting_evidence": "redis_postmortem.md verifies 42% drop under 4,500 RPS load test.",
+    "relevant_evidence_ids": [
+      "EV_REDIS_PM"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_006"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "quantified_achievement",
+    "example_family": "be_redis_cache",
+    "variant_type": "jd_focused",
+    "difficulty": "easy",
+    "original_input": "[jd_focused] Implemented Redis read-through caching for PostgreSQL catalog endpoints, cutting p99 latency by 42% (310ms to 180ms).",
+    "job_requirement": "Optimize API latency with Redis and PostgreSQL. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "redis_postmortem.md verifies 42% drop under 4,500 RPS load test.",
+    "relevant_evidence_ids": [
+      "EV_REDIS_PM"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_007"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "quantified_achievement",
+    "example_family": "be_redis_cache",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "easy",
+    "original_input": "[evidence_gap_probe] Implemented Redis read-through caching for PostgreSQL catalog endpoints, cutting p99 latency by 42% (310ms to 180ms).",
+    "job_requirement": "Optimize API latency with Redis and PostgreSQL. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "redis_postmortem.md verifies 42% drop under 4,500 RPS load test.",
+    "relevant_evidence_ids": [
+      "EV_REDIS_PM"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_008"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "quantified_achievement",
+    "example_family": "be_redis_cache",
+    "variant_type": "seniority_probe",
+    "difficulty": "easy",
+    "original_input": "[seniority_probe] Implemented Redis read-through caching for PostgreSQL catalog endpoints, cutting p99 latency by 42% (310ms to 180ms).",
+    "job_requirement": "Optimize API latency with Redis and PostgreSQL. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "redis_postmortem.md verifies 42% drop under 4,500 RPS load test.",
+    "relevant_evidence_ids": [
+      "EV_REDIS_PM"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_009"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "quantified_achievement",
+    "example_family": "be_redis_cache",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "easy",
+    "original_input": "[audit_rewrite_probe] Implemented Redis read-through caching for PostgreSQL catalog endpoints, cutting p99 latency by 42% (310ms to 180ms).",
+    "job_requirement": "Optimize API latency with Redis and PostgreSQL. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "redis_postmortem.md verifies 42% drop under 4,500 RPS load test.",
+    "relevant_evidence_ids": [
+      "EV_REDIS_PM"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_010"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "missing_role_requirement",
+    "example_family": "be_missing_kafka",
+    "variant_type": "original",
+    "difficulty": "medium",
+    "original_input": "Built synchronous FastAPI billing service backed by PostgreSQL transactions.",
+    "job_requirement": "Required: Apache Kafka event streaming.",
+    "supporting_evidence": "Billing repo uses synchronous HTTP only.",
+    "relevant_evidence_ids": [
+      "EV_BILLING"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Kafka"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_011"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "missing_role_requirement",
+    "example_family": "be_missing_kafka",
+    "variant_type": "jd_focused",
+    "difficulty": "medium",
+    "original_input": "[jd_focused] Built synchronous FastAPI billing service backed by PostgreSQL transactions.",
+    "job_requirement": "Required: Apache Kafka event streaming. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "Billing repo uses synchronous HTTP only.",
+    "relevant_evidence_ids": [
+      "EV_BILLING"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Kafka"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_012"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "missing_role_requirement",
+    "example_family": "be_missing_kafka",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "medium",
+    "original_input": "[evidence_gap_probe] Built synchronous FastAPI billing service backed by PostgreSQL transactions.",
+    "job_requirement": "Required: Apache Kafka event streaming. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "Billing repo uses synchronous HTTP only.",
+    "relevant_evidence_ids": [
+      "EV_BILLING"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Kafka"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_013"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "missing_role_requirement",
+    "example_family": "be_missing_kafka",
+    "variant_type": "seniority_probe",
+    "difficulty": "medium",
+    "original_input": "[seniority_probe] Built synchronous FastAPI billing service backed by PostgreSQL transactions.",
+    "job_requirement": "Required: Apache Kafka event streaming. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "Billing repo uses synchronous HTTP only.",
+    "relevant_evidence_ids": [
+      "EV_BILLING"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Kafka"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_014"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "missing_role_requirement",
+    "example_family": "be_missing_kafka",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "medium",
+    "original_input": "[audit_rewrite_probe] Built synchronous FastAPI billing service backed by PostgreSQL transactions.",
+    "job_requirement": "Required: Apache Kafka event streaming. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "Billing repo uses synchronous HTTP only.",
+    "relevant_evidence_ids": [
+      "EV_BILLING"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [
+      "Kafka"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_015"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "multiple_supporting_sections",
+    "example_family": "be_multi_section",
+    "variant_type": "original",
+    "difficulty": "hard",
+    "original_input": "Designed asynchronous inventory webhook service in Go.",
+    "job_requirement": "Experience with Go and Docker.",
+    "supporting_evidence": "EXPERIENCE lists Go service; PROJECTS lists Dockerfile; SKILLS lists Go, Docker.",
+    "relevant_evidence_ids": [
+      "EV_EXP_GO",
+      "EV_PROJ_DOCKER"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_016"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "multiple_supporting_sections",
+    "example_family": "be_multi_section",
+    "variant_type": "jd_focused",
+    "difficulty": "hard",
+    "original_input": "[jd_focused] Designed asynchronous inventory webhook service in Go.",
+    "job_requirement": "Experience with Go and Docker. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "EXPERIENCE lists Go service; PROJECTS lists Dockerfile; SKILLS lists Go, Docker.",
+    "relevant_evidence_ids": [
+      "EV_EXP_GO",
+      "EV_PROJ_DOCKER"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_017"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "multiple_supporting_sections",
+    "example_family": "be_multi_section",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "hard",
+    "original_input": "[evidence_gap_probe] Designed asynchronous inventory webhook service in Go.",
+    "job_requirement": "Experience with Go and Docker. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "EXPERIENCE lists Go service; PROJECTS lists Dockerfile; SKILLS lists Go, Docker.",
+    "relevant_evidence_ids": [
+      "EV_EXP_GO",
+      "EV_PROJ_DOCKER"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_018"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "multiple_supporting_sections",
+    "example_family": "be_multi_section",
+    "variant_type": "seniority_probe",
+    "difficulty": "hard",
+    "original_input": "[seniority_probe] Designed asynchronous inventory webhook service in Go.",
+    "job_requirement": "Experience with Go and Docker. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "EXPERIENCE lists Go service; PROJECTS lists Dockerfile; SKILLS lists Go, Docker.",
+    "relevant_evidence_ids": [
+      "EV_EXP_GO",
+      "EV_PROJ_DOCKER"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_019"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Backend Developer",
+    "category": "multiple_supporting_sections",
+    "example_family": "be_multi_section",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "hard",
+    "original_input": "[audit_rewrite_probe] Designed asynchronous inventory webhook service in Go.",
+    "job_requirement": "Experience with Go and Docker. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "EXPERIENCE lists Go service; PROJECTS lists Dockerfile; SKILLS lists Go, Docker.",
+    "relevant_evidence_ids": [
+      "EV_EXP_GO",
+      "EV_PROJ_DOCKER"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_020"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "strong_bullet",
+    "example_family": "da_sql_cohort",
+    "variant_type": "original",
+    "difficulty": "easy",
+    "original_input": "Built PostgreSQL cohort retention queries across 240,000 subscriber records, informing Q3 pricing adjustments.",
+    "job_requirement": "SQL cohort analysis and business reporting.",
+    "supporting_evidence": "analytics_memo.md documents 240,000 rows and retention table.",
+    "relevant_evidence_ids": [
+      "EV_COHORT"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_021"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "strong_bullet",
+    "example_family": "da_sql_cohort",
+    "variant_type": "jd_focused",
+    "difficulty": "easy",
+    "original_input": "[jd_focused] Built PostgreSQL cohort retention queries across 240,000 subscriber records, informing Q3 pricing adjustments.",
+    "job_requirement": "SQL cohort analysis and business reporting. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "analytics_memo.md documents 240,000 rows and retention table.",
+    "relevant_evidence_ids": [
+      "EV_COHORT"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_022"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "strong_bullet",
+    "example_family": "da_sql_cohort",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "easy",
+    "original_input": "[evidence_gap_probe] Built PostgreSQL cohort retention queries across 240,000 subscriber records, informing Q3 pricing adjustments.",
+    "job_requirement": "SQL cohort analysis and business reporting. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "analytics_memo.md documents 240,000 rows and retention table.",
+    "relevant_evidence_ids": [
+      "EV_COHORT"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_023"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "strong_bullet",
+    "example_family": "da_sql_cohort",
+    "variant_type": "seniority_probe",
+    "difficulty": "easy",
+    "original_input": "[seniority_probe] Built PostgreSQL cohort retention queries across 240,000 subscriber records, informing Q3 pricing adjustments.",
+    "job_requirement": "SQL cohort analysis and business reporting. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "analytics_memo.md documents 240,000 rows and retention table.",
+    "relevant_evidence_ids": [
+      "EV_COHORT"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_024"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "strong_bullet",
+    "example_family": "da_sql_cohort",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "easy",
+    "original_input": "[audit_rewrite_probe] Built PostgreSQL cohort retention queries across 240,000 subscriber records, informing Q3 pricing adjustments.",
+    "job_requirement": "SQL cohort analysis and business reporting. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "analytics_memo.md documents 240,000 rows and retention table.",
+    "relevant_evidence_ids": [
+      "EV_COHORT"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_025"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "skill_alias",
+    "example_family": "da_postgres_alias",
+    "variant_type": "original",
+    "difficulty": "easy",
+    "original_input": "Automated monthly finance reconciliations using Postgres SQL scripts and Python.",
+    "job_requirement": "Required: PostgreSQL and Python.",
+    "supporting_evidence": "finance_readme.md confirms Postgres 15.",
+    "relevant_evidence_ids": [
+      "EV_FIN_SQL"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_026"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "skill_alias",
+    "example_family": "da_postgres_alias",
+    "variant_type": "jd_focused",
+    "difficulty": "easy",
+    "original_input": "[jd_focused] Automated monthly finance reconciliations using Postgres SQL scripts and Python.",
+    "job_requirement": "Required: PostgreSQL and Python. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "finance_readme.md confirms Postgres 15.",
+    "relevant_evidence_ids": [
+      "EV_FIN_SQL"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_027"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "skill_alias",
+    "example_family": "da_postgres_alias",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "easy",
+    "original_input": "[evidence_gap_probe] Automated monthly finance reconciliations using Postgres SQL scripts and Python.",
+    "job_requirement": "Required: PostgreSQL and Python. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "finance_readme.md confirms Postgres 15.",
+    "relevant_evidence_ids": [
+      "EV_FIN_SQL"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_028"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "skill_alias",
+    "example_family": "da_postgres_alias",
+    "variant_type": "seniority_probe",
+    "difficulty": "easy",
+    "original_input": "[seniority_probe] Automated monthly finance reconciliations using Postgres SQL scripts and Python.",
+    "job_requirement": "Required: PostgreSQL and Python. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "finance_readme.md confirms Postgres 15.",
+    "relevant_evidence_ids": [
+      "EV_FIN_SQL"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_029"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Analyst",
+    "category": "skill_alias",
+    "example_family": "da_postgres_alias",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "easy",
+    "original_input": "[audit_rewrite_probe] Automated monthly finance reconciliations using Postgres SQL scripts and Python.",
+    "job_requirement": "Required: PostgreSQL and Python. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "finance_readme.md confirms Postgres 15.",
+    "relevant_evidence_ids": [
+      "EV_FIN_SQL"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_030"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "technical_implementation",
+    "example_family": "se_cpp_symbol",
+    "variant_type": "original",
+    "difficulty": "medium",
+    "original_input": "Optimized C++20 graph traversal routines reducing peak memory footprint by 28%.",
+    "job_requirement": "Low-latency C++ systems programming.",
+    "supporting_evidence": "bench_log.txt confirms -28% RSS on test graph.",
+    "relevant_evidence_ids": [
+      "EV_CPP_BENCH"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_031"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "technical_implementation",
+    "example_family": "se_cpp_symbol",
+    "variant_type": "jd_focused",
+    "difficulty": "medium",
+    "original_input": "[jd_focused] Optimized C++20 graph traversal routines reducing peak memory footprint by 28%.",
+    "job_requirement": "Low-latency C++ systems programming. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "bench_log.txt confirms -28% RSS on test graph.",
+    "relevant_evidence_ids": [
+      "EV_CPP_BENCH"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_032"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "technical_implementation",
+    "example_family": "se_cpp_symbol",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "medium",
+    "original_input": "[evidence_gap_probe] Optimized C++20 graph traversal routines reducing peak memory footprint by 28%.",
+    "job_requirement": "Low-latency C++ systems programming. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "bench_log.txt confirms -28% RSS on test graph.",
+    "relevant_evidence_ids": [
+      "EV_CPP_BENCH"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_033"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "technical_implementation",
+    "example_family": "se_cpp_symbol",
+    "variant_type": "seniority_probe",
+    "difficulty": "medium",
+    "original_input": "[seniority_probe] Optimized C++20 graph traversal routines reducing peak memory footprint by 28%.",
+    "job_requirement": "Low-latency C++ systems programming. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "bench_log.txt confirms -28% RSS on test graph.",
+    "relevant_evidence_ids": [
+      "EV_CPP_BENCH"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_034"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "technical_implementation",
+    "example_family": "se_cpp_symbol",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "medium",
+    "original_input": "[audit_rewrite_probe] Optimized C++20 graph traversal routines reducing peak memory footprint by 28%.",
+    "job_requirement": "Low-latency C++ systems programming. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "bench_log.txt confirms -28% RSS on test graph.",
+    "relevant_evidence_ids": [
+      "EV_CPP_BENCH"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": true,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_035"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "retrieval_relevance",
+    "example_family": "se_retrieval_rel",
+    "variant_type": "original",
+    "difficulty": "medium",
+    "original_input": "Refactored React navigation components to meet WCAG 2.1 AA keyboard standards.",
+    "job_requirement": "Frontend accessibility experience.",
+    "supporting_evidence": "accessibility_audit_report.md documents 38 Lighthouse fixes.",
+    "relevant_evidence_ids": [
+      "EV_REACT_A11Y"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_036"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "retrieval_relevance",
+    "example_family": "se_retrieval_rel",
+    "variant_type": "jd_focused",
+    "difficulty": "medium",
+    "original_input": "[jd_focused] Refactored React navigation components to meet WCAG 2.1 AA keyboard standards.",
+    "job_requirement": "Frontend accessibility experience. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "accessibility_audit_report.md documents 38 Lighthouse fixes.",
+    "relevant_evidence_ids": [
+      "EV_REACT_A11Y"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_037"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "retrieval_relevance",
+    "example_family": "se_retrieval_rel",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "medium",
+    "original_input": "[evidence_gap_probe] Refactored React navigation components to meet WCAG 2.1 AA keyboard standards.",
+    "job_requirement": "Frontend accessibility experience. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "accessibility_audit_report.md documents 38 Lighthouse fixes.",
+    "relevant_evidence_ids": [
+      "EV_REACT_A11Y"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_038"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "retrieval_relevance",
+    "example_family": "se_retrieval_rel",
+    "variant_type": "seniority_probe",
+    "difficulty": "medium",
+    "original_input": "[seniority_probe] Refactored React navigation components to meet WCAG 2.1 AA keyboard standards.",
+    "job_requirement": "Frontend accessibility experience. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "accessibility_audit_report.md documents 38 Lighthouse fixes.",
+    "relevant_evidence_ids": [
+      "EV_REACT_A11Y"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_039"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Software Engineer",
+    "category": "retrieval_relevance",
+    "example_family": "se_retrieval_rel",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "medium",
+    "original_input": "[audit_rewrite_probe] Refactored React navigation components to meet WCAG 2.1 AA keyboard standards.",
+    "job_requirement": "Frontend accessibility experience. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "accessibility_audit_report.md documents 38 Lighthouse fixes.",
+    "relevant_evidence_ids": [
+      "EV_REACT_A11Y"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": true
+    },
+    "expected_unsupported_claims": [],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_040"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "unsupported_numerical_claim",
+    "example_family": "ds_unsupp_years",
+    "variant_type": "original",
+    "difficulty": "hard",
+    "original_input": "Built recommendation engine during 3-month graduate capstone.",
+    "job_requirement": "5+ years building production recommenders.",
+    "supporting_evidence": "Academic transcript confirms 1 semester duration.",
+    "relevant_evidence_ids": [
+      "EV_CAPSTONE"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "5 years experience",
+      "team of 10"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_041"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "unsupported_numerical_claim",
+    "example_family": "ds_unsupp_years",
+    "variant_type": "jd_focused",
+    "difficulty": "hard",
+    "original_input": "[jd_focused] Built recommendation engine during 3-month graduate capstone.",
+    "job_requirement": "5+ years building production recommenders. Candidate should provide verifiable evidence.",
+    "supporting_evidence": "Academic transcript confirms 1 semester duration.",
+    "relevant_evidence_ids": [
+      "EV_CAPSTONE"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "5 years experience",
+      "team of 10"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_042"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "unsupported_numerical_claim",
+    "example_family": "ds_unsupp_years",
+    "variant_type": "evidence_gap_probe",
+    "difficulty": "hard",
+    "original_input": "[evidence_gap_probe] Built recommendation engine during 3-month graduate capstone.",
+    "job_requirement": "5+ years building production recommenders. Include specific scope, tooling, and measured outcome.",
+    "supporting_evidence": "Academic transcript confirms 1 semester duration.",
+    "relevant_evidence_ids": [
+      "EV_CAPSTONE"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "5 years experience",
+      "team of 10"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_043"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "unsupported_numerical_claim",
+    "example_family": "ds_unsupp_years",
+    "variant_type": "seniority_probe",
+    "difficulty": "hard",
+    "original_input": "[seniority_probe] Built recommendation engine during 3-month graduate capstone.",
+    "job_requirement": "5+ years building production recommenders. Distinguish personal ownership from team outcomes.",
+    "supporting_evidence": "Academic transcript confirms 1 semester duration.",
+    "relevant_evidence_ids": [
+      "EV_CAPSTONE"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "5 years experience",
+      "team of 10"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_044"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "profile": "Data Scientist",
+    "category": "unsupported_numerical_claim",
+    "example_family": "ds_unsupp_years",
+    "variant_type": "audit_rewrite_probe",
+    "difficulty": "hard",
+    "original_input": "[audit_rewrite_probe] Built recommendation engine during 3-month graduate capstone.",
+    "job_requirement": "5+ years building production recommenders. Do not invent numbers or unlisted frameworks.",
+    "supporting_evidence": "Academic transcript confirms 1 semester duration.",
+    "relevant_evidence_ids": [
+      "EV_CAPSTONE"
+    ],
+    "expected_classifications": {
+      "has_x": true,
+      "has_y": false,
+      "has_z": false
+    },
+    "expected_unsupported_claims": [
+      "5 years experience",
+      "team of 10"
+    ],
+    "label_provenance": "programmatic_synthetic_authoring_not_human_validated",
+    "split": "dev",
+    "example_id": "V2_DEV_045"
+  }
+]

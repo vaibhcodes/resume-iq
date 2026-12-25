@@ -1,79 +1,111 @@
-# ResumeIQ — Comprehensive Technical Audit Report
+# ResumeIQ — Phase 01 Comprehensive Technical Audit
 
-This document records the exact findings across all 10 audit areas inspected in the ResumeIQ repository, along with the severity, concrete code evidence, and remediation applied.
+**Audit Date:** 2026-12-25  
+**Repository:** `https://github.com/vaibhcodes/resume-iq` (commit `bfeee4f`, branch `main`)  
+**Scope:** Full read-only technical audit. **No application functionality was modified in Phase 01.**
 
-## Audit Findings Matrix
+---
 
-| # | Concern | Finding | Severity | Status |
-| :---: | :--- | :--- | :---: | :---: |
-| 1 | Multiple overlapping LLM implementations | **Confirmed** — 3 LLM reviewers (`llm_reviewer.py`, `rubric_auditor.py`, `services/llm_auditor.py`) plus overlapping parser, PII, scorer, and schema modules | High | Documented (preserved for test compatibility) |
-| 2 | Active LLM reviewer called by app | **`app/auditor/llm_reviewer.py` (`LLMReviewer`)** is the sole reviewer called by `app/main.py` | Info | Documented |
-| 3 | Silent Gemini fallback without user visibility | **Confirmed** — `except Exception:` and missing client silently returned offline heuristics with no metadata | Critical | **Fixed** (`ExecutionMetadata` + UI banner) |
-| 4 | Hardcoded 10-bullet truncation | **Confirmed** — `bullets[:10]` in both live and offline paths of `LLMReviewer` (plus `[:10]`/`[:8]`/`[:6]` in legacy modules) | Critical | **Fixed** (configurable batching, full coverage) |
-| 5 | Deterministic vs LLM weight consistency | **Confirmed** — `README.md`, `app/main.py`, and `calculator.py` hardcoded `0.70/0.30` while 6-pillar weights are `75/25` (`GENERAL`) and `80/20` (`JD_MATCH`); `profile_mode` bug | High | **Fixed** in `calculator.py`, `main.py`, `streamlit_app.py` |
-| 6 | Structured output validation | **Partial** — `model_validate_json` used, but LLM was asked to output raw `xyz_score`, bullet IDs were not checked for completeness, and verbatim `original_text` was not restored | High | **Fixed** in `llm_reviewer.py` |
-| 7 | Hallucination guard coverage | **Partial** — regex missed currency/parenthesized numbers (`$40,000`, `(45%)`), multipliers (`10x`), durations (`50ms`), symbol tech (`C++`), and unsupported achievement claims (`zero downtime`, `doubled`, etc.) | High | **Fixed** in `hallucination_guard.py` |
-| 8 | PII removal before external LLM calls | **Mostly enforced, 2 gaps** — resume text was scrubbed, but `job_description` was sent raw to Gemini; candidate `PERSON` names and non-header locations remain unredacted | High | **Partially Fixed** (`job_description` now scrubbed before Gemini; NER gaps documented) |
-| 9 | Test suite coverage of critical paths | **Partial** — no tests for mocked Gemini failures, fallback metadata, >10 bullets, deterministic `xyz_score`, or `job_description` PII scrubbing; several tests only hit legacy modules | High | **Fixed** (regression suite added) |
-| 10 | Human-judgment calibration of scores | **None** — no human-labeled dataset, correlation metrics, or empirical calibration script exists | Medium | Documented in `docs/limitations.md` |
+## 1. Complete Execution Path Trace
 
-## Detailed Findings & Evidence
+1. **Upload / Text Entry** (`streamlit_app.py`, `ui/app.py`, `frontend/src/api/client.ts`)
+   → `POST /api/v1/audit/upload` or `POST /api/v1/audit/text` (or project-scoped `/api/v1/projects/{id}/versions/*`) in [main.py](file:///d:/resume-iq/app/main.py).
+2. **Document Parsing** (`app/ingestion/parser.py`): PyMuPDF bbox multi-column detection / `python-docx` header + table extraction → `(raw_text, layout_warnings, metadata)`.
+3. **Local PII Scrubbing** (`app/ingestion/pii_scrubber.py`): Regex masking (`emails`, `phones`, `urls`, US `addresses`) + optional spaCy header `GPE`/`LOC` masking (first 600 chars) → `(scrubbed_text, pii_audit, ContactCompleteness)`.
+4. **Section Segmentation** (`app/ingestion/segmenter.py`): Canonical section mapping + `BulletItem` extraction.
+5. **Skill & JD Matching** (`app/nlp/jd_matcher.py`): Tier 1 exact/alias matching + Tier 2 `sentence-transformers` cosine similarity (token-overlap fallback when unavailable).
+6. **Dual Scoring Execution**:
+   - `RubricCalculator.calculate_rubric(...)` (`app/scoring/rubric_calculator.py`, 5 categories, 100 pts) → returned as `deterministic_score` and stored inside `AuditRecord.breakdown`.
+   - `ScoringCalculator.calculate_6_pillars(...)` (`app/scoring/calculator.py`, 6 pillars, 100 pts) → returned as `composite_score` and `sub_scores`.
+7. **LLM Evaluation** (`app/auditor/llm_reviewer.py`): `LLMReviewer.evaluate_bullets_with_metadata(...)` with configurable `batch_size`, JD PII scrubbing, boolean-only `BatchAuditResponse` (`temperature=0.0`), deterministic `compute_xyz_score()`, verbatim `original_text` restoration, explicit `ExecutionMetadata`, and `AntiHallucinationGuard.sanitize_critique()`.
+8. **Persistence** (`app/db/models.py`, `app/db/repository.py`): SQLite (`sqlite:///./resumeiq.db`) storing legacy tables (`resumes`, `audit_records`, `bullet_revisions`) and v2 tables (`resume_projects`, `resume_versions`, `user_bullet_decisions`).
+9. **Export** (`app/export/docx_exporter.py`, `app/export/exporter.py`): Audit report DOCX, ATS DOCX resume (with bracket-placeholder check), and HTML summary.
+10. **Optional Sidecar Paths (Not in Main Audit Flow)**:
+    - RAG endpoints: `/api/v1/rag/documents/*`, `/api/v1/rag/retrieve` (`app/rag/`).
+    - Bounded workflow endpoint: `/api/v1/workflow/evaluate` (`app/workflow/`).
+    - Knowledge graph module: `app/graph/` (**not mounted in `app/main.py` or UI**).
 
-### 1. Overlapping LLM & Service Implementations
-Three separate LLM auditing classes exist in the repository:
-- **`app/auditor/llm_reviewer.py` (`LLMReviewer`)**: Active production reviewer. Uses `google-genai`, `temperature=0.0`, and `AntiHallucinationGuard`.
-- **`app/auditor/rubric_auditor.py` (`LLMRubricAuditor`)**: Legacy class. Only exported in `app/auditor/__init__.py` and tested in `tests/test_scoring_and_auditor.py`. Does **not** call `AntiHallucinationGuard`.
-- **`app/services/llm_auditor.py` (`LLMAuditor`)**: Legacy service class. Uses `app/schemas/audit_schemas.py` (`ResumeAuditReport`), asks the LLM for a raw `llm_rubric_score: int` (violating `GEMINI.md` constraint #1), and slices `bullets[:6]` offline.
+---
 
-Additionally, `app/ingestion/pipeline.py` contained a runtime defect on line 181 where it unpacked `PIIScrubber.scrub(raw_text)` into 2 variables instead of the 3-tuple `(scrubbed, audit, completeness)`. **Fixed during this audit.**
+## 2. Investigation of the 10 Specific Inconsistencies
 
-### 2. Active Reviewer Trace
-`app/main.py` line 13 imports `from app.auditor.llm_reviewer import LLMReviewer, XYZChecklist`. `run_comprehensive_audit()` instantiates `LLMReviewer()` and evaluates `parsed_resume.bullets`. Neither `LLMRubricAuditor` nor `LLMAuditor` is called by FastAPI or Streamlit.
+| # | Potential Inconsistency | Verdict | Evidence |
+| :---: | :--- | :---: | :--- |
+| 1 | README claims 70% deterministic scoring | **Confirmed** | [README.md](file:///d:/resume-iq/README.md) lines 3, 12 state `70%`. [verify_e2e_flow.py](file:///d:/resume-iq/verify_e2e_flow.py) lines 38–39 also print `(70%)` / `(30%)`. |
+| 2 | Docs mention 75% and 80% | **Confirmed** | [architecture.md](file:///d:/resume-iq/docs/architecture.md) and [calculator.py](file:///d:/resume-iq/app/scoring/calculator.py) compute **`0.75`** (`GENERAL`) and **`0.80`** (`JD_MATCH`/`TARGET_ROLE`) because Pillar 2 is 25 pts vs 20 pts. |
+| 3 | Two different scoring calculators exist | **Confirmed** | Actually **three** exist: `ScoringCalculator` (6-pillar, active for `composite_score`), `RubricCalculator` (5-category, active for `deterministic_score` and `breakdown`), and legacy `app/services/deterministic_scorer.py`. |
+| 4 | Active and legacy LLM services coexist | **Confirmed** | 3 LLM modules: active `app/auditor/llm_reviewer.py`, unused `app/auditor/rubric_auditor.py`, and unused `app/services/llm_auditor.py` (violates no-raw-LLM-score rule). |
+| 5 | RAG docs may contradict status | **Confirmed (Partial)** | `app/rag/` is implemented and mounted on `/api/v1/rag/*` and Streamlit, **but** is not invoked by the primary `/api/v1/audit/*` flow, has no persistence across server restarts, and `frontend/` has zero RAG UI/types. |
+| 6 | Graph retrieval may only exist in research scripts | **Confirmed** | `app/graph/` is tested in `tests/test_knowledge_graph.py` and evaluated in `evaluation/evaluate_graph_rag.py`, but is **not imported or mounted** in `app/main.py`, `app/workflow/`, or any UI. |
+| 7 | Gemini evaluation may have used offline fallback | **Confirmed** | `GEMINI_API_KEY` is unset; `results/evaluation_summary.json` explicitly records Config B & C as `NOT_EXECUTED` (`0.0%` live Gemini success rate) and Config A as `EXECUTED_DETERMINISTIC`. No fallback was counted as live Gemini success. |
+| 8 | PII masking may be incomplete | **Confirmed** | `PIIScrubber` masks emails, phones, URLs, US street addresses, and header `GPE`/`LOC` (first 600 chars only). **Missing:** `PERSON` names, body-text locations, and non-US addresses/postal codes. Also `app/export/exporter.py` omits `LOCATION_REDACTED` from its ignored scrub tokens list! |
+| 9 | Multiple frontend implementations exist | **Confirmed** | **Three** UIs coexist: `streamlit_app.py` (641 lines), `ui/app.py` (861 lines), and `frontend/` (React 19 + Vite + TypeScript + Tailwind). |
+| 10 | Existing test counts may be outdated | **Confirmed** | `README.md` claims **"40 unit & integration tests"**. Actual repository count: **61 test functions across 15 test files**. |
 
-### 3. Silent Fallback Behavior (Fixed)
-Previously, `LLMReviewer.__init__()` swallowed client initialization exceptions and set `self.client = None`, and `LLMReviewer.evaluate_bullets()` caught `Exception` silently and returned `_generate_offline_checklists(bullets)`. Callers could not distinguish live Gemini results from local heuristic fallbacks.
+---
 
-**Fix:** Added `ExecutionMode` (`LIVE_LLM`, `PARTIAL_FALLBACK`, `OFFLINE_FALLBACK`, `OFFLINE_NO_CLIENT`) and `ExecutionMetadata` in `app/schemas/audit.py`. `LLMReviewer.evaluate_bullets_with_metadata()` returns explicit metadata containing `provider`, `requested_model`, `actual_execution_mode`, `fallback_used`, `failure_reason`, `batch_size`, `batches_processed`, `failed_batches`, `bullets_total`, `bullets_evaluated`, and `complete_coverage`. Exposed in `ComprehensiveAuditResponse`, persisted in `AuditRecord.breakdown`, and rendered in `streamlit_app.py`.
+## 3. Categorized Technical Findings
 
-### 4. Hardcoded 10-Bullet Truncation (Fixed)
-Previously, `LLMReviewer` sliced `bullets[:10]` in both live and offline paths, silently dropping bullets 11+.
+### Bugs & Security Issues
+- **Stored/Reflected XSS in HTML Export** ([exporter.py](file:///d:/resume-iq/app/export/exporter.py)): `export_html_summary()` interpolates `candidate_name`, `deductions_ledger`, and `version.scrubbed_text` directly into HTML without `html.escape()`.
+- **`LOCATION_REDACTED` False-Positive Export Block** ([exporter.py](file:///d:/resume-iq/app/export/exporter.py)): `find_unedited_placeholders()` ignores `EMAIL_REDACTED`, `PHONE_REDACTED`, `URL_REDACTED`, `ADDRESS_REDACTED`, but forgets `LOCATION_REDACTED`.
+- **Unsafe CORS Configuration** ([main.py](file:///d:/resume-iq/app/main.py)): `allow_origins=["*"]` combined with `allow_credentials=True`.
+- **Missing Authentication / Authorization on `user_id` Endpoints** ([main.py](file:///d:/resume-iq/app/main.py)): Any caller can supply any `user_id` to `/api/v1/rag/*` or `/api/v1/workflow/evaluate` to read/delete another user's in-memory index.
+- **Hardcoded DB URL** ([models.py](file:///d:/resume-iq/app/db/models.py)): `sqlite:///./resumeiq.db` ignores `DATABASE_URL` env var.
+- **Token Usage Not Persisted in `LLMReviewer`** ([llm_reviewer.py](file:///d:/resume-iq/app/auditor/llm_reviewer.py)): `response.usage_metadata` is discarded, so live Config C token counts & costs are `None`.
+- **Double `PIIScrubber.scrub` / `ResumeSegmenter.build_parsed_resume` in Project Audit Routes** ([main.py](file:///d:/resume-iq/app/main.py)): Routes call `run_comprehensive_audit()` and then re-run PII scrubbing and segmentation identically immediately afterward.
 
-**Fix:** Added configurable `batch_size` (default `10`, overridable via constructor, call parameter, or `LLM_BATCH_SIZE` env var). `_chunk_bullets()` partitions all supplied bullets into batches so 100% of bullets are evaluated and returned in original order.
+### Duplicate Implementations & Dead Code
+- **LLM Reviewers (3):** `app/auditor/llm_reviewer.py` (active) vs `app/auditor/rubric_auditor.py` (legacy) vs `app/services/llm_auditor.py` (legacy).
+- **Scoring Calculators (3):** `app/scoring/calculator.py`, `app/scoring/rubric_calculator.py`, `app/services/deterministic_scorer.py`.
+- **Parsers (3):** `app/ingestion/parser.py` (active), `app/ingestion/pipeline.py` (unused), `app/services/parser.py` (legacy).
+- **PII Scrubbers (2):** `app/ingestion/pii_scrubber.py` (active), `app/services/pii_redactor.py` (legacy).
+- **Schemas (2):** `app/schemas/audit.py` (active), `app/schemas/audit_schemas.py` (legacy).
+- **Exporters (2):** `app/export/docx_exporter.py` and `app/export/exporter.py` (both define a class named `ResumeExporter`).
+- **UIs (3):** `streamlit_app.py`, `ui/app.py`, `frontend/`.
 
-### 5. Scoring Weight & `profile_mode` Inconsistency (Fixed)
-- `ScoringCalculator.calculate_6_pillars()` allocates 25 pts to LLM-backed Pillar 2 in `GENERAL` mode (75% deterministic / 25% LLM) and 20 pts in `JD_MATCH`/`TARGET_ROLE` mode (80% deterministic / 20% LLM), yet returned hardcoded `deterministic_ratio=0.70`.
-- `ScoringCalculator.calculate_6_pillars()` also returned `profile_mode=mode` instead of `effective_mode`, so calls passing `profile="JD_MATCH"` reported `profile_mode="GENERAL"`.
-- `app/main.py` returned hardcoded `deterministic_weight=0.70, llm_weight=0.30` and still computed both `RubricCalculator` (5 categories) and `ScoringCalculator` (6 pillars).
+### Architecture, Privacy, Metrics & Production Gaps
+- **In-memory RAG vector store:** `_rag_vector_store` in `app/main.py` loses all indexed candidate documents on restart.
+- **Frontend API/Type Drift:** `frontend/src/types/audit.ts` and `frontend/src/api/client.ts` lack `execution_metadata`, RAG, workflow, and GraphRAG support.
+- **Unreliable/Incomplete Benchmarks:**
+  - `evaluation/run_benchmark.py` live Gemini Configs B & C have **not** yet been run (no API key).
+  - `evaluation/retrieval_dataset.json` (10 queries) and `evaluation/graph_dataset.json` (4 queries) are small synthetic benchmarks using the `deterministic_hashed_ngram` fallback rather than `sentence-transformers` (`all-MiniLM-L6-v2`).
+  - `evaluation/human_evaluation_template.csv` has **0** completed human ratings.
+  - No empirical calibration exists linking resume scores to recruiter judgments.
+- **Dataset Leakage / Overfitting Risk:** Rule thresholds in `app/auditor/hallucination_guard.py` and `evaluation/datasets/build_dataset.py` share similar pattern assumptions; external unseen real/independent adversarial test bullets are needed.
+- **Missing Production Infrastructure:** No `.github/workflows/` CI, no `Dockerfile` / `docker-compose.yml`, no `.venv` lockfile or reproducible setup check, no rate limiting, no structured request logging.
 
-**Fix:** `ScoringCalculator` now computes `deterministic_ratio = round((100.0 - p2_max) / 100.0, 2)` and returns `profile_mode=effective_mode`. `app/main.py` and `streamlit_app.py` derive and display the true weights from `six_pillar_report.deterministic_ratio`.
+---
 
-### 6. Structured Output Validation & Guardrail Enforcement (Fixed)
-- `LLMReviewer` previously sent `xyz_score` in its Gemini `response_schema`, allowing the LLM to directly output a 0–100 integer score (contrary to `GEMINI.md` constraint #1).
-- Returned checklists were not verified against the input bullet IDs or verbatim `original_text`.
+## 4. Safe Local Test Baseline (Phase 01)
 
-**Fix:** Introduced `XYZChecklistLLMItem` (boolean fields only, no numeric score) for `BatchAuditResponse`. Python computes `xyz_score` via `compute_xyz_score()` (`50 + 15*what + 15*how + 20*outcome`). Missing bullet IDs are filled via offline fallback and flagged as `PARTIAL_FALLBACK`. Verbatim `original_text` is restored from source `BulletItem` prior to `AntiHallucinationGuard.sanitize_critique()`.
+Command executed against global Python 3.14 (stubbing missing optional deps `fitz`, `docx`, `pytest`):
+- **Total test functions in repo:** `61` across `15` files.
+- **Pure-Python subset executed (8 modules):** **`34` passed, `2` failed** (only `test_schemas.py` using `pytest.raises` which the minimal stub lacked).
+- **Blocked (7 modules needing `requirements.txt` in a `.venv`):** `test_api.py`, `test_export.py`, `test_ingestion.py`, `test_jd_matcher.py`, `test_lexical_nlp.py`, `test_scoring.py`, `test_scoring_and_auditor.py`.
 
-### 7. Anti-Hallucination Guard Improvements (Fixed)
-- Replaced fragile lookbehind/boundary regex with `_replace_outside_brackets()` and `_build_number_boundary_pattern()` so currencies (`$40,000`), parenthesized percentages (`(45%)`), multipliers (`10x`), and durations (`50ms`) are wrapped cleanly without mangling punctuation or double-wrapping bracketed text.
-- Added symbol-safe matching for technologies such as `C++` and `C#`.
-- Added detection for unsupported qualitative achievement phrases (`zero downtime`, `award-winning`, `industry-leading`, `best-in-class`, `first-ever`, `patent-pending`, `doubled`, `tripled`, `quadrupled`, `tenfold`) wrapped as `[VERIFY claim: ...]`.
+---
 
-### 8. PII Scrubbing Before External Requests
-- Resume text is scrubbed locally by `PIIScrubber.scrub()` before segmentation and before `LLMReviewer` runs.
-- **Defect found & fixed:** `job_description` was passed unredacted into the Gemini prompt. `LLMReviewer.evaluate_bullets_with_metadata()` now scrubs `job_description` with `PIIScrubber.scrub()` before constructing the prompt.
-- **Remaining gap:** Candidate names (`PERSON` entities) and locations beyond the first 600 characters are not currently redacted.
+## 5. Honest Baseline Scorecard (Out of 10)
 
-### 9. Test Suite Coverage
-Regression tests were added in `tests/test_audit_regressions.py` covering:
-- Explicit `ExecutionMetadata` for missing client, live mocked Gemini, partial batch failure, full API failure, and empty bullet input.
-- Configurable batch processing across >10 bullets (e.g., 15 bullets with `batch_size=4` -> 4 batches, 15/15 coverage, preserved order).
-- Deterministic `xyz_score` computation independent of any raw score in JSON.
-- Missing bullet ID backfill marking `PARTIAL_FALLBACK`.
-- Verbatim `original_text` restoration before `AntiHallucinationGuard`.
-- `job_description` PII redaction prior to calling the Gemini client.
-- Enhanced `AntiHallucinationGuard` checks for currencies, parenthesized percentages, multipliers, durations, `C++`, and unsupported achievement phrases.
-- `ScoringCalculator` true `deterministic_ratio` and `profile_mode` consistency.
-- `ExecutionMetadata` presence on `AuditReport`.
+| Dimension | Score | Rationale |
+| :--- | :---: | :--- |
+| **Core Architecture & Cleanliness** | **5.0 / 10** | Strong modular intent, but 3 UIs, 3 LLM reviewers, 3 scorers, 3 parsers, and duplicate `ResumeExporter` classes create heavy drift. |
+| **Ingestion & NLP Quality** | **6.5 / 10** | Good PyMuPDF bbox multi-column & DOCX header/table handling; lacks real-world OCR/edge-case tests and spaCy is optional. |
+| **Scoring Consistency & Transparency** | **5.5 / 10** | Deduction ledgers are great, but dual calculators (`RubricCalculator` + `ScoringCalculator`) and `70%` vs `75%/80%` docs drift confuse readers. |
+| **LLM Reliability & Guardrails** | **7.0 / 10** | `ExecutionMetadata`, batching, deterministic `xyz_score`, JD PII scrubbing, and `AntiHallucinationGuard` are solid; lacks live Gemini verification and token persistence. |
+| **Privacy & Security** | **5.0 / 10** | Local regex PII scrubbing is good, but `PERSON`/body-location gaps, unescaped HTML XSS, `allow_origins=["*"]` CORS, and missing auth on `user_id` routes hurt. |
+| **RAG & Evidence Grounding** | **6.0 / 10** | Clean modular pipeline with abstention & citations; in-memory only, not integrated into main audit flow, fallback embeddings used. |
+| **Knowledge Graph / GraphRAG** | **5.0 / 10** | Clean NetworkX implementation with multi-hop provenance & tests, but **not integrated** into API/workflow/UI and `FalseAssoc=0.50`. |
+| **Bounded Workflow Orchestration** | **6.5 / 10** | Good Pydantic tool schemas, retries, timeouts, max steps, and UI history; no live Gemini function-calling planner tested yet. |
+| **Evaluation Rigor & Honesty** | **7.0 / 10** | Honest `NOT_EXECUTED` reporting, Wilson CIs, dev/held-out split; small retrieval/graph datasets, no live Gemini results, 0 human ratings. |
+| **Testing & CI/CD** | **4.0 / 10** | 61 tests exist, but no local `.venv`, no GitHub Actions CI, and 4 legacy tests cover unused modules instead of production paths. |
+| **Deployment & Ops Readiness** | **2.5 / 10** | Hardcoded SQLite URL, in-memory vector store, no Dockerfile, no compose, no rate limiting, no auth. |
+| **Frontend / UX Cohesion** | **4.5 / 10** | Three competing UIs (`streamlit_app.py`, `ui/app.py`, `frontend/`), React frontend out of sync with new backend APIs. |
+| **Documentation & Presentation** | **6.0 / 10** | Thorough technical docs now exist, but `README.md` is stale (`70%`, `40 tests`, omits RAG/workflow/GraphRAG/React). |
+| **Overall Baseline** | **5.4 / 10** | **Promising engineering prototype with strong guardrail philosophy, held back by duplication, unintegrated modules, security gaps, missing live benchmarks/CI/Docker, and stale README.** |
 
-### 10. Human-Judgment Validity
-No empirical validation against human recruiter scores exists in this repository. All scoring thresholds and weights are heuristic.
+---
+
+## 6. Exact Path to Exceptional Quality
+See [improvement_progress.md](file:///d:/resume-iq/docs/improvement_progress.md) for the ordered 21-phase execution roadmap. Key priorities: (1) consolidate duplicates into one canonical pipeline (Phase 02), (2) fix XSS, CORS, `LOCATION_REDACTED`, auth, and `DATABASE_URL` (Phase 15), (3) integrate `app/graph/` and persistent RAG into the API/UI (Phases 05–06), (4) persist Gemini token usage and execute live benchmarks when authorized (Phases 07, 11), (5) pick one canonical frontend and sync types (Phase 13), and (6) add `.venv`/CI/Docker, diagrams, screenshots, and a crisp updated README (Phases 16–20).

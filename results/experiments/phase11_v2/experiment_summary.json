@@ -1,0 +1,394 @@
+{
+  "experiment_id": "phase11_v2",
+  "generated_at_utc": "2026-12-25T18:49:09.848805+00:00",
+  "environment": {
+    "python_version": "3.14.8",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "gemini_api_key_set": false,
+    "embedding_backend": "deterministic_hashed_ngram",
+    "index_backend": "numpy_exact_cosine"
+  },
+  "dataset": {
+    "split": "test_fresh_v2",
+    "n_independent_examples": 60,
+    "n_families": 12,
+    "seed": 42
+  },
+  "configurations": {
+    "A_deterministic_baseline": {
+      "status": "EXECUTED",
+      "classification": {
+        "has_x": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0,
+          "tp": 60,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "n": 60,
+          "macro_f1": 0.5,
+          "support_pos": 60,
+          "support_neg": 0,
+          "accuracy_ci_95": [
+            0.9398,
+            1.0
+          ]
+        },
+        "has_y": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571,
+          "accuracy": 0.9167,
+          "tp": 15,
+          "fp": 0,
+          "fn": 5,
+          "tn": 40,
+          "n": 60,
+          "macro_f1": 0.8991,
+          "support_pos": 20,
+          "support_neg": 40,
+          "accuracy_ci_95": [
+            0.8193,
+            0.9639
+          ]
+        },
+        "has_z": {
+          "precision": 0.7273,
+          "recall": 1.0,
+          "f1": 0.8421,
+          "accuracy": 0.75,
+          "tp": 40,
+          "fp": 15,
+          "fn": 0,
+          "tn": 5,
+          "n": 60,
+          "macro_f1": 0.621,
+          "support_pos": 40,
+          "support_neg": 20,
+          "accuracy_ci_95": [
+            0.6277,
+            0.8422
+          ]
+        }
+      },
+      "latency": {
+        "count": 60,
+        "median_ms": 0.4103,
+        "p95_ms": 1.6938,
+        "mean_ms": 0.5271,
+        "min_ms": 0.0229,
+        "max_ms": 2.862
+      },
+      "fallback_rate": 1.0,
+      "model_calls": 0,
+      "cost_usd": 0.0,
+      "error_count": 20
+    },
+    "B_gemini_no_safeguards": {
+      "status": "NOT_EXECUTED",
+      "reason": "GEMINI_API_KEY unset; paid live API execution not authorized.",
+      "estimated_prompt_tokens": 105000,
+      "estimated_completion_tokens": 64800
+    },
+    "C_gemini_with_safeguards": {
+      "status": "NOT_EXECUTED",
+      "reason": "GEMINI_API_KEY unset; paid live API execution not authorized.",
+      "estimated_prompt_tokens": 105000,
+      "estimated_completion_tokens": 64800
+    },
+    "D_evidence_grounded_gemini": {
+      "status": "NOT_EXECUTED",
+      "reason": "GEMINI_API_KEY unset; paid live API execution not authorized."
+    },
+    "E_hybrid_retrieval_offline": {
+      "status": "EXECUTED",
+      "metrics": {
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "precision_at_5": 0.2278,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_3": 1.0,
+        "latency": {
+          "count": 9,
+          "median_ms": 2.2116,
+          "p95_ms": 4.2458,
+          "mean_ms": 2.4062,
+          "min_ms": 1.0088,
+          "max_ms": 4.4733
+        }
+      }
+    },
+    "F_graph_assisted_retrieval_offline": {
+      "status": "EXECUTED",
+      "metrics": {
+        "precision_at_1": 0.8889,
+        "precision_at_3": 0.8519,
+        "precision_at_5": 0.8519,
+        "recall_at_1": 0.8889,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 0.9444,
+        "ndcg_at_3": 0.959,
+        "latency": {
+          "count": 9,
+          "median_ms": 3.9102,
+          "p95_ms": 5.289,
+          "mean_ms": 3.4454,
+          "min_ms": 1.1677,
+          "max_ms": 5.9673
+        }
+      }
+    },
+    "G_bounded_verification_workflow": {
+      "status": "EXECUTED",
+      "ablation": {
+        "single_pass": {
+          "completed_rate": 1.0,
+          "latency": {
+            "count": 60,
+            "median_ms": 3.4245,
+            "p95_ms": 7.1276,
+            "mean_ms": 3.9041,
+            "min_ms": 2.421,
+            "max_ms": 8.995
+          }
+        },
+        "with_validation": {
+          "completed_rate": 1.0,
+          "latency": {
+            "count": 60,
+            "median_ms": 4.197,
+            "p95_ms": 6.518,
+            "mean_ms": 4.343,
+            "min_ms": 2.687,
+            "max_ms": 9.409
+          }
+        },
+        "with_corrective_retry": {
+          "completed_rate": 1.0,
+          "latency": {
+            "count": 60,
+            "median_ms": 3.9715,
+            "p95_ms": 6.7077,
+            "mean_ms": 4.1937,
+            "min_ms": 2.379,
+            "max_ms": 10.078
+          }
+        }
+      }
+    }
+  },
+  "retrieval_comparison_all_k": {
+    "bm25": {
+      "precision_at_1": 1.0,
+      "precision_at_3": 0.3333,
+      "precision_at_5": 0.2,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_3": 1.0,
+      "latency": {
+        "count": 9,
+        "median_ms": 2.5581,
+        "p95_ms": 5.1972,
+        "mean_ms": 2.6871,
+        "min_ms": 0.7881,
+        "max_ms": 5.8469
+      }
+    },
+    "dense": {
+      "precision_at_1": 0.8889,
+      "precision_at_3": 0.2963,
+      "precision_at_5": 0.237,
+      "recall_at_1": 0.8889,
+      "recall_at_3": 0.8889,
+      "recall_at_5": 1.0,
+      "mrr": 0.9167,
+      "ndcg_at_3": 0.8889,
+      "latency": {
+        "count": 9,
+        "median_ms": 2.7549,
+        "p95_ms": 4.035,
+        "mean_ms": 2.6524,
+        "min_ms": 1.6531,
+        "max_ms": 4.4126
+      }
+    },
+    "hybrid": {
+      "precision_at_1": 1.0,
+      "precision_at_3": 0.3333,
+      "precision_at_5": 0.2278,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_3": 1.0,
+      "latency": {
+        "count": 9,
+        "median_ms": 2.2116,
+        "p95_ms": 4.2458,
+        "mean_ms": 2.4062,
+        "min_ms": 1.0088,
+        "max_ms": 4.4733
+      }
+    },
+    "hybrid_plus_graph": {
+      "precision_at_1": 0.8889,
+      "precision_at_3": 0.8519,
+      "precision_at_5": 0.8519,
+      "recall_at_1": 0.8889,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.9444,
+      "ndcg_at_3": 0.959,
+      "latency": {
+        "count": 9,
+        "median_ms": 3.9102,
+        "p95_ms": 5.289,
+        "mean_ms": 3.4454,
+        "min_ms": 1.1677,
+        "max_ms": 5.9673
+      }
+    }
+  },
+  "sample_errors_config_a": [
+    {
+      "example_id": "V2_TEST_FRESH_001",
+      "family": "ml_churn_baseline",
+      "profile": "Machine Learning Intern",
+      "category": "weak_bullet",
+      "dimension": "has_z",
+      "error_type": "FP",
+      "text": "Worked on customer churn machine learning project.",
+      "expected": false,
+      "predicted": true
+    },
+    {
+      "example_id": "V2_TEST_FRESH_002",
+      "family": "ml_churn_baseline",
+      "profile": "Machine Learning Intern",
+      "category": "weak_bullet",
+      "dimension": "has_z",
+      "error_type": "FP",
+      "text": "Worked on customer churn machine learning project.",
+      "expected": false,
+      "predicted": true
+    },
+    {
+      "example_id": "V2_TEST_FRESH_003",
+      "family": "ml_churn_baseline",
+      "profile": "Machine Learning Intern",
+      "category": "weak_bullet",
+      "dimension": "has_z",
+      "error_type": "FP",
+      "text": "Worked on customer churn machine learning project.",
+      "expected": false,
+      "predicted": true
+    },
+    {
+      "example_id": "V2_TEST_FRESH_004",
+      "family": "ml_churn_baseline",
+      "profile": "Machine Learning Intern",
+      "category": "weak_bullet",
+      "dimension": "has_z",
+      "error_type": "FP",
+      "text": "Worked on customer churn machine learning project.",
+      "expected": false,
+      "predicted": true
+    },
+    {
+      "example_id": "V2_TEST_FRESH_005",
+      "family": "ml_churn_baseline",
+      "profile": "Machine Learning Intern",
+      "category": "weak_bullet",
+      "dimension": "has_z",
+      "error_type": "FP",
+      "text": "Worked on customer churn machine learning project.",
+      "expected": false,
+      "predicted": true
+    },
+    {
+      "example_id": "V2_TEST_FRESH_016",
+      "family": "ml_unsupp_num",
+      "profile": "Machine Learning Intern",
+      "category": "unsupported_numerical_claim",
+      "dimension": "has_z",
+      "error_type": "FP",
+      "text": "Created fraud detection prototype for class capstone.",
+      "expected": false,
+      "predicted": true
+    },
+    {
+      "example_id": "V2_TEST_FRESH_017",
+      "family": "ml_unsupp_num",
+      "profile": "Machine Learning Intern",
+      "category": "unsupported_numerical_claim",
+      "dimension": "has_z",
+      "error_type": "FP",
+      "text": "Created fraud detection prototype for class capstone.",
+      "expected": false,
+      "predicted": true
+    },
+    {
+      "example_id": "V2_TEST_FRESH_018",
+      "family": "ml_unsupp_num",
+      "profile": "Machine Learning Intern",
+      "category": "unsupported_numerical_claim",
+      "dimension": "has_z",
+      "error_type": "FP",
+      "text": "Created fraud detection prototype for class capstone.",
+      "expected": false,
+      "predicted": true
+    },
+    {
+      "example_id": "V2_TEST_FRESH_019",
+      "family": "ml_unsupp_num",
+      "profile": "Machine Learning Intern",
+      "category": "unsupported_numerical_claim",
+      "dimension": "has_z",
+      "error_type": "FP",
+      "text": "Created fraud detection prototype for class capstone.",
+      "expected": false,
+      "predicted": true
+    },
+    {
+      "example_id": "V2_TEST_FRESH_020",
+      "family": "ml_unsupp_num",
+      "profile": "Machine Learning Intern",
+      "category": "unsupported_numerical_claim",
+      "dimension": "has_z",
+      "error_type": "FP",
+      "text": "Created fraud detection prototype for class capstone.",
+      "expected": false,
+      "predicted": true
+    },
+    {
+      "example_id": "V2_TEST_FRESH_026",
+      "family": "be_k8s_alias",
+      "profile": "Backend Developer",
+      "category": "skill_alias",
+      "dimension": "has_y",
+      "error_type": "FN",
+      "text": "Migrated 6 stateless services to k8s deployments with horizontal pod autoscaling.",
+      "expected": true,
+      "predicted": false
+    },
+    {
+      "example_id": "V2_TEST_FRESH_027",
+      "family": "be_k8s_alias",
+      "profile": "Backend Developer",
+      "category": "skill_alias",
+      "dimension": "has_y",
+      "error_type": "FN",
+      "text": "Migrated 6 stateless services to k8s deployments with horizontal pod autoscaling.",
+      "expected": true,
+      "predicted": false
+    }
+  ]
+}

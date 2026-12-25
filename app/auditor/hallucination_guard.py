@@ -26,7 +26,7 @@ class AntiHallucinationGuard:
 
     BRACKET_CONTENT_PATTERN = re.compile(r'\[.*?\]')
 
-    # Qualitative achievement/superlative phrases that must not be fabricated
+    # Qualitative achievement, ownership, certification, and deployment claims that must not be fabricated
     UNSUPPORTED_ACHIEVEMENT_PHRASES: List[str] = [
         "zero downtime",
         "award-winning",
@@ -38,6 +38,27 @@ class AntiHallucinationGuard:
         "tripled",
         "quadrupled",
         "tenfold",
+        "solely architected",
+        "single-handedly",
+        "owned end-to-end",
+        "led a team",
+        "managed a team",
+        "deployed to production",
+        "production-grade",
+        "launched globally",
+        "aws certified",
+        "gcp certified",
+        "azure certified",
+        "pmp certified",
+        "cissp",
+    ]
+
+    # Patterns for unsupported experience durations and team sizes
+    TEAM_OR_DURATION_PATTERNS: List[re.Pattern] = [
+        re.compile(r'\b\d+\+?\s*(?:years?|yrs?)\b', re.IGNORECASE),
+        re.compile(r'\bteam of \d+\b', re.IGNORECASE),
+        re.compile(r'\bled \d+ (?:engineers?|developers?|members?|people)\b', re.IGNORECASE),
+        re.compile(r'\bmanaged \d+ (?:engineers?|developers?|members?|people)\b', re.IGNORECASE),
     ]
 
     # Recognized technical proper nouns to protect against hallucinated frameworks
@@ -108,7 +129,39 @@ class AntiHallucinationGuard:
         sanitized_rewrite = rewrite
         new_fact_detected = False
 
+        # 1b. Check for Unsupported Experience Durations & Team Sizes BEFORE bare number wrapping
+        for pat in cls.TEAM_OR_DURATION_PATTERNS:
+            unb_now = cls.extract_unbracketed_text(sanitized_rewrite)
+            for match in pat.finditer(unb_now):
+                span_text = match.group(0)
+                if span_text.lower() not in orig_lower:
+                    wrap_re = re.compile(re.escape(span_text), re.IGNORECASE)
+                    updated = cls._replace_outside_brackets(
+                        sanitized_rewrite,
+                        wrap_re,
+                        lambda m: f"[VERIFY claim: {m.group(0)}]"
+                    )
+                    if updated != sanitized_rewrite:
+                        sanitized_rewrite = updated
+                        new_fact_detected = True
+
+        # 1c. Check for Unsupported Multi-word Achievement/Ownership/Certification/Deployment Claims BEFORE single-word tech wrapping
+        for phrase in cls.UNSUPPORTED_ACHIEVEMENT_PHRASES:
+            if phrase not in orig_lower:
+                phrase_pattern = re.compile(rf'\b{re.escape(phrase)}\b', re.IGNORECASE)
+                updated = cls._replace_outside_brackets(
+                    sanitized_rewrite,
+                    phrase_pattern,
+                    lambda m: f"[VERIFY claim: {m.group(0)}]"
+                )
+                if updated != sanitized_rewrite:
+                    sanitized_rewrite = updated
+                    new_fact_detected = True
+
         # 2. Check for Sneaked Unbracketed Numbers / Metrics
+        # Refresh unbracketed text after wrapping durations/team sizes
+        unbracketed = cls.extract_unbracketed_text(sanitized_rewrite)
+        unbracketed_numbers = cls.extract_numbers_from_text(unbracketed)
         # Sort by length descending and deduplicate so multi-token matches (e.g. $40,000, 45%) wrap cleanly
         seen_nums: Set[str] = set()
         for num in sorted(unbracketed_numbers, key=len, reverse=True):
@@ -149,19 +202,6 @@ class AntiHallucinationGuard:
                         sanitized_rewrite = updated
                         new_fact_detected = True
 
-        # 4. Check for Unsupported Qualitative Achievement Claims
-        for phrase in cls.UNSUPPORTED_ACHIEVEMENT_PHRASES:
-            if phrase not in orig_lower:
-                phrase_pattern = re.compile(rf'\b{re.escape(phrase)}\b', re.IGNORECASE)
-                updated = cls._replace_outside_brackets(
-                    sanitized_rewrite,
-                    phrase_pattern,
-                    lambda m: f"[VERIFY claim: {m.group(0)}]"
-                )
-                if updated != sanitized_rewrite:
-                    sanitized_rewrite = updated
-                    new_fact_detected = True
-
         # 5. Enforce Bracket Presence for Placeholders
         if "[" not in sanitized_rewrite or "]" not in sanitized_rewrite:
             sanitized_rewrite = f"{sanitized_rewrite} [quantified impact by X%]"
@@ -176,3 +216,30 @@ class AntiHallucinationGuard:
             critique.has_unverified_placeholders = True
 
         return critique
+
+    @classmethod
+    def verify_claim_against_evidence(cls, claim_text: str, evidence_text: str) -> str:
+        """
+        Checks semantic/lexical support between a claim and its cited evidence text
+        (never assumes evidence-ID existence alone proves support).
+        Returns one of: SUPPORTED | REQUIRES_CONFIRMATION | UNSUPPORTED | INSUFFICIENT_EVIDENCE.
+        """
+        if not evidence_text or not evidence_text.strip():
+            return "INSUFFICIENT_EVIDENCE"
+        if "[VERIFY" in (claim_text or ""):
+            return "UNSUPPORTED"
+        claim_unb = cls.extract_unbracketed_text(claim_text or "").lower()
+        ev_lower = evidence_text.lower()
+        claim_nums = {n.strip().lower() for n in cls.extract_numbers_from_text(claim_unb)}
+        ev_nums = {n.strip().lower() for n in cls.extract_numbers_from_text(ev_lower)}
+        if claim_nums and not claim_nums.issubset(ev_nums):
+            return "UNSUPPORTED"
+        stop = {"a", "an", "the", "in", "on", "with", "for", "and", "or", "to", "of", "by", "using"}
+        c_tokens = {w.rstrip(".,;:!?") for w in re.findall(r'\b[a-z0-9+#.-]{2,}\b', claim_unb) if w.rstrip(".,;:!?") not in stop}
+        e_tokens = {w.rstrip(".,;:!?") for w in re.findall(r'\b[a-z0-9+#.-]{2,}\b', ev_lower) if w.rstrip(".,;:!?") not in stop}
+        if not c_tokens:
+            return "INSUFFICIENT_EVIDENCE"
+        overlap = len(c_tokens & e_tokens) / len(c_tokens)
+        if overlap >= 0.45:
+            return "REQUIRES_CONFIRMATION" if ("[" in (claim_text or "") and "]" in (claim_text or "")) else "SUPPORTED"
+        return "UNSUPPORTED"
